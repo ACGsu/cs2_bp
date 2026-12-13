@@ -21,27 +21,27 @@ export function TeamRosterPanel({
 }: TeamRosterPanelProps) {
   const isA = teamKey === 'A';
   const glowCls = isTurn ? (isA ? 'team-a-glow' : 'team-b-glow') : '';
-  const accentTop = isA ? 'border-t-2 border-t-sky-400' : 'border-t-2 border-t-amber-400';
+  const accentTop = isA ? 'border-t-2 border-t-line-strong' : 'border-t-2 border-t-warning';
 
   return (
-    <div className={`esports-panel rounded-2xl overflow-hidden transition ${accentTop} ${glowCls}`}>
-      <div className="flex items-center justify-between gap-3 border-b border-white/8 bg-[#141720] px-4 py-3.5">
+    <div className={`esports-panel rounded-none overflow-hidden transition ${accentTop} ${glowCls}`}>
+      <div className="flex items-center justify-between gap-3 border-b border-line bg-surface px-4 py-3.5">
         <div className="min-w-0">
           <div
             className={`font-mono-num text-[10px] font-bold tracking-wider ${
-              isA ? 'text-sky-400' : 'text-amber-400'
+              isA ? 'text-team-a' : 'text-heading'
             }`}
           >
             TEAM {teamKey}
             {isTurn ? ' · PICKING NOW' : ''}
           </div>
-          <h3 className="font-display truncate text-base font-bold text-white">
+          <h3 className="font-display truncate text-base font-bold text-heading">
             {getTeamName(state, teamKey)}
           </h3>
         </div>
         <div className="text-right shrink-0">
-          <div className="font-mono-num text-[10px] text-slate-400">AVG ELO</div>
-          <div className="font-mono-num text-lg font-bold text-white">{avgElo}</div>
+          <div className="font-mono-num text-[10px] text-body">AVG ELO</div>
+          <div className="font-mono-num text-lg font-bold text-heading">{avgElo}</div>
         </div>
       </div>
 
@@ -53,7 +53,7 @@ export function TeamRosterPanel({
             return (
               <div
                 key={slotIdx}
-                className="font-mono-num flex items-center justify-between rounded-xl border border-dashed border-white/10 bg-[#0d0f15]/60 px-3.5 py-3 text-xs text-slate-500"
+                className="font-mono-num flex items-center justify-between rounded-none border border-dashed border-line bg-inset/60 px-3.5 py-3 text-xs text-muted"
               >
                 <span>SLOT 0{slotIdx + 1}</span>
                 <span>WAITING...</span>
@@ -65,7 +65,7 @@ export function TeamRosterPanel({
           return (
             <div
               key={player.id}
-              className="flex items-center justify-between gap-2.5 rounded-xl border border-white/8 bg-[#0d0f15] px-3 py-2.5"
+              className="flex items-center justify-between gap-2.5 rounded-none border border-line bg-inset px-3 py-2.5"
             >
               <div className="flex min-w-0 flex-1 items-center gap-2.5">
                 <Avatar
@@ -80,12 +80,12 @@ export function TeamRosterPanel({
                       <Star
                         size={12}
                         weight="fill"
-                        className={isA ? 'shrink-0 text-sky-400' : 'shrink-0 text-amber-400'}
+                        className={isA ? 'shrink-0 text-team-a' : 'shrink-0 text-heading'}
                       />
                     ) : null}
-                    <span className="truncate text-sm font-bold text-white">{player.name}</span>
+                    <span className="truncate text-sm font-bold text-heading">{player.name}</span>
                   </div>
-                  <div className="font-mono-num text-[11px] text-slate-400">{player.role}</div>
+                  <div className="font-mono-num text-[11px] text-body">{player.role}</div>
                 </div>
               </div>
               <EloBadge elo={player.elo} compact />

@@ -2,9 +2,11 @@
 
 > 🌐 **在线体验**：[http://120.55.85.184/](http://120.55.85.184/)
 
-专为 **CS2 5v5 内战（BO3 / BO5）** 与 **1v1 单挑排位赛（瑞士轮）** 打造的一站式云端实时组织平台，采用 **FACEIT 现代电竞平台风** 界面设计，打开浏览器即可建房开局，所有成员进度实时同步。
+专为 **CS2 5v5 内战（BO3 / BO5）** 与 **1v1 单挑排位赛（瑞士轮）** 打造的一站式云端实时组织平台，采用 **终末地工业科幻控制台风格** 界面设计，提供黑夜 / 白天双主题，打开浏览器即可建房开局，所有成员进度实时同步。
 
 ## 核心功能
+
+- **终末地风格与昼夜主题**：1px 工程细线、宽体标题、切角操作按钮与克制电光黄；顶栏可随时切换黑夜 / 白天模式并自动记忆。登录、大厅、选人、地图 BP、瑞士轮、战报与裁判台采用统一视觉系统，保留全部原有功能。
 
 - **双赛制自由切换**：同一房间内支持 **5v5 内战（BO3 / BO5）** 与 **1v1 单挑排位赛（2~16 人全场同步并排瑞士轮）**，满足十人内战与群内单挑锦标赛两种场景。
 - **点击即用与自由切座**：进房前填写游戏 ID、5E ELO、擅长位置与头像（支持本地 PNG/JPEG/WebP 自动压缩裁剪或配色徽章），个人档案自动记忆在本地浏览器；支持随机房号/密码与 `/?room=房间号` 邀请直达链接；大厅配备固定 6 槽位观众席，开赛前可自由切换参赛席与观众席，并支持「准备就绪」与房主全员点名。
@@ -53,44 +55,56 @@
 #### 01 · 进入房间
 支持填写玩家 ID、5E ELO、擅长位置与头像，一键生成随机房号与密码，提供邀请链接直达与「管理员/裁判通道」入口。
 
-![进入房间](./docs/screenshots/01_login_desktop.png)
+![进入房间](./docs/screenshots/endfield/01_login_night.png)
 
 #### 02 · 房间大厅
 支持 `BO3 / BO5 / 1V1 单挑` 赛制切换、10 人参赛席与 6 人观众席自由切座、全员就绪点名、双队长指定、3D 抛硬币决先手与自定义地图池。
 
-![房间大厅与席位管理](./docs/screenshots/02_lobby_desktop.png)
+![房间大厅与席位管理](./docs/screenshots/endfield/04_lobby_night.png)
 
 #### 03 · 5EPL 队长选人
 严格遵循 `1-2-2-2-1` 蛇形选人轮次与 30 秒倒计时，支持按位置筛选队员并实时对比双队均分。
 
-![5EPL 队长蛇形选人](./docs/screenshots/03_draft_desktop.png)
+![5EPL 队长蛇形选人](./docs/screenshots/endfield/08_draft_night.png)
 
 #### 04 · Major BO3 / BO5 地图 BP
 内置暗黑电竞氛围地图底图，支持 BO3 与 BO5 七图立柱流程、30 秒倒计时、逐图 CT/T 选边及下方实时 Pick'Em 胜负竞猜。
 
-![Major BO5 地图 BP 与胜负竞猜](./docs/screenshots/04_veto_done_desktop.png)
+![Major BO5 地图 BP 与胜负竞猜](./docs/screenshots/endfield/10_veto_day.png)
 
 #### 05 · 对阵总览与赛后战报
 完整展示双队阵容与 ELO 均分差、BO3 / BO5 总比分与逐图回合记录、Pick'Em 竞猜结算风向、赛后 MVP 投票厅及一键战报导出。
 
-![对阵总览、赛后比分与 MVP 投票](./docs/screenshots/05_summary_desktop.png)
+![对阵总览、赛后比分与 MVP 投票](./docs/screenshots/endfield/11_summary_day.png)
 
 ### 1v1 单挑排位赛（全场同步并排 · 瑞士轮）
 
 #### 06 · 1v1 单挑大厅
 支持 2~16 人弹性参赛与 6 槽位观众席自由切座，一站配置 MR35 单局规则、瑞士轮轮数、首轮 5E 种子配对（统一 `1000` 起步）与选手自助报分开关。
 
-![1v1 单挑排位大厅](./docs/screenshots/06_duel_lobby_12p.png)
+![1v1 单挑排位大厅](./docs/screenshots/endfield/07_duel_lobby_day.png)
 
 #### 07 · 全场同步并排赛场与瑞士轮战绩池图
 每轮所有对局同步并排铺开（支持并排网格 / 单行横排切换、状态与战绩池筛选、赛前期望胜率条及原地改分），下方联动可交互瑞士轮战绩池图与动态单挑排位榜。
 
-![1v1 全场同步并排排位赛场](./docs/screenshots/07_duel_3stages_live.png)
+![1v1 全场同步并排排位赛场](./docs/screenshots/endfield/12_duel_arena_night.png)
 
 #### 08 · 单挑赛果总览与跨轮战绩复盘
 自动颁发本场单挑王与五项趣味荣誉头衔，完整呈现最终排位榜、跨轮瑞士轮战绩池复盘、各轮分差变动、舞台预言榜与一键群战报导出。
 
-![1v1 单挑赛果总览与战报导出](./docs/screenshots/08_duel_summary_export.png)
+![1v1 单挑赛果总览与战报导出](./docs/screenshots/endfield/14_duel_summary_day.png)
+
+### 裁判控制台
+
+![裁判控制台](./docs/screenshots/endfield/16_admin_day.png)
+
+### 白天模式与手机界面
+
+![白天模式登录](./docs/screenshots/endfield/02_login_day.png)
+
+![手机登录](./docs/screenshots/endfield/03_login_mobile.png)
+
+视觉系统与验证记录见 [docs/ui-upgrade.md](./docs/ui-upgrade.md)。
 
 ## 环境要求与本地运行
 
@@ -113,7 +127,8 @@ npm start
 ```bash
 npm run dev       # 并发启动后端热重载 (3000) 与 Vite 前端热更新代理 (5173)
 npm test          # 运行核心引擎、安全策略与集成校验
-npm run test:e2e  # 运行 1v1 单挑排位多端 Playwright 回归（需本机安装 Python 与 Playwright）
+npm run test:e2e  # 黑夜模式：1v1 多端 Playwright 回归（需 Python、Playwright 与 Edge）
+npm run test:e2e -- --theme day  # 白天模式：同一完整多人流程回归
 ```
 
 开发模式下可直接访问 Vite 服务 `http://127.0.0.1:5173`（已配置 `/api` 与 `/socket.io` 代理转发至本地后端）。

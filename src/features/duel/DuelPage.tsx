@@ -143,23 +143,23 @@ export function DuelPage() {
   return (
     <section className="mx-auto max-w-[1440px] px-4 py-5 sm:px-6 space-y-5">
       {/* Duel Top Banner */}
-      <div className="esports-panel rounded-2xl border-t-2 border-t-[#ff5500] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+      <div className="esports-panel rounded-none border-t-2 border-t-accent p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-mono-num rounded bg-[#ff5500]/20 px-2 py-0.5 text-[11px] font-bold text-[#ff884d]">
+            <span className="font-mono-num rounded bg-accent/20 px-2 py-0.5 text-[11px] font-bold text-heading">
               1V1 SOLO RANKED // 全场同步瑞士轮
             </span>
-            <span className="font-mono-num rounded border border-emerald-400/35 bg-emerald-500/12 px-2 py-0.5 text-[11px] font-bold text-emerald-300">
+            <span className="font-mono-num rounded border border-line-strong bg-wash/12 px-2 py-0.5 text-[11px] font-bold text-positive">
               {duel.config.ruleNote}
             </span>
-            <span className="font-mono-num rounded border border-sky-400/30 bg-sky-500/10 px-2 py-0.5 text-[11px] text-sky-200">
+            <span className="font-mono-num rounded border border-line-strong bg-wash/10 px-2 py-0.5 text-[11px] text-team-a">
               起始排位分 {duel.config.startRating}（5E ELO 作种子排序）
             </span>
           </div>
 
-          <h2 className="font-display text-lg font-bold text-white sm:text-xl">
+          <h2 className="font-display text-lg font-bold text-heading sm:text-xl">
             第 {duel.currentRound} / {duel.config.totalRounds} 轮
-            <span className="font-mono-num ml-2.5 text-sm font-semibold text-slate-400">
+            <span className="font-mono-num ml-2.5 text-sm font-semibold text-body">
               本轮全部 {totalCount} 场同步进行 · 进度 {doneTotal}/{totalCount} 场 ·{' '}
               {duel.config.allowPlayerReport ? '已开启选手自助报分' : '仅房主/裁判录分'}
             </span>
@@ -171,7 +171,7 @@ export function DuelPage() {
             <button
               type="button"
               onClick={() => void sendAction('duel:nextRound')}
-              className="font-display inline-flex items-center gap-1.5 rounded-xl bg-[#ff5500] px-4 py-2 text-xs font-bold text-white shadow-[0_6px_18px_rgba(255,85,0,0.3)] transition hover:bg-[#ff6b22] active:scale-[0.98] cursor-pointer"
+              className="font-display inline-flex items-center gap-1.5 rounded-none bg-accent px-4 py-2 text-xs font-bold text-ink shadow-none transition hover:bg-accent  cursor-pointer"
             >
               <Lightning size={14} weight="fill" />
               <span>生成第 {duel.currentRound + 1} 轮对阵</span>
@@ -183,7 +183,7 @@ export function DuelPage() {
             <button
               type="button"
               onClick={() => void sendAction('duel:nextRound', { extendRound: true })}
-              className="font-display inline-flex items-center gap-1.5 rounded-xl border border-amber-400/45 bg-amber-500/12 px-3.5 py-2 text-xs font-bold text-amber-200 transition hover:bg-amber-500/25 cursor-pointer"
+              className="font-display inline-flex items-center gap-1.5 rounded-none border border-warning/45 bg-warning/12 px-3.5 py-2 text-xs font-bold text-heading transition hover:bg-warning/25 cursor-pointer"
             >
               <PlusCircle size={14} weight="bold" />
               <span>加赛第 {duel.currentRound + 1} 轮</span>
@@ -206,17 +206,17 @@ export function DuelPage() {
                   }
                 })
               }
-              className={`font-display inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition active:scale-[0.98] cursor-pointer ${
+              className={`font-display inline-flex items-center gap-1.5 rounded-none px-4 py-2 text-xs font-bold transition  cursor-pointer ${
                 duel.currentRoundDone && !duel.canNextRound
-                  ? 'bg-emerald-500 text-slate-950 hover:bg-emerald-400 shadow-[0_6px_18px_rgba(16,185,129,0.28)]'
-                  : 'border border-emerald-400/45 bg-emerald-500/12 text-emerald-300 hover:bg-emerald-500/25'
+                  ? 'bg-positive text-ink hover:bg-positive shadow-none'
+                  : 'border border-line-strong bg-wash/12 text-positive hover:bg-wash/25'
               }`}
             >
               <FlagCheckered size={14} weight="fill" />
               <span>{duel.completed ? '查看赛果总览' : '结束排位并结榜'}</span>
             </button>
           ) : duel.completed ? (
-            <span className="inline-flex items-center gap-1 rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-bold text-emerald-300">
+            <span className="inline-flex items-center gap-1 rounded-none border border-line-strong bg-wash/15 px-3 py-1.5 text-xs font-bold text-positive">
               <Trophy size={14} weight="fill" />
               排位赛已结榜
             </span>
@@ -226,33 +226,33 @@ export function DuelPage() {
 
       {/* Round Progress & Interactive Arena Controls */}
       <div
-        className="esports-panel rounded-2xl p-3.5 sm:px-5 space-y-3"
+        className="esports-panel rounded-none p-3.5 sm:px-5 space-y-3"
         data-testid="duel-arena-controls"
       >
         <div className="space-y-1.5">
           <div className="font-mono-num flex flex-wrap items-center justify-between gap-2 text-[11px]">
-            <div className="flex flex-wrap items-center gap-2 text-slate-300">
-              <span className="font-bold text-white">
+            <div className="flex flex-wrap items-center gap-2 text-body">
+              <span className="font-bold text-heading">
                 第 {duel.currentRound} 轮完赛进度：{doneTotal}/{totalCount}
               </span>
-              <span className="rounded border border-emerald-400/30 bg-emerald-500/12 px-1.5 py-0.2 text-[10px] text-emerald-300">
+              <span className="rounded border border-line-strong bg-wash/12 px-1.5 py-0.2 text-[10px] text-positive">
                 进行中 {liveCount}
               </span>
               {pendingCount > 0 ? (
-                <span className="rounded border border-amber-400/35 bg-amber-500/15 px-1.5 py-0.2 text-[10px] text-amber-200">
+                <span className="rounded border border-warning/35 bg-warning/15 px-1.5 py-0.2 text-[10px] text-heading">
                   待确认 {pendingCount}
                 </span>
               ) : null}
-              <span className="rounded border border-white/10 bg-white/5 px-1.5 py-0.2 text-[10px] text-slate-300">
+              <span className="rounded border border-line bg-wash/5 px-1.5 py-0.2 text-[10px] text-body">
                 已完赛 {completedCount}
               </span>
               {byeCount > 0 ? (
-                <span className="rounded border border-white/10 bg-white/5 px-1.5 py-0.2 text-[10px] text-slate-300">
+                <span className="rounded border border-line bg-wash/5 px-1.5 py-0.2 text-[10px] text-body">
                   轮空 {byeCount}
                 </span>
               ) : null}
               {pausedCount > 0 ? (
-                <span className="rounded border border-white/10 bg-white/5 px-1.5 py-0.2 text-[10px] text-slate-400">
+                <span className="rounded border border-line bg-wash/5 px-1.5 py-0.2 text-[10px] text-body">
                   暂停 {pausedCount}
                 </span>
               ) : null}
@@ -260,13 +260,13 @@ export function DuelPage() {
 
             {trackedParticipant ? (
               <div className="flex items-center gap-1.5">
-                <span className="rounded border border-[#ff5500]/50 bg-[#ff5500]/15 px-2 py-0.5 text-[10px] font-bold text-[#ff884d]">
+                <span className="rounded border border-accent/50 bg-accent/15 px-2 py-0.5 text-[10px] font-bold text-heading">
                   正在高亮：{trackedParticipant.name}
                 </span>
                 <button
                   type="button"
                   onClick={() => setTrackedPlayerId('')}
-                  className="inline-flex items-center gap-0.5 rounded border border-white/15 bg-white/5 px-1.5 py-0.5 text-[10px] text-slate-300 hover:bg-white/15 hover:text-white cursor-pointer"
+                  className="inline-flex items-center gap-0.5 rounded border border-line bg-wash/5 px-1.5 py-0.5 text-[10px] text-body hover:bg-wash/15 hover:text-heading cursor-pointer"
                 >
                   <X size={10} weight="bold" />
                   <span>取消高亮</span>
@@ -283,11 +283,11 @@ export function DuelPage() {
           />
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-white/8 pt-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-line pt-2.5">
           {/* Status & Pool Filters */}
           <div className="flex flex-wrap items-center gap-2">
             <div
-              className="inline-flex flex-wrap items-center rounded-lg border border-white/12 bg-[#0d0f15] p-0.5"
+              className="inline-flex flex-wrap items-center rounded-none border border-line bg-inset p-0.5"
               role="group"
               aria-label="对局状态筛选"
             >
@@ -303,10 +303,10 @@ export function DuelPage() {
                   key={item.id}
                   type="button"
                   onClick={() => setStatusFilter(item.id)}
-                  className={`font-mono-num rounded-md px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
+                  className={`font-mono-num rounded-none px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
                     statusFilter === item.id
-                      ? 'bg-[#ff5500] text-white'
-                      : 'text-slate-400 hover:text-white'
+                      ? 'bg-accent text-ink'
+                      : 'text-body hover:text-heading'
                   }`}
                 >
                   {item.label}
@@ -316,20 +316,20 @@ export function DuelPage() {
 
             {uniquePools.length >= 2 ? (
               <div
-                className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-white/12 bg-[#0d0f15] p-0.5"
+                className="inline-flex flex-wrap items-center gap-1 rounded-none border border-line bg-inset p-0.5"
                 role="group"
                 aria-label="战绩池筛选"
               >
-                <span className="inline-flex items-center gap-1 pl-1.5 pr-0.5 text-[10px] text-slate-500">
+                <span className="inline-flex items-center gap-1 pl-1.5 pr-0.5 text-[10px] text-muted">
                   <Funnel size={11} />
                 </span>
                 <button
                   type="button"
                   onClick={() => setPoolFilter('all')}
-                  className={`font-mono-num rounded-md px-2 py-1 text-[11px] font-bold transition cursor-pointer ${
+                  className={`font-mono-num rounded-none px-2 py-1 text-[11px] font-bold transition cursor-pointer ${
                     poolFilter === 'all'
-                      ? 'bg-sky-500 text-slate-950'
-                      : 'text-slate-400 hover:text-white'
+                      ? 'bg-team-a text-ink'
+                      : 'text-body hover:text-heading'
                   }`}
                 >
                   全部池
@@ -339,10 +339,10 @@ export function DuelPage() {
                     key={pk}
                     type="button"
                     onClick={() => setPoolFilter(pk)}
-                    className={`font-mono-num rounded-md px-2 py-1 text-[11px] font-bold transition cursor-pointer ${
+                    className={`font-mono-num rounded-none px-2 py-1 text-[11px] font-bold transition cursor-pointer ${
                       poolFilter === pk
-                        ? 'bg-sky-500 text-slate-950'
-                        : 'text-slate-400 hover:text-white'
+                        ? 'bg-team-a text-ink'
+                        : 'text-body hover:text-heading'
                     }`}
                   >
                     {pk} 池
@@ -355,7 +355,7 @@ export function DuelPage() {
               <button
                 type="button"
                 onClick={() => handleFocusMatch(myCurrentMatch.id)}
-                className="font-mono-num inline-flex items-center gap-1 rounded-lg border border-[#ff5500]/50 bg-[#ff5500]/15 px-2.5 py-1.5 text-[11px] font-bold text-[#ff884d] transition hover:bg-[#ff5500] hover:text-white cursor-pointer"
+                className="font-mono-num inline-flex items-center gap-1 rounded-none border border-accent/50 bg-accent/15 px-2.5 py-1.5 text-[11px] font-bold text-heading transition hover:bg-accent hover:text-ink cursor-pointer"
               >
                 <Crosshair size={12} weight="bold" />
                 <span>我的对局</span>
@@ -365,17 +365,17 @@ export function DuelPage() {
 
           {/* Side-by-Side Layout Mode Toggle */}
           <div
-            className="inline-flex items-center rounded-lg border border-white/12 bg-[#0d0f15] p-0.5"
+            className="inline-flex items-center rounded-none border border-line bg-inset p-0.5"
             role="group"
             aria-label="并排铺开布局模式"
           >
             <button
               type="button"
               onClick={() => setLayoutMode('grid')}
-              className={`font-mono-num inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
+              className={`font-mono-num inline-flex items-center gap-1 rounded-none px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
                 layoutMode === 'grid'
-                  ? 'bg-[#ff5500] text-white'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-accent text-ink'
+                  : 'text-body hover:text-heading'
               }`}
             >
               <SquaresFour size={13} weight="bold" />
@@ -384,10 +384,10 @@ export function DuelPage() {
             <button
               type="button"
               onClick={() => setLayoutMode('row')}
-              className={`font-mono-num inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
+              className={`font-mono-num inline-flex items-center gap-1 rounded-none px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
                 layoutMode === 'row'
-                  ? 'bg-[#ff5500] text-white'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-accent text-ink'
+                  : 'text-body hover:text-heading'
               }`}
             >
               <Columns size={13} weight="bold" />
@@ -399,7 +399,7 @@ export function DuelPage() {
 
       {/* All-Round Matches Parallel Side-by-Side Arena */}
       {visibleMatches.length === 0 ? (
-        <div className="esports-panel rounded-2xl border border-dashed border-white/12 p-8 text-center text-sm text-slate-400">
+        <div className="esports-panel rounded-none border border-dashed border-line p-8 text-center text-sm text-body">
           当前筛选条件下暂无匹配对局，请点击上方「全部」或「全部池」重置筛选。
         </div>
       ) : layoutMode === 'row' ? (

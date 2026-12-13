@@ -34,15 +34,15 @@ interface PickemPanelProps {
 const OUTCOME_BADGE: Record<Exclude<PickemOutcome, 'PENDING'>, { label: string; cls: string }> = {
   EXACT: {
     label: '精准命中',
-    cls: 'border-amber-400/55 bg-amber-400/18 text-amber-300'
+    cls: 'border-warning/55 bg-warning/18 text-heading'
   },
   HIT: {
     label: '猜中胜方',
-    cls: 'border-emerald-400/50 bg-emerald-400/15 text-emerald-300'
+    cls: 'border-line-strong bg-wash/15 text-positive'
   },
   MISS: {
     label: '预测落空',
-    cls: 'border-white/12 bg-white/5 text-slate-400'
+    cls: 'border-line bg-wash/5 text-body'
   }
 };
 
@@ -101,34 +101,34 @@ export function PickemPanel({ state, userId, compact = false }: PickemPanelProps
   const showVotesList = !compact || showVotesInCompact;
 
   return (
-    <div className="esports-panel rounded-2xl overflow-hidden">
+    <div className="esports-panel rounded-none overflow-hidden">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/8 bg-[#141720] px-4 py-3 sm:px-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-surface px-4 py-3 sm:px-5">
         <div className="flex flex-wrap items-center gap-2.5">
-          <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-amber-400/35 bg-amber-400/12 text-amber-300">
+          <span className="inline-flex h-7 w-7 items-center justify-center rounded-none border border-warning/35 bg-warning/12 text-heading">
             <Trophy size={15} weight="bold" />
           </span>
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="font-display text-sm font-bold tracking-wide text-white">
+              <h3 className="font-display text-sm font-bold tracking-wide text-heading">
                 SPECTATOR PICK&apos;EM // 胜负竞猜
               </h3>
               <span
-                className={`font-mono-num rounded-md border px-2 py-0.5 text-[10px] font-bold ${
+                className={`font-mono-num rounded-none border px-2 py-0.5 text-[10px] font-bold ${
                   state.pickem.locked
-                    ? 'border-[#ff5500]/45 bg-[#ff5500]/15 text-[#ff884d]'
-                    : 'border-emerald-400/40 bg-emerald-400/12 text-emerald-300'
+                    ? 'border-accent/45 bg-accent/15 text-heading'
+                    : 'border-line-strong bg-wash/12 text-positive'
                 }`}
               >
                 {state.pickem.locked ? '已封盘锁定' : '竞猜开放中'}
               </span>
               {state.pickem.spectatorOnly ? (
-                <span className="font-mono-num rounded-md border border-violet-400/40 bg-violet-400/12 px-2 py-0.5 text-[10px] font-semibold text-violet-300">
+                <span className="font-mono-num rounded-none border border-line-strong bg-wash/12 px-2 py-0.5 text-[10px] font-semibold text-signal">
                   仅观战席
                 </span>
               ) : null}
             </div>
-            <div className="font-mono-num mt-0.5 text-[11px] text-slate-400">
+            <div className="font-mono-num mt-0.5 text-[11px] text-body">
               观战席 {stats.spectatorTotal} 票 · 全房总计 {stats.totalVotes} 票
               {state.spectators.length > 0 ? ` · 当前观战席在线 ${state.spectators.length} 人` : ''}
             </div>
@@ -145,13 +145,13 @@ export function PickemPanel({ state, userId, compact = false }: PickemPanelProps
                     spectatorOnly: !state.pickem.spectatorOnly
                   })
                 }
-                className="font-mono-num inline-flex items-center gap-1.5 rounded-lg border border-white/12 bg-white/5 px-2.5 py-1.5 text-[11px] font-semibold text-slate-200 transition hover:border-white/25 hover:bg-white/10 cursor-pointer"
+                className="font-mono-num inline-flex items-center gap-1.5 rounded-none border border-line bg-wash/5 px-2.5 py-1.5 text-[11px] font-semibold text-heading transition hover:border-line hover:bg-wash/10 cursor-pointer"
                 title="切换仅观战席可投或全员可投"
               >
                 {state.pickem.spectatorOnly ? (
-                  <Eye size={13} weight="bold" className="text-violet-300" />
+                  <Eye size={13} weight="bold" className="text-signal" />
                 ) : (
-                  <Users size={13} weight="bold" className="text-sky-300" />
+                  <Users size={13} weight="bold" className="text-team-a" />
                 )}
                 <span>{state.pickem.spectatorOnly ? '仅观战席可投' : '全员可参与'}</span>
               </button>
@@ -161,10 +161,10 @@ export function PickemPanel({ state, userId, compact = false }: PickemPanelProps
                 onClick={() =>
                   void sendAction('pickem:toggleLock', { locked: !state.pickem.locked })
                 }
-                className={`font-mono-num inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition cursor-pointer ${
+                className={`font-mono-num inline-flex items-center gap-1.5 rounded-none border px-2.5 py-1.5 text-[11px] font-semibold transition cursor-pointer ${
                   state.pickem.locked
-                    ? 'border-emerald-400/40 bg-emerald-500/12 text-emerald-300 hover:bg-emerald-500/20'
-                    : 'border-[#ff5500]/45 bg-[#ff5500]/12 text-[#ff884d] hover:bg-[#ff5500]/22'
+                    ? 'border-line-strong bg-wash/12 text-positive hover:bg-wash/20'
+                    : 'border-accent/45 bg-accent/12 text-heading hover:bg-accent/22'
                 }`}
               >
                 {state.pickem.locked ? (
@@ -186,7 +186,7 @@ export function PickemPanel({ state, userId, compact = false }: PickemPanelProps
             <button
               type="button"
               onClick={() => setShowVotesInCompact((prev) => !prev)}
-              className="font-mono-num inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-[11px] text-slate-300 transition hover:bg-white/10 cursor-pointer"
+              className="font-mono-num inline-flex items-center gap-1 rounded-none border border-line bg-wash/5 px-2.5 py-1.5 text-[11px] text-body transition hover:bg-wash/10 cursor-pointer"
             >
               <span>{showVotesInCompact ? '收起明细' : `查看明细 (${stats.totalVotes})`}</span>
               {showVotesInCompact ? <CaretUp size={12} /> : <CaretDown size={12} />}
@@ -198,7 +198,7 @@ export function PickemPanel({ state, userId, compact = false }: PickemPanelProps
       <div className="space-y-4 p-4 sm:p-5">
         {/* Voting Controls */}
         {state.pickem.spectatorOnly && !amISpectator ? (
-          <div className="rounded-xl border border-violet-400/30 bg-violet-500/8 px-3.5 py-2.5 text-xs text-violet-200">
+          <div className="rounded-none border border-line-strong bg-wash/8 px-3.5 py-2.5 text-xs text-signal">
             房主已开启「仅观战席竞猜」模式，当前参赛选手仅可浏览实时支持率风向；如需全员互动可由房主切换为「全员可参与」。
           </div>
         ) : (
@@ -217,12 +217,12 @@ export function PickemPanel({ state, userId, compact = false }: PickemPanelProps
                     type="button"
                     disabled={!canVote}
                     onClick={() => void handlePickWinner(teamKey)}
-                    className={`group relative flex items-center justify-between gap-3 rounded-xl border p-3.5 text-left transition ${
+                    className={`group relative flex items-center justify-between gap-3 rounded-none border p-3.5 text-left transition ${
                       isSelected
                         ? isA
-                          ? 'team-a-glow bg-sky-500/12'
-                          : 'team-b-glow bg-amber-500/12'
-                        : 'border-white/10 bg-[#0d0f15] hover:border-white/25 hover:bg-[#141720]'
+                          ? 'team-a-glow bg-wash/12'
+                          : 'team-b-glow bg-warning/12'
+                        : 'border-line bg-inset hover:border-line hover:bg-surface'
                     } disabled:cursor-not-allowed disabled:opacity-65 cursor-pointer`}
                   >
                     <div className="min-w-0">
@@ -230,23 +230,23 @@ export function PickemPanel({ state, userId, compact = false }: PickemPanelProps
                         <span
                           className={`font-mono-num rounded px-1.5 py-0.5 text-[10px] font-bold ${
                             isA
-                              ? 'bg-sky-500/20 text-sky-300'
-                              : 'bg-amber-500/20 text-amber-300'
+                              ? 'bg-wash/20 text-team-a'
+                              : 'bg-warning/20 text-heading'
                           }`}
                         >
                           TEAM {teamKey}
                         </span>
-                        <span className="font-mono-num text-[11px] text-slate-400">
+                        <span className="font-mono-num text-[11px] text-body">
                           AVG {avgElo}
                         </span>
                         {isSelected ? (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-wash/20 px-2 py-0.5 text-[10px] font-bold text-positive">
                             <CheckCircle size={11} weight="fill" />
                             <span>我的支持</span>
                           </span>
                         ) : null}
                       </div>
-                      <div className="font-display mt-1.5 truncate text-base font-bold text-white">
+                      <div className="font-display mt-1.5 truncate text-base font-bold text-heading">
                         {getTeamName(state, teamKey)}
                       </div>
                     </div>
@@ -254,12 +254,12 @@ export function PickemPanel({ state, userId, compact = false }: PickemPanelProps
                     <div className="shrink-0 text-right">
                       <div
                         className={`font-mono-num text-lg font-bold ${
-                          isA ? 'text-sky-400' : 'text-amber-400'
+                          isA ? 'text-team-a' : 'text-heading'
                         }`}
                       >
                         {stats.totalVotes > 0 ? `${pct}%` : '--'}
                       </div>
-                      <div className="font-mono-num text-[11px] text-slate-400">
+                      <div className="font-mono-num text-[11px] text-body">
                         {votesCount} 票
                       </div>
                     </div>
@@ -269,19 +269,19 @@ export function PickemPanel({ state, userId, compact = false }: PickemPanelProps
             </div>
 
             {/* Score Prediction Chips */}
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/8 bg-[#0d0f15] px-3.5 py-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-none border border-line bg-inset px-3.5 py-2.5">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-mono-num text-[11px] font-semibold text-slate-400">
+                <span className="font-mono-num text-[11px] font-semibold text-body">
                   {seriesFormat} 比分预测（可选）：
                 </span>
                 <button
                   type="button"
                   disabled={!canVote}
                   onClick={() => void handlePickScore(null)}
-                  className={`font-mono-num rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 ${
+                  className={`font-mono-num rounded-none border px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 ${
                     activeScoreChoice === null
-                      ? 'border-white/30 bg-white/12 text-white'
-                      : 'border-white/10 bg-white/4 text-slate-400 hover:border-white/20 hover:text-slate-200'
+                      ? 'border-line bg-wash/12 text-heading'
+                      : 'border-line bg-wash/4 text-body hover:border-line hover:text-heading'
                   }`}
                 >
                   仅猜胜负
@@ -294,10 +294,10 @@ export function PickemPanel({ state, userId, compact = false }: PickemPanelProps
                       type="button"
                       disabled={!canVote}
                       onClick={() => void handlePickScore(scoreOpt)}
-                      className={`font-mono-num rounded-lg border px-2.5 py-1 text-[11px] font-bold transition cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 ${
+                      className={`font-mono-num rounded-none border px-2.5 py-1 text-[11px] font-bold transition cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 ${
                         active
-                          ? 'border-[#ff5500]/70 bg-[#ff5500]/20 text-[#ff884d]'
-                          : 'border-white/10 bg-white/4 text-slate-300 hover:border-white/25 hover:text-white'
+                          ? 'border-accent/70 bg-accent/20 text-heading'
+                          : 'border-line bg-wash/4 text-body hover:border-line hover:text-heading'
                       }`}
                     >
                       {scoreOpt}
@@ -307,12 +307,12 @@ export function PickemPanel({ state, userId, compact = false }: PickemPanelProps
               </div>
 
               {myVote ? (
-                <div className="font-mono-num text-[11px] text-slate-300">
-                  当前已投：<span className="font-bold text-white">{getTeamName(state, myVote.winner)}</span>
+                <div className="font-mono-num text-[11px] text-body">
+                  当前已投：<span className="font-bold text-heading">{getTeamName(state, myVote.winner)}</span>
                   {myVote.seriesScore ? ` · ${myVote.seriesScore}` : ' · 仅胜负'}
                 </div>
               ) : (
-                <div className="font-mono-num text-[11px] text-slate-500">
+                <div className="font-mono-num text-[11px] text-muted">
                   {state.pickem.locked ? '竞猜已锁定，等待赛果验票' : '点击上方阵营即可提交/改投'}
                 </div>
               )}
@@ -321,16 +321,16 @@ export function PickemPanel({ state, userId, compact = false }: PickemPanelProps
         )}
 
         {/* Distribution Bars */}
-        <div className="space-y-3 rounded-xl border border-white/8 bg-[#0d0f15] p-3.5">
+        <div className="space-y-3 rounded-none border border-line bg-inset p-3.5">
           <div className="space-y-1.5">
             <div className="flex items-center justify-between gap-2 text-xs font-bold">
-              <span className="font-mono-num truncate text-sky-400">
+              <span className="font-mono-num truncate text-team-a">
                 {state.room.teamAName} · {stats.totalVotes > 0 ? `${stats.teamAPct}%` : '0%'} ({stats.teamAVotes})
               </span>
-              <span className="font-mono-num shrink-0 text-[10px] uppercase tracking-wider text-slate-400">
+              <span className="font-mono-num shrink-0 text-[10px] uppercase tracking-wider text-body">
                 全房风向 ({stats.totalVotes})
               </span>
-              <span className="font-mono-num truncate text-amber-400">
+              <span className="font-mono-num truncate text-heading">
                 ({stats.teamBVotes}) {stats.totalVotes > 0 ? `${stats.teamBPct}%` : '0%'} · {state.room.teamBName}
               </span>
             </div>
@@ -345,15 +345,15 @@ export function PickemPanel({ state, userId, compact = false }: PickemPanelProps
           </div>
 
           {stats.spectatorTotal > 0 || state.spectators.length > 0 ? (
-            <div className="space-y-1.5 border-t border-white/6 pt-2.5">
+            <div className="space-y-1.5 border-t border-line pt-2.5">
               <div className="flex items-center justify-between gap-2 text-[11px] font-semibold">
-                <span className="font-mono-num truncate text-sky-300">
+                <span className="font-mono-num truncate text-team-a">
                   观战 A: {stats.spectatorTotal > 0 ? `${stats.spectatorAPct}%` : '0%'} ({stats.spectatorAVotes})
                 </span>
-                <span className="font-mono-num shrink-0 text-[10px] text-violet-300">
+                <span className="font-mono-num shrink-0 text-[10px] text-signal">
                   观战席专属风向 ({stats.spectatorTotal})
                 </span>
-                <span className="font-mono-num truncate text-amber-300">
+                <span className="font-mono-num truncate text-heading">
                   ({stats.spectatorBVotes}) {stats.spectatorTotal > 0 ? `${stats.spectatorBPct}%` : '0%'} :观战 B
                 </span>
               </div>
@@ -373,21 +373,21 @@ export function PickemPanel({ state, userId, compact = false }: PickemPanelProps
 
         {/* Post-Match Settlement Banner */}
         {summary.seriesWinner && stats.totalVotes > 0 ? (
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-400/35 bg-amber-500/10 px-3.5 py-2.5">
-            <div className="flex items-center gap-2 text-xs font-bold text-amber-200">
-              <Crown size={15} weight="fill" className="text-amber-300" />
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-none border border-warning/35 bg-warning/10 px-3.5 py-2.5">
+            <div className="flex items-center gap-2 text-xs font-bold text-heading">
+              <Crown size={15} weight="fill" className="text-heading" />
               <span>
                 赛果已出（{getTeamName(state, summary.seriesWinner)} {summary.winsA}:{summary.winsB}）· 自动验票结算
               </span>
             </div>
             <div className="font-mono-num flex flex-wrap items-center gap-2 text-[11px]">
-              <span className="rounded bg-amber-400/20 px-2 py-0.5 font-bold text-amber-200">
+              <span className="rounded bg-warning/20 px-2 py-0.5 font-bold text-heading">
                 精准命中 {stats.exactCount}
               </span>
-              <span className="rounded bg-emerald-400/20 px-2 py-0.5 font-bold text-emerald-200">
+              <span className="rounded bg-wash/20 px-2 py-0.5 font-bold text-positive">
                 猜中胜方 {stats.hitCount}
               </span>
-              <span className="rounded bg-white/8 px-2 py-0.5 text-slate-300">
+              <span className="rounded bg-wash/8 px-2 py-0.5 text-body">
                 落空 {stats.missCount}
               </span>
             </div>
@@ -397,7 +397,7 @@ export function PickemPanel({ state, userId, compact = false }: PickemPanelProps
         {/* Prediction Wall */}
         {showVotesList ? (
           state.pickem.votes.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-white/10 bg-[#0d0f15]/70 px-4 py-4 text-center text-xs text-slate-400">
+            <div className="rounded-none border border-dashed border-line bg-inset/70 px-4 py-4 text-center text-xs text-body">
               暂无竞猜记录——欢迎观战席与双方队员抢先预测本轮胜负与 {seriesFormat} 比分！
             </div>
           ) : (
@@ -409,35 +409,35 @@ export function PickemPanel({ state, userId, compact = false }: PickemPanelProps
                 return (
                   <div
                     key={vote.userId}
-                    className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2 ${
+                    className={`flex items-center justify-between gap-2 rounded-none border px-3 py-2 ${
                       vote.userId === userId
-                        ? 'border-[#ff5500]/45 bg-[#ff5500]/8'
-                        : 'border-white/8 bg-[#0d0f15]'
+                        ? 'border-accent/45 bg-accent/8'
+                        : 'border-line bg-inset'
                     }`}
                   >
                     <div className="flex min-w-0 items-center gap-2">
                       <Avatar name={vote.voterName} color={vote.voterColor} size="sm" />
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5">
-                          <span className="truncate text-xs font-bold text-white">
+                          <span className="truncate text-xs font-bold text-heading">
                             {vote.voterName}
                           </span>
                           <span
                             className={`font-mono-num shrink-0 rounded px-1 py-0.5 text-[9px] font-semibold ${
                               vote.isSpectator
-                                ? 'bg-violet-500/20 text-violet-300'
-                                : 'bg-white/8 text-slate-300'
+                                ? 'bg-wash/20 text-signal'
+                                : 'bg-wash/8 text-body'
                             }`}
                           >
                             {vote.isSpectator ? '观战' : '队员'}
                           </span>
                         </div>
                         <div className="font-mono-num mt-0.5 flex items-center gap-1.5 text-[11px]">
-                          <span className={isTeamA ? 'text-sky-400 font-bold' : 'text-amber-400 font-bold'}>
+                          <span className={isTeamA ? 'text-team-a font-bold' : 'text-heading font-bold'}>
                             {getTeamName(state, vote.winner)}
                           </span>
                           {vote.seriesScore ? (
-                            <span className="rounded bg-white/8 px-1.5 py-0.2 text-[10px] text-slate-200">
+                            <span className="rounded bg-wash/8 px-1.5 py-0.2 text-[10px] text-heading">
                               {vote.seriesScore}
                             </span>
                           ) : null}
@@ -447,7 +447,7 @@ export function PickemPanel({ state, userId, compact = false }: PickemPanelProps
 
                     {outcome !== 'PENDING' ? (
                       <span
-                        className={`font-mono-num shrink-0 rounded-md border px-2 py-0.5 text-[10px] font-bold ${OUTCOME_BADGE[outcome].cls}`}
+                        className={`font-mono-num shrink-0 rounded-none border px-2 py-0.5 text-[10px] font-bold ${OUTCOME_BADGE[outcome].cls}`}
                       >
                         {OUTCOME_BADGE[outcome].label}
                       </span>

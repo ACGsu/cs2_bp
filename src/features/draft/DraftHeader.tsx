@@ -31,20 +31,20 @@ export function DraftHeader({ state, isHost, isAdmin = false }: DraftHeaderProps
     : getDraftTurnTeam(state, state.draft.stepIndex);
 
   return (
-    <div className="esports-panel rounded-2xl p-4 sm:p-5 space-y-4">
+    <div className="esports-panel rounded-none p-4 sm:p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="font-display rounded-md bg-[#ff5500] px-2.5 py-1 text-xs font-bold tracking-wider text-white">
+          <span className="font-display rounded-none bg-accent px-2.5 py-1 text-xs font-bold tracking-wider text-ink">
             5EPL DRAFT
           </span>
           {state.draft.completed ? (
-            <h2 className="font-display text-lg font-bold text-emerald-400 sm:text-xl">
+            <h2 className="font-display text-lg font-bold text-heading sm:text-xl">
               ROSTERS LOCKED // 5V5 阵容已锁定
             </h2>
           ) : (
-            <h2 className="font-display text-lg font-bold text-white sm:text-xl">
+            <h2 className="font-display text-lg font-bold text-heading sm:text-xl">
               PICK #{state.draft.stepIndex + 1} ·{' '}
-              <span className={turnTeam === 'A' ? 'text-sky-400' : 'text-amber-400'}>
+              <span className={turnTeam === 'A' ? 'text-team-a' : 'text-heading'}>
                 {turnTeam ? getTeamName(state, turnTeam) : ''}
               </span>{' '}
               选人回合
@@ -60,9 +60,9 @@ export function DraftHeader({ state, isHost, isAdmin = false }: DraftHeaderProps
                 <button
                   type="button"
                   onClick={() => void sendAction('draft:autoComplete')}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/12 bg-white/5 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-white/25 hover:bg-white/10 active:scale-[0.98] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-none border border-line bg-wash/5 px-3 py-2 text-xs font-semibold text-heading transition hover:border-line hover:bg-wash/10  cursor-pointer"
                 >
-                  <Lightning size={14} weight="bold" className="text-[#ff7733]" />
+                  <Lightning size={14} weight="bold" className="text-heading" />
                   <span>自动选人</span>
                 </button>
               ) : null}
@@ -71,7 +71,7 @@ export function DraftHeader({ state, isHost, isAdmin = false }: DraftHeaderProps
             <button
               type="button"
               onClick={() => void sendAction('veto:start')}
-              className="font-display inline-flex items-center gap-1.5 rounded-xl bg-[#ff5500] px-4 py-2 text-xs font-bold tracking-wider text-white shadow-[0_6px_20px_rgba(255,85,0,0.3)] transition hover:bg-[#ff6b22] active:scale-[0.98] cursor-pointer"
+              className="font-display inline-flex items-center gap-1.5 rounded-none bg-accent px-4 py-2 text-xs font-bold tracking-wider text-ink shadow-none transition hover:bg-accent  cursor-pointer"
             >
               <span>进入 {getSeriesFormat(state)} 地图 BP</span>
               <ArrowRight size={14} weight="bold" />
@@ -83,7 +83,7 @@ export function DraftHeader({ state, isHost, isAdmin = false }: DraftHeaderProps
               type="button"
               disabled={!state.draft.history.length}
               onClick={() => void sendAction('draft:undo')}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/12 bg-white/5 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-white/25 hover:bg-white/10 active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-none border border-line bg-wash/5 px-3 py-2 text-xs font-semibold text-heading transition hover:border-line hover:bg-wash/10  disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
             >
               <ArrowCounterClockwise size={14} weight="bold" />
               <span>撤销</span>
@@ -97,10 +97,10 @@ export function DraftHeader({ state, isHost, isAdmin = false }: DraftHeaderProps
                 onClick={() =>
                   void sendAction('admin:toggleFreeze', { frozen: !state.adminControl.frozen })
                 }
-                className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-bold transition cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 rounded-none border px-3 py-2 text-xs font-bold transition cursor-pointer ${
                   state.adminControl.frozen
-                    ? 'border-emerald-400/50 bg-emerald-500/20 text-emerald-200 hover:bg-emerald-500/30'
-                    : 'border-rose-500/45 bg-rose-500/12 text-rose-200 hover:bg-rose-500/25'
+                    ? 'border-line-strong bg-wash/20 text-positive hover:bg-wash/30'
+                    : 'border-warning/45 bg-warning/12 text-heading hover:bg-warning/25'
                 }`}
               >
                 {state.adminControl.frozen ? (
@@ -129,14 +129,14 @@ export function DraftHeader({ state, isHost, isAdmin = false }: DraftHeaderProps
                     }
                   })
                 }
-                className="inline-flex items-center gap-1 rounded-lg border border-purple-400/45 bg-purple-500/14 px-2.5 py-2 text-xs font-semibold text-purple-200 hover:bg-purple-500/25 cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-none border border-line-strong bg-wash/14 px-2.5 py-2 text-xs font-semibold text-signal hover:bg-wash/25 cursor-pointer"
               >
                 <span>仅重选人</span>
               </button>
               <button
                 type="button"
                 onClick={() => setAdminDrawerOpen(true)}
-                className="inline-flex items-center gap-1 rounded-lg border border-purple-400/45 bg-purple-500/20 px-2.5 py-2 text-xs font-bold text-purple-100 hover:bg-purple-500/35 cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-none border border-line-strong bg-wash/20 px-2.5 py-2 text-xs font-bold text-signal hover:bg-wash/35 cursor-pointer"
               >
                 <SlidersHorizontal size={14} weight="bold" />
                 <span>干涉台</span>
@@ -155,18 +155,18 @@ export function DraftHeader({ state, isHost, isAdmin = false }: DraftHeaderProps
 
           const cellCls = curr
             ? team === 'A'
-              ? 'border-sky-400 bg-sky-500/20 text-sky-200 shadow-[0_0_14px_rgba(56,189,248,0.25)]'
-              : 'border-amber-400 bg-amber-500/20 text-amber-200 shadow-[0_0_14px_rgba(245,158,11,0.25)]'
+              ? 'border-line-strong bg-wash/20 text-team-a shadow-none'
+              : 'border-warning bg-warning/20 text-heading shadow-none'
             : done
-            ? 'border-white/6 bg-white/[0.03] text-slate-500 line-through'
+            ? 'border-line bg-wash/[0.03] text-muted line-through'
             : team === 'A'
-            ? 'border-sky-500/20 bg-sky-500/[0.04] text-sky-300/75'
-            : 'border-amber-500/20 bg-amber-500/[0.04] text-amber-300/75';
+            ? 'border-line-strong bg-wash/[0.04] text-team-a/75'
+            : 'border-warning/20 bg-warning/[0.04] text-heading/75';
 
           return (
             <div
               key={idx}
-              className={`font-mono-num rounded-lg border px-2 py-1.5 text-center text-[11px] font-bold transition ${cellCls}`}
+              className={`font-mono-num rounded-none border px-2 py-1.5 text-center text-[11px] font-bold transition ${cellCls}`}
             >
               #{idx + 1} {team === 'A' ? 'TEAM A' : 'TEAM B'}
             </div>

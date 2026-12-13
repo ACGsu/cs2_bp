@@ -40,7 +40,7 @@ export function ConfirmModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg border border-white/12 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:bg-white/10 active:scale-[0.98] cursor-pointer"
+            className="rounded-none border border-line bg-wash/5 px-3.5 py-1.5 text-xs font-semibold text-heading transition hover:bg-wash/10  cursor-pointer"
           >
             取消
           </button>
@@ -48,10 +48,10 @@ export function ConfirmModal({
             type="button"
             disabled={submitting}
             onClick={() => void handleConfirm()}
-            className={`rounded-lg px-4 py-1.5 text-xs font-bold transition active:scale-[0.98] cursor-pointer disabled:opacity-50 ${
+            className={`rounded-none px-4 py-1.5 text-xs font-bold transition  cursor-pointer disabled:opacity-50 ${
               danger
-                ? 'border border-rose-500/50 bg-rose-500/20 text-rose-200 hover:bg-rose-500 hover:text-white'
-                : 'bg-[#ff5500] text-white hover:bg-[#ff6b22]'
+                ? 'end-delete border'
+                : 'bg-accent text-ink hover:bg-accent'
             }`}
           >
             {confirmLabel}
@@ -59,7 +59,7 @@ export function ConfirmModal({
         </>
       }
     >
-      <p className="text-sm leading-relaxed text-slate-300">{message}</p>
+      <p className="text-sm leading-relaxed text-body">{message}</p>
     </ModalShell>
   );
 }

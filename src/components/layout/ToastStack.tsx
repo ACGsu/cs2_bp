@@ -7,23 +7,23 @@ const TOAST_STYLES: Record<
   { border: string; text: string; Icon: typeof Info }
 > = {
   info: {
-    border: 'border-l-[#38bdf8]',
-    text: 'text-sky-200',
+    border: 'border-l-accent',
+    text: 'text-team-a',
     Icon: Info
   },
   success: {
-    border: 'border-l-emerald-500',
-    text: 'text-emerald-200',
+    border: 'border-l-line-strong',
+    text: 'text-positive',
     Icon: CheckCircle
   },
   warn: {
-    border: 'border-l-amber-500',
-    text: 'text-amber-200',
+    border: 'border-l-warning',
+    text: 'text-heading',
     Icon: Warning
   },
   error: {
-    border: 'border-l-rose-500',
-    text: 'text-rose-200',
+    border: 'border-l-warning',
+    text: 'text-heading',
     Icon: XCircle
   }
 };
@@ -45,17 +45,17 @@ export function ToastStack() {
         return (
           <div
             key={item.id}
-            className={`toast-enter pointer-events-auto flex items-center gap-2.5 rounded-xl border border-white/10 border-l-4 ${meta.border} bg-[#191c26]/95 backdrop-blur-md px-3.5 py-2.5 shadow-[0_14px_32px_rgba(0,0,0,0.55)]`}
+            className={`toast-enter ${item.type === 'error' || item.type === 'warn' ? 'end-warning' : ''} pointer-events-auto flex items-center gap-2.5 rounded-none border border-line border-l-4 ${meta.border} bg-elevated/95  px-3.5 py-2.5 shadow-none`}
           >
             <Icon size={17} weight="fill" className={`shrink-0 ${meta.text}`} />
-            <span className="flex-1 text-xs font-medium leading-snug text-slate-100">
+            <span className="flex-1 text-xs font-medium leading-snug text-heading">
               {item.message}
             </span>
             <button
               type="button"
               onClick={() => dismissToast(item.id)}
               aria-label="关闭通知"
-              className="shrink-0 rounded p-0.5 text-slate-400 transition hover:bg-white/10 hover:text-white cursor-pointer"
+              className="shrink-0 rounded p-0.5 text-body transition hover:bg-wash/10 hover:text-heading cursor-pointer"
             >
               <X size={13} weight="bold" />
             </button>

@@ -62,17 +62,17 @@ export function DuelSummaryView({ state, userId, isHost }: DuelSummaryViewProps)
   return (
     <section className="mx-auto max-w-[1400px] px-4 py-5 sm:px-6 space-y-5">
       {/* Header & Export Toolbar */}
-      <div className="esports-panel rounded-2xl border-t-2 border-t-[#ff5500] p-5 flex flex-wrap items-center justify-between gap-4">
+      <div className="esports-panel rounded-none border-t-2 border-t-accent p-5 flex flex-wrap items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-mono-num text-xs font-bold tracking-wider text-[#ff884d]">
+            <span className="font-mono-num text-xs font-bold tracking-wider text-heading">
               1V1 SOLO RANKED REPORT // ROOM #{state.roomId}
             </span>
-            <span className="font-mono-num inline-flex items-center gap-1 rounded border border-emerald-400/35 bg-emerald-500/12 px-2 py-0.5 text-[11px] font-bold text-emerald-300">
+            <span className="font-mono-num inline-flex items-center gap-1 rounded border border-line-strong bg-wash/12 px-2 py-0.5 text-[11px] font-bold text-positive">
               {duel.config.ruleNote} · 统一起始 {duel.config.startRating} 分
             </span>
           </div>
-          <h2 className="font-display text-xl font-bold text-white sm:text-2xl">
+          <h2 className="font-display text-xl font-bold text-heading sm:text-2xl">
             {state.room.title}
           </h2>
         </div>
@@ -81,7 +81,7 @@ export function DuelSummaryView({ state, userId, isHost }: DuelSummaryViewProps)
           <button
             type="button"
             onClick={() => void handleCopyReport()}
-            className="font-display inline-flex items-center gap-1.5 rounded-xl bg-[#ff5500] px-4 py-2 text-xs font-bold text-white shadow-[0_6px_18px_rgba(255,85,0,0.3)] transition hover:bg-[#ff6b22] active:scale-[0.98] cursor-pointer"
+            className="font-display inline-flex items-center gap-1.5 rounded-none bg-accent px-4 py-2 text-xs font-bold text-ink shadow-none transition hover:bg-accent  cursor-pointer"
           >
             <Copy size={14} weight="bold" />
             <span>复制战报文本</span>
@@ -90,7 +90,7 @@ export function DuelSummaryView({ state, userId, isHost }: DuelSummaryViewProps)
           <button
             type="button"
             onClick={() => void handleCopyJson()}
-            className="font-mono-num inline-flex items-center gap-1.5 rounded-xl border border-white/12 bg-white/5 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-white/25 hover:bg-white/10 cursor-pointer"
+            className="font-mono-num inline-flex items-center gap-1.5 rounded-none border border-line bg-wash/5 px-3 py-2 text-xs font-semibold text-heading transition hover:border-line hover:bg-wash/10 cursor-pointer"
           >
             <Code size={14} weight="bold" />
             <span>复制 JSON</span>
@@ -99,7 +99,7 @@ export function DuelSummaryView({ state, userId, isHost }: DuelSummaryViewProps)
           <button
             type="button"
             onClick={handleDownloadJson}
-            className="font-mono-num inline-flex items-center gap-1.5 rounded-xl border border-white/12 bg-white/5 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-white/25 hover:bg-white/10 cursor-pointer"
+            className="font-mono-num inline-flex items-center gap-1.5 rounded-none border border-line bg-wash/5 px-3 py-2 text-xs font-semibold text-heading transition hover:border-line hover:bg-wash/10 cursor-pointer"
           >
             <DownloadSimple size={14} weight="bold" />
             <span>下载档案</span>
@@ -110,7 +110,7 @@ export function DuelSummaryView({ state, userId, isHost }: DuelSummaryViewProps)
               <button
                 type="button"
                 onClick={() => void sendAction('duel:reopen')}
-                className="font-display inline-flex items-center gap-1.5 rounded-xl border border-sky-400/45 bg-sky-500/12 px-3.5 py-2 text-xs font-bold text-sky-200 transition hover:bg-sky-500/25 cursor-pointer"
+                className="font-display inline-flex items-center gap-1.5 rounded-none border border-line-strong bg-wash/12 px-3.5 py-2 text-xs font-bold text-team-a transition hover:bg-wash/25 cursor-pointer"
               >
                 <ArrowLeft size={14} weight="bold" />
                 <span>返回赛场继续/改判</span>
@@ -129,7 +129,7 @@ export function DuelSummaryView({ state, userId, isHost }: DuelSummaryViewProps)
                     }
                   })
                 }
-                className="font-display inline-flex items-center gap-1.5 rounded-xl border border-[#ff5500]/50 bg-[#ff5500]/12 px-3.5 py-2 text-xs font-bold text-[#ff884d] transition hover:bg-[#ff5500] hover:text-white cursor-pointer"
+                className="font-display inline-flex items-center gap-1.5 rounded-none border border-accent/50 bg-accent/12 px-3.5 py-2 text-xs font-bold text-heading transition hover:bg-accent hover:text-ink cursor-pointer"
               >
                 <ArrowCounterClockwise size={14} weight="bold" />
                 <span>开启新一轮</span>
@@ -141,27 +141,27 @@ export function DuelSummaryView({ state, userId, isHost }: DuelSummaryViewProps)
 
       {/* Champion Highlight */}
       {champion ? (
-        <div className="esports-panel-elevated rounded-2xl border border-amber-400/35 bg-gradient-to-r from-amber-500/12 via-[#141720] to-[#ff5500]/12 p-5 flex flex-wrap items-center justify-between gap-4">
+        <div className="esports-panel-elevated rounded-none border border-warning/35 bg-surface    p-5 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-amber-400/50 bg-amber-400/20 text-amber-300">
+            <div className="flex h-12 w-12 items-center justify-center rounded-none border border-warning/50 bg-warning/20 text-heading">
               <Trophy size={26} weight="fill" />
             </div>
             <div>
-              <div className="font-mono-num text-[11px] font-bold uppercase tracking-wider text-amber-300">
+              <div className="font-mono-num text-[11px] font-bold uppercase tracking-wider text-heading">
                 CHAMPION // 本场单挑王
               </div>
-              <div className="font-display text-2xl font-bold text-white">{champion.name}</div>
+              <div className="font-display text-2xl font-bold text-heading">{champion.name}</div>
             </div>
           </div>
 
           <div className="font-mono-num flex flex-wrap items-center gap-3 text-xs">
-            <span className="rounded-lg border border-white/12 bg-black/30 px-3 py-1.5 font-bold text-white">
+            <span className="rounded-none border border-line bg-black/30 px-3 py-1.5 font-bold text-heading">
               战绩：{champion.wins} 胜 {champion.losses} 负
             </span>
-            <span className="rounded-lg border border-emerald-400/35 bg-emerald-500/15 px-3 py-1.5 font-bold text-emerald-300">
+            <span className="rounded-none border border-line-strong bg-wash/15 px-3 py-1.5 font-bold text-positive">
               最终排位分：{champion.rating} ({champion.ratingDelta >= 0 ? `+${champion.ratingDelta}` : champion.ratingDelta})
             </span>
-            <span className="rounded-lg border border-white/12 bg-black/30 px-3 py-1.5 text-slate-200">
+            <span className="rounded-none border border-line bg-black/30 px-3 py-1.5 text-heading">
               净胜回合：{champion.roundDiff >= 0 ? `+${champion.roundDiff}` : champion.roundDiff}
             </span>
           </div>
@@ -174,9 +174,9 @@ export function DuelSummaryView({ state, userId, isHost }: DuelSummaryViewProps)
           {duel.awards.map((aw) => (
             <div
               key={aw.id}
-              className="esports-panel rounded-2xl border border-white/10 p-4 space-y-1.5"
+              className="esports-panel rounded-none border border-line p-4 space-y-1.5"
             >
-              <div className="flex items-center gap-1.5 text-xs font-bold text-[#ff884d]">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-heading">
                 {aw.id === 'streakKing' ? (
                   <Fire size={14} weight="fill" />
                 ) : aw.id === 'upsetKing' ? (
@@ -186,11 +186,11 @@ export function DuelSummaryView({ state, userId, isHost }: DuelSummaryViewProps)
                 )}
                 <span>{aw.title}</span>
               </div>
-              <div className="font-display truncate text-base font-bold text-white">
+              <div className="font-display truncate text-base font-bold text-heading">
                 {aw.playerName}
               </div>
-              <div className="text-[11px] text-slate-400 truncate">{aw.subtitle}</div>
-              <div className="font-mono-num text-[11px] font-bold text-emerald-300">{aw.metric}</div>
+              <div className="text-[11px] text-body truncate">{aw.subtitle}</div>
+              <div className="font-mono-num text-[11px] font-bold text-positive">{aw.metric}</div>
             </div>
           ))}
         </div>
@@ -208,9 +208,9 @@ export function DuelSummaryView({ state, userId, isHost }: DuelSummaryViewProps)
       <DuelSwissPoolDiagram duel={duel} myPlayerId={myPlayer?.id || null} />
 
       {/* Round-by-Round Match History */}
-      <div className="esports-panel rounded-2xl overflow-hidden">
-        <div className="border-b border-white/8 bg-[#141720] px-4 py-3 sm:px-5">
-          <h3 className="font-display text-sm font-bold text-white">
+      <div className="esports-panel rounded-none overflow-hidden">
+        <div className="border-b border-line bg-surface px-4 py-3 sm:px-5">
+          <h3 className="font-display text-sm font-bold text-heading">
             ALL ROUNDS // 各轮赛果与排位分变动明细
           </h3>
         </div>
@@ -221,7 +221,7 @@ export function DuelSummaryView({ state, userId, isHost }: DuelSummaryViewProps)
               .sort((a, b) => a.orderInRound - b.orderInRound);
             return (
               <div key={r} className="space-y-2">
-                <div className="font-mono-num text-xs font-bold text-slate-400">第 {r} 轮</div>
+                <div className="font-mono-num text-xs font-bold text-body">第 {r} 轮</div>
                 <div className="grid grid-cols-1 gap-2 md:grid-cols-2 lg:grid-cols-3">
                   {list.map((m) => {
                     const p1 = participantById.get(m.p1Id);
@@ -231,10 +231,10 @@ export function DuelSummaryView({ state, userId, isHost }: DuelSummaryViewProps)
                       return (
                         <div
                           key={m.id}
-                          className="flex items-center justify-between rounded-xl border border-white/8 bg-[#0d0f15] px-3 py-2 text-xs"
+                          className="flex items-center justify-between rounded-none border border-line bg-inset px-3 py-2 text-xs"
                         >
-                          <span className="font-bold text-white">{p1?.name}</span>
-                          <span className="font-mono-num text-[11px] text-emerald-300">
+                          <span className="font-bold text-heading">{p1?.name}</span>
+                          <span className="font-mono-num text-[11px] text-positive">
                             BYE 轮空 (+1胜)
                           </span>
                         </div>
@@ -243,30 +243,30 @@ export function DuelSummaryView({ state, userId, isHost }: DuelSummaryViewProps)
                     return (
                       <div
                         key={m.id}
-                        className="flex items-center justify-between gap-2 rounded-xl border border-white/8 bg-[#0d0f15] px-3 py-2 text-xs"
+                        className="flex items-center justify-between gap-2 rounded-none border border-line bg-inset px-3 py-2 text-xs"
                       >
                         <div className="flex items-center gap-1.5 min-w-0">
                           <span
                             className={`truncate ${
-                              p1Won ? 'font-bold text-emerald-300' : 'text-slate-300'
+                              p1Won ? 'font-bold text-positive' : 'text-body'
                             }`}
                           >
                             {p1?.name}
                           </span>
-                          <span className="font-mono-num shrink-0 rounded bg-black/50 px-1.5 py-0.5 font-bold text-white">
+                          <span className="font-mono-num shrink-0 rounded bg-black/50 px-1.5 py-0.5 font-bold text-heading">
                             {m.forfeit ? 'FF' : `${m.score1 ?? '-'}:${m.score2 ?? '-'}`}
                           </span>
                           <span
                             className={`truncate ${
                               m.status === 'completed' && !p1Won
-                                ? 'font-bold text-emerald-300'
-                                : 'text-slate-300'
+                                ? 'font-bold text-positive'
+                                : 'text-body'
                             }`}
                           >
                             {p2?.name}
                           </span>
                         </div>
-                        <span className="font-mono-num shrink-0 text-[10px] font-bold text-emerald-300">
+                        <span className="font-mono-num shrink-0 text-[10px] font-bold text-positive">
                           {m.status === 'completed' ? `±${m.ratingDelta}分` : '未完赛'}
                         </span>
                       </div>
@@ -283,11 +283,11 @@ export function DuelSummaryView({ state, userId, isHost }: DuelSummaryViewProps)
       <DuelPickemCard leaders={duel.pickemLeaderboard} />
 
       {/* Copyable Report Preview */}
-      <div className="esports-panel rounded-2xl p-4 sm:p-5 space-y-2">
-        <div className="font-mono-num text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+      <div className="esports-panel rounded-none p-4 sm:p-5 space-y-2">
+        <div className="font-mono-num text-[11px] font-semibold uppercase tracking-wider text-body">
           群战报纯文本预览（可直接复制发群汇总）
         </div>
-        <pre className="font-mono-num m-0 overflow-x-auto whitespace-pre-wrap rounded-xl border border-white/8 bg-[#0d0f15] p-4 text-xs leading-relaxed text-slate-200">
+        <pre className="font-mono-num m-0 overflow-x-auto whitespace-pre-wrap rounded-none border border-line bg-inset p-4 text-xs leading-relaxed text-heading">
           {reportText}
         </pre>
       </div>

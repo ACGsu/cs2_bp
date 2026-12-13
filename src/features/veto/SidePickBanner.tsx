@@ -20,22 +20,22 @@ export function SidePickBanner({ state, userId }: SidePickBannerProps) {
   const canSide = canActAsTeam(state, userId, pending.sidePicker, isAdmin);
 
   return (
-    <div className="esports-panel-elevated rounded-2xl border-[#ff5500]/50 bg-gradient-to-r from-[#ff5500]/12 via-[#191c26] to-[#191c26] p-4 sm:p-5">
+    <div className="esports-panel-elevated rounded-none border-accent/50 bg-surface    p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
           {mapMeta ? (
             <img
               src={mapMeta.image}
               alt={mapMeta.name}
-              className="h-14 w-11 shrink-0 rounded-lg border border-white/15 object-cover"
+              className="h-14 w-11 shrink-0 rounded-none border border-line object-cover"
             />
           ) : null}
           <div>
-            <div className="font-mono-num text-xs font-bold text-[#ff884d]">
+            <div className="font-mono-num text-xs font-bold text-heading">
               MAP {pending.mapNum} · {mapMeta ? `${mapMeta.name} (${mapMeta.cn})` : pending.mapId}
             </div>
-            <div className="font-display mt-0.5 text-lg font-bold text-white sm:text-xl">
-              <span className={pending.sidePicker === 'A' ? 'text-sky-400' : 'text-amber-400'}>
+            <div className="font-display mt-0.5 text-lg font-bold text-heading sm:text-xl">
+              <span className={pending.sidePicker === 'A' ? 'text-team-a' : 'text-heading'}>
                 {getTeamName(state, pending.sidePicker)}
               </span>{' '}
               选择开局阵营
@@ -48,7 +48,7 @@ export function SidePickBanner({ state, userId }: SidePickBannerProps) {
             type="button"
             disabled={!canSide}
             onClick={() => void sendAction('veto:side', { side: 'CT' })}
-            className="font-display inline-flex items-center gap-2 rounded-xl bg-sky-500 px-4 py-2.5 text-xs font-bold text-slate-950 shadow-[0_6px_18px_rgba(56,189,248,0.28)] transition hover:bg-sky-400 active:scale-[0.98] disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
+            className="font-display inline-flex items-center gap-2 rounded-none bg-team-a px-4 py-2.5 text-xs font-bold text-ink shadow-none transition hover:bg-team-a  disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
           >
             <Shield size={15} weight="fill" />
             <span>START CT (反恐精英)</span>
@@ -57,7 +57,7 @@ export function SidePickBanner({ state, userId }: SidePickBannerProps) {
             type="button"
             disabled={!canSide}
             onClick={() => void sendAction('veto:side', { side: 'T' })}
-            className="font-display inline-flex items-center gap-2 rounded-xl bg-amber-500 px-4 py-2.5 text-xs font-bold text-slate-950 shadow-[0_6px_18px_rgba(245,158,11,0.28)] transition hover:bg-amber-400 active:scale-[0.98] disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
+            className="font-display inline-flex items-center gap-2 rounded-none bg-warning px-4 py-2.5 text-xs font-bold text-ink shadow-none transition hover:bg-warning  disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
           >
             <Sword size={15} weight="fill" />
             <span>START T (恐怖分子)</span>

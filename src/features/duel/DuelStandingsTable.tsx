@@ -21,15 +21,15 @@ export function DuelStandingsTable({
   const openModal = useMatchStore((s) => s.openModal);
 
   return (
-    <div className="esports-panel rounded-2xl overflow-hidden">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/8 bg-[#141720] px-4 py-3 sm:px-5">
+    <div className="esports-panel rounded-none overflow-hidden">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-surface px-4 py-3 sm:px-5">
         <div className="flex items-center gap-2">
-          <Trophy size={16} weight="fill" className="text-[#ff884d]" />
-          <h3 className="font-display text-sm font-bold tracking-wide text-white">
+          <Trophy size={16} weight="fill" className="text-heading" />
+          <h3 className="font-display text-sm font-bold tracking-wide text-heading">
             LIVE STANDINGS // 实时单挑排位榜
           </h3>
         </div>
-        <span className="font-mono-num text-[11px] text-slate-400">
+        <span className="font-mono-num text-[11px] text-body">
           排序：胜场 → 净胜回合 → 对手分 → 实时排位分
         </span>
       </div>
@@ -37,7 +37,7 @@ export function DuelStandingsTable({
       <div className="overflow-x-auto">
         <table className="w-full border-collapse text-left text-xs">
           <thead>
-            <tr className="font-mono-num border-b border-white/8 bg-[#101218] text-[10px] uppercase tracking-wider text-slate-400">
+            <tr className="font-mono-num border-b border-line bg-inset text-[10px] uppercase tracking-wider text-body">
               <th className="px-3 py-2.5">#</th>
               <th className="px-3 py-2.5">选手</th>
               <th className="px-2.5 py-2.5 text-center">战绩 (W-L)</th>
@@ -49,7 +49,7 @@ export function DuelStandingsTable({
               {isHost && !completed ? <th className="px-3 py-2.5 text-right">管理</th> : null}
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/6">
+          <tbody className="divide-y divide-line">
             {standings.map((st) => {
               const isMe = myPlayerId === st.playerId;
               const diffTxt = st.roundDiff > 0 ? `+${st.roundDiff}` : `${st.roundDiff}`;
@@ -57,27 +57,27 @@ export function DuelStandingsTable({
                 st.ratingDelta > 0 ? `+${st.ratingDelta}` : `${st.ratingDelta}`;
               const rankBadgeClass =
                 st.rank === 1
-                  ? 'bg-amber-400/20 text-amber-300 border-amber-400/50'
+                  ? 'bg-warning/20 text-heading border-warning/50'
                   : st.rank === 2
-                  ? 'bg-slate-300/20 text-slate-200 border-slate-300/40'
+                  ? 'bg-wash/20 text-heading border-line/40'
                   : st.rank === 3
-                  ? 'bg-orange-500/20 text-orange-300 border-orange-500/40'
-                  : 'bg-white/5 text-slate-400 border-white/10';
+                  ? 'bg-warning/20 text-heading border-warning/40'
+                  : 'bg-wash/5 text-body border-line';
 
               return (
                 <tr
                   key={st.playerId}
                   className={`transition ${
                     st.withdrawn
-                      ? 'opacity-50 bg-rose-950/10'
+                      ? 'opacity-50 bg-warning/10'
                       : isMe
-                      ? 'bg-[#ff5500]/[0.08]'
-                      : 'hover:bg-white/[0.02]'
+                      ? 'bg-accent/[0.08]'
+                      : 'hover:bg-wash/[0.02]'
                   }`}
                 >
                   <td className="px-3 py-2.5">
                     <span
-                      className={`font-mono-num inline-flex h-6 w-6 items-center justify-center rounded-md border text-[11px] font-bold ${rankBadgeClass}`}
+                      className={`font-mono-num inline-flex h-6 w-6 items-center justify-center rounded-none border text-[11px] font-bold ${rankBadgeClass}`}
                     >
                       {st.rank}
                     </span>
@@ -94,35 +94,35 @@ export function DuelStandingsTable({
                       />
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5">
-                          <span className="truncate font-bold text-white">{st.name}</span>
+                          <span className="truncate font-bold text-heading">{st.name}</span>
                           {isMe ? (
-                            <span className="font-mono-num rounded bg-[#ff5500]/20 px-1 py-0.2 text-[9px] font-bold text-[#ff884d]">
+                            <span className="font-mono-num rounded bg-accent/20 px-1 py-0.2 text-[9px] font-bold text-heading">
                               YOU
                             </span>
                           ) : null}
                           {st.currentStreak >= 2 ? (
-                            <span className="font-mono-num inline-flex items-center gap-0.5 rounded bg-amber-500/20 px-1.5 py-0.2 text-[10px] font-bold text-amber-300">
+                            <span className="font-mono-num inline-flex items-center gap-0.5 rounded bg-warning/20 px-1.5 py-0.2 text-[10px] font-bold text-heading">
                               <Fire size={10} weight="fill" />
                               {st.currentStreak}
                             </span>
                           ) : null}
                           {st.withdrawn ? (
-                            <span className="font-mono-num rounded bg-rose-500/20 px-1.5 py-0.2 text-[9px] font-bold text-rose-300">
+                            <span className="font-mono-num rounded bg-warning/20 px-1.5 py-0.2 text-[9px] font-bold text-heading">
                               已退赛
                             </span>
                           ) : null}
                         </div>
-                        <div className="font-mono-num text-[10px] text-slate-500">
+                        <div className="font-mono-num text-[10px] text-muted">
                           种子 #{st.seedRank} · 5E {st.seedElo} · 起 {st.startRating}
                         </div>
                       </div>
                     </div>
                   </td>
 
-                  <td className="font-mono-num px-2.5 py-2.5 text-center font-bold text-slate-100">
+                  <td className="font-mono-num px-2.5 py-2.5 text-center font-bold text-heading">
                     {st.wins}-{st.losses}
                     {st.byes > 0 ? (
-                      <span className="ml-1 text-[10px] font-normal text-slate-400">
+                      <span className="ml-1 text-[10px] font-normal text-body">
                         ({st.byes}轮空)
                       </span>
                     ) : null}
@@ -131,29 +131,29 @@ export function DuelStandingsTable({
                   <td
                     className={`font-mono-num px-2.5 py-2.5 text-center font-bold ${
                       st.roundDiff > 0
-                        ? 'text-emerald-300'
+                        ? 'text-positive'
                         : st.roundDiff < 0
-                        ? 'text-rose-300'
-                        : 'text-slate-400'
+                        ? 'text-heading'
+                        : 'text-body'
                     }`}
                   >
                     {diffTxt}
                   </td>
 
-                  <td className="font-mono-num px-2.5 py-2.5 text-center text-slate-300">
+                  <td className="font-mono-num px-2.5 py-2.5 text-center text-body">
                     {st.buchholz}
                   </td>
 
                   <td className="font-mono-num px-3 py-2.5 text-right">
                     <div className="flex items-center justify-end gap-1.5">
-                      <span className="font-bold text-white">{st.rating}</span>
+                      <span className="font-bold text-heading">{st.rating}</span>
                       <span
                         className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${
                           st.ratingDelta > 0
-                            ? 'bg-emerald-500/20 text-emerald-300'
+                            ? 'bg-wash/20 text-positive'
                             : st.ratingDelta < 0
-                            ? 'bg-rose-500/20 text-rose-300'
-                            : 'bg-white/6 text-slate-400'
+                            ? 'bg-warning/20 text-heading'
+                            : 'bg-wash/6 text-body'
                         }`}
                       >
                         {deltaTxt}
@@ -172,7 +172,7 @@ export function DuelStandingsTable({
                               withdrawn: false
                             })
                           }
-                          className="inline-flex items-center gap-1 rounded border border-emerald-400/40 bg-emerald-500/12 px-2 py-0.5 text-[10px] font-bold text-emerald-300 hover:bg-emerald-500 hover:text-slate-950 cursor-pointer"
+                          className="inline-flex items-center gap-1 rounded border border-line-strong bg-wash/12 px-2 py-0.5 text-[10px] font-bold text-heading hover:bg-positive hover:text-ink cursor-pointer"
                         >
                           <UserCheck size={11} weight="bold" />
                           <span>恢复</span>
@@ -195,7 +195,7 @@ export function DuelStandingsTable({
                               }
                             })
                           }
-                          className="inline-flex items-center gap-1 rounded border border-rose-400/35 bg-rose-500/10 px-2 py-0.5 text-[10px] font-semibold text-rose-300 hover:bg-rose-500 hover:text-white cursor-pointer"
+                          className="inline-flex items-center gap-1 rounded border border-warning/35 bg-warning/10 px-2 py-0.5 text-[10px] font-semibold text-heading hover:bg-warning hover:text-ink cursor-pointer"
                         >
                           <SignOut size={11} weight="bold" />
                           <span>退赛</span>

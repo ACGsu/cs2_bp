@@ -187,11 +187,11 @@ export function MatchupBanner({ state, isHost }: MatchupBannerProps) {
   };
 
   return (
-    <div className="esports-panel rounded-2xl overflow-hidden">
+    <div className="esports-panel rounded-none overflow-hidden">
       {/* Top Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/8 bg-[#141720] px-4 py-3 sm:px-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-surface px-4 py-3 sm:px-5">
         <div className="flex min-w-0 flex-1 items-center gap-2.5">
-          <span className="font-mono-num shrink-0 rounded-md border border-[#ff5500]/40 bg-[#ff5500]/14 px-2 py-1 text-xs font-bold text-[#ff884d]">
+          <span className="font-mono-num shrink-0 rounded-none border border-accent/40 bg-accent/14 px-2 py-1 text-xs font-bold text-heading">
             #{state.roomId}
           </span>
           <input
@@ -207,14 +207,14 @@ export function MatchupBanner({ state, isHost }: MatchupBannerProps) {
             onKeyDown={(e) => {
               if (e.key === 'Enter') e.currentTarget.blur();
             }}
-            className="font-display min-w-[180px] flex-1 truncate rounded-md border border-transparent bg-transparent px-2 py-1 text-sm font-bold text-white outline-none transition enabled:hover:border-white/10 enabled:focus:border-[#ff5500] enabled:focus:bg-[#0d0f15]"
+            className="font-display min-w-[180px] flex-1 truncate rounded-none border border-transparent bg-transparent px-2 py-1 text-sm font-bold text-heading outline-none transition enabled:hover:border-line enabled:focus:border-accent enabled:focus:bg-inset"
           />
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           {/* BO3 / BO5 / 1V1 Format Switcher */}
           <div
-            className="inline-flex items-center rounded-lg border border-white/12 bg-[#0d0f15] p-0.5"
+            className="inline-flex items-center rounded-none border border-line bg-inset p-0.5"
             role="group"
             aria-label="赛事赛制选择"
           >
@@ -238,10 +238,10 @@ export function MatchupBanner({ state, isHost }: MatchupBannerProps) {
                       void sendAction('room:updateMeta', { seriesFormat: fmt });
                     }
                   }}
-                  className={`font-mono-num rounded-md px-2.5 py-1 text-[11px] font-bold transition ${
+                  className={`font-mono-num rounded-none px-2.5 py-1 text-[11px] font-bold transition ${
                     active
-                      ? 'bg-[#ff5500] text-white shadow-[0_2px_10px_rgba(255,85,0,0.35)]'
-                      : 'text-slate-400 hover:text-white'
+                      ? 'bg-accent text-ink shadow-none'
+                      : 'text-body hover:text-heading'
                   } ${canSwitch ? 'cursor-pointer' : 'cursor-default opacity-85'}`}
                 >
                   {fmt === '1V1' ? '1V1 单挑' : fmt}
@@ -253,7 +253,7 @@ export function MatchupBanner({ state, isHost }: MatchupBannerProps) {
           <button
             type="button"
             onClick={() => void handleCopyInviteLink()}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/12 bg-white/5 px-2.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-white/25 hover:bg-white/10 active:scale-[0.98] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-none border border-line bg-wash/5 px-2.5 py-1.5 text-xs font-semibold text-heading transition hover:border-line hover:bg-wash/10  cursor-pointer"
           >
             <Copy size={13} weight="bold" />
             <span>复制邀请链接</span>
@@ -263,7 +263,7 @@ export function MatchupBanner({ state, isHost }: MatchupBannerProps) {
             <button
               type="button"
               onClick={() => void handleCopyGroupInvite()}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/12 bg-white/5 px-2.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-white/25 hover:bg-white/10 active:scale-[0.98] cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-none border border-line bg-wash/5 px-2.5 py-1.5 text-xs font-semibold text-heading transition hover:border-line hover:bg-wash/10  cursor-pointer"
             >
               <ShareNetwork size={13} weight="bold" />
               <span>复制群邀请</span>
@@ -277,7 +277,7 @@ export function MatchupBanner({ state, isHost }: MatchupBannerProps) {
                 disabled={matchStarted}
                 onClick={() => void sendAction('lobby:readyCheck')}
                 title="向所有已入座未准备队员发送准备提醒"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/35 bg-emerald-500/12 px-2.5 py-1.5 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/22 active:scale-[0.98] disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-none border border-line-strong bg-wash/12 px-2.5 py-1.5 text-xs font-semibold text-positive transition hover:bg-wash/22  disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
               >
                 <BellRinging size={13} weight="bold" />
                 <span>全员点名 ({readyCount}/{boundPlayers.length})</span>
@@ -287,7 +287,7 @@ export function MatchupBanner({ state, isHost }: MatchupBannerProps) {
                 <button
                   type="button"
                   onClick={() => openModal({ kind: 'mapPool' })}
-                  className="font-mono-num inline-flex items-center gap-1.5 rounded-lg border border-white/12 bg-white/5 px-2.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-white/25 hover:bg-white/10 active:scale-[0.98] cursor-pointer"
+                  className="font-mono-num inline-flex items-center gap-1.5 rounded-none border border-line bg-wash/5 px-2.5 py-1.5 text-xs font-semibold text-heading transition hover:border-line hover:bg-wash/10  cursor-pointer"
                 >
                   <MapTrifold size={13} weight="bold" />
                   <span>地图池 ({state.activeMapIds.length}/7)</span>
@@ -297,7 +297,7 @@ export function MatchupBanner({ state, isHost }: MatchupBannerProps) {
               <button
                 type="button"
                 onClick={() => openModal({ kind: 'bulkImport' })}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/12 bg-white/5 px-2.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-white/25 hover:bg-white/10 active:scale-[0.98] cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-none border border-line bg-wash/5 px-2.5 py-1.5 text-xs font-semibold text-heading transition hover:border-line hover:bg-wash/10  cursor-pointer"
               >
                 <UploadSimple size={13} weight="bold" />
                 <span>批量导入</span>
@@ -307,7 +307,7 @@ export function MatchupBanner({ state, isHost }: MatchupBannerProps) {
                 <button
                   type="button"
                   onClick={() => void sendAction('player:fillDemo')}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/12 bg-white/5 px-2.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-white/25 hover:bg-white/10 active:scale-[0.98] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-none border border-line bg-wash/5 px-2.5 py-1.5 text-xs font-semibold text-heading transition hover:border-line hover:bg-wash/10  cursor-pointer"
                 >
                   <Users size={13} weight="bold" />
                   <span>
@@ -323,7 +323,7 @@ export function MatchupBanner({ state, isHost }: MatchupBannerProps) {
               <button
                 type="button"
                 onClick={() => openModal({ kind: 'player', player: null })}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#ff5500]/50 bg-[#ff5500]/15 px-3 py-1.5 text-xs font-bold text-[#ff884d] transition hover:bg-[#ff5500] hover:text-white active:scale-[0.98] cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-none border border-accent/50 bg-accent/15 px-3 py-1.5 text-xs font-bold text-heading transition hover:bg-accent hover:text-ink  cursor-pointer"
               >
                 <UserPlus size={13} weight="bold" />
                 <span>添加玩家</span>
@@ -335,15 +335,15 @@ export function MatchupBanner({ state, isHost }: MatchupBannerProps) {
 
       {/* Mode Specific Main Grid */}
       {isDuelMode ? (
-        <div className="grid grid-cols-1 divide-y divide-white/8 lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+        <div className="grid grid-cols-1 divide-y divide-line lg:grid-cols-12 lg:divide-x lg:divide-y-0">
           {/* MR35 & Self-Report Setup */}
-          <div className="lg:col-span-5 p-5 space-y-3.5 bg-gradient-to-br from-[#ff5500]/[0.06] via-transparent to-transparent">
+          <div className="lg:col-span-5 p-5 space-y-3.5 bg-surface   ">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-mono-num inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-[#ff884d]">
+              <span className="font-mono-num inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-heading">
                 <Crosshair size={13} weight="bold" />
                 <span>SOLO ARENA // MR35 全场同步免 BP</span>
               </span>
-              <span className="font-mono-num text-[10px] text-slate-400">
+              <span className="font-mono-num text-[10px] text-body">
                 无需地图 BP · 直接开打
               </span>
             </div>
@@ -351,7 +351,7 @@ export function MatchupBanner({ state, isHost }: MatchupBannerProps) {
             <div className="space-y-1.5">
               <label
                 htmlFor="duel-rule-note"
-                className="font-mono-num block text-[11px] font-semibold text-slate-300"
+                className="font-mono-num block text-[11px] font-semibold text-body"
               >
                 单局胜负规则（默认 MR35 先拿 35 分）
               </label>
@@ -367,7 +367,7 @@ export function MatchupBanner({ state, isHost }: MatchupBannerProps) {
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') e.currentTarget.blur();
                 }}
-                className="w-full rounded-lg border border-white/12 bg-[#0d0f15] px-3 py-2 text-sm font-bold text-slate-100 outline-none transition focus:border-[#ff5500] disabled:opacity-65"
+                className="w-full rounded-none border border-line bg-inset px-3 py-2 text-sm font-bold text-heading outline-none transition focus:border-accent disabled:opacity-65"
               />
               <div className="flex flex-wrap gap-1.5">
                 {DUEL_PRESET_RULES.map((preset) => (
@@ -378,10 +378,10 @@ export function MatchupBanner({ state, isHost }: MatchupBannerProps) {
                     onClick={() =>
                       void sendAction('duel:updateConfig', { ruleNote: preset })
                     }
-                    className={`font-mono-num rounded-md border px-2 py-0.5 text-[10px] transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
+                    className={`font-mono-num rounded-none border px-2 py-0.5 text-[10px] transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
                       duel.config.ruleNote === preset
-                        ? 'border-emerald-400/50 bg-emerald-500/15 text-emerald-300 font-bold'
-                        : 'border-white/10 bg-white/4 text-slate-400 hover:border-white/25'
+                        ? 'border-line-strong bg-wash/15 text-positive font-bold'
+                        : 'border-line bg-wash/4 text-body hover:border-line'
                     }`}
                   >
                     {preset}
@@ -390,10 +390,10 @@ export function MatchupBanner({ state, isHost }: MatchupBannerProps) {
               </div>
             </div>
 
-            <div className="flex items-center justify-between rounded-xl border border-white/10 bg-[#0d0f15] px-3 py-2.5 text-xs">
+            <div className="flex items-center justify-between rounded-none border border-line bg-inset px-3 py-2.5 text-xs">
               <div>
-                <div className="font-semibold text-white">选手自助报分 + 对手确认</div>
-                <div className="text-[10px] text-slate-400">
+                <div className="font-semibold text-heading">选手自助报分 + 对手确认</div>
+                <div className="text-[10px] text-body">
                   开启后台上选手可自填比分，对手点确认生效（房主随时可录分/仲裁）
                 </div>
               </div>
@@ -405,10 +405,10 @@ export function MatchupBanner({ state, isHost }: MatchupBannerProps) {
                     allowPlayerReport: !duel.config.allowPlayerReport
                   })
                 }
-                className={`font-mono-num shrink-0 rounded-lg border px-2.5 py-1 text-[11px] font-bold transition cursor-pointer disabled:opacity-60 ${
+                className={`font-mono-num shrink-0 rounded-none border px-2.5 py-1 text-[11px] font-bold transition cursor-pointer disabled:opacity-60 ${
                   duel.config.allowPlayerReport
-                    ? 'border-emerald-400/50 bg-emerald-500/20 text-emerald-300'
-                    : 'border-white/12 bg-white/5 text-slate-400'
+                    ? 'border-line-strong bg-wash/20 text-positive'
+                    : 'border-line bg-wash/5 text-body'
                 }`}
               >
                 {duel.config.allowPlayerReport ? '已开启' : '仅房主'}
@@ -417,15 +417,15 @@ export function MatchupBanner({ state, isHost }: MatchupBannerProps) {
           </div>
 
           {/* Swiss Rules & Stage Controls */}
-          <div className="lg:col-span-4 p-5 space-y-3.5 bg-[#101218]">
-            <div className="font-mono-num flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-sky-400">
+          <div className="lg:col-span-4 p-5 space-y-3.5 bg-inset">
+            <div className="font-mono-num flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-team-a">
               <Crosshair size={13} weight="bold" />
               <span>SWISS SEEDING // 瑞士轮与种子设置</span>
             </div>
 
             <div className="grid grid-cols-2 gap-2.5 text-xs">
-              <div className="rounded-xl border border-white/10 bg-[#141720] p-2.5 space-y-1">
-                <div className="text-[10px] text-slate-400">瑞士轮轮数</div>
+              <div className="rounded-none border border-line bg-surface p-2.5 space-y-1">
+                <div className="text-[10px] text-body">瑞士轮轮数</div>
                 <div className="flex items-center justify-between gap-2">
                   <select
                     aria-label="瑞士轮总轮数"
@@ -437,7 +437,7 @@ export function MatchupBanner({ state, isHost }: MatchupBannerProps) {
                         autoRounds: false
                       })
                     }
-                    className="font-mono-num rounded border border-white/12 bg-[#0d0f15] px-2 py-1 text-xs font-bold text-white outline-none disabled:opacity-60"
+                    className="font-mono-num rounded border border-line bg-inset px-2 py-1 text-xs font-bold text-heading outline-none disabled:opacity-60"
                   >
                     {[1, 2, 3, 4, 5, 6, 7].map((r) => (
                       <option key={r} value={r}>
@@ -453,8 +453,8 @@ export function MatchupBanner({ state, isHost }: MatchupBannerProps) {
                       }
                       className={`font-mono-num rounded px-1.5 py-0.5 text-[10px] font-bold cursor-pointer ${
                         duel.config.autoRounds
-                          ? 'bg-sky-500/20 text-sky-300'
-                          : 'bg-white/6 text-slate-400 hover:text-white'
+                          ? 'bg-wash/20 text-team-a'
+                          : 'bg-wash/6 text-body hover:text-heading'
                       }`}
                     >
                       推荐({getRecommendedSwissRounds(state.players.length)})
@@ -463,8 +463,8 @@ export function MatchupBanner({ state, isHost }: MatchupBannerProps) {
                 </div>
               </div>
 
-              <div className="rounded-xl border border-white/10 bg-[#141720] p-2.5 space-y-1">
-                <div className="text-[10px] text-slate-400">首轮配对依据</div>
+              <div className="rounded-none border border-line bg-surface p-2.5 space-y-1">
+                <div className="text-[10px] text-body">首轮配对依据</div>
                 <div className="flex gap-1">
                   <button
                     type="button"
@@ -474,8 +474,8 @@ export function MatchupBanner({ state, isHost }: MatchupBannerProps) {
                     }
                     className={`flex-1 rounded py-1 text-[11px] font-bold cursor-pointer disabled:opacity-60 ${
                       duel.config.seedingMode === 'elo'
-                        ? 'bg-sky-500 text-slate-950'
-                        : 'bg-white/6 text-slate-300'
+                        ? 'bg-team-a text-ink'
+                        : 'bg-wash/6 text-body'
                     }`}
                   >
                     5E 种子
@@ -488,8 +488,8 @@ export function MatchupBanner({ state, isHost }: MatchupBannerProps) {
                     }
                     className={`flex-1 rounded py-1 text-[11px] font-bold cursor-pointer disabled:opacity-60 ${
                       duel.config.seedingMode === 'random'
-                        ? 'bg-amber-500 text-slate-950'
-                        : 'bg-white/6 text-slate-300'
+                        ? 'bg-warning text-ink'
+                        : 'bg-wash/6 text-body'
                     }`}
                   >
                     随机
@@ -498,23 +498,23 @@ export function MatchupBanner({ state, isHost }: MatchupBannerProps) {
               </div>
             </div>
 
-            <div className="rounded-xl border border-sky-400/25 bg-sky-500/[0.06] px-3 py-2 text-[11px] leading-relaxed text-sky-100">
+            <div className="rounded-none border border-line-strong bg-wash/[0.06] px-3 py-2 text-[11px] leading-relaxed text-team-a">
               所有参赛选手开赛统一从{' '}
-              <strong className="font-mono-num text-white">{DUEL_START_RATING}</strong>{' '}
+              <strong className="font-mono-num text-heading">{DUEL_START_RATING}</strong>{' '}
               单挑排位分起步；5E ELO 仅作为首轮种子排名与高分/低分对位依据。
             </div>
           </div>
 
           {/* Launch Box */}
-          <div className="lg:col-span-3 p-5 flex flex-col justify-between gap-3 bg-[#101218]">
+          <div className="lg:col-span-3 p-5 flex flex-col justify-between gap-3 bg-inset">
             <div className="space-y-1.5">
-              <div className="font-mono-num text-[11px] font-bold tracking-wider text-emerald-400">
+              <div className="font-mono-num text-[11px] font-bold tracking-wider text-positive">
                 RATING // 统一起跑线算分
               </div>
-              <p className="text-xs leading-relaxed text-slate-300">
+              <p className="text-xs leading-relaxed text-body">
                 每轮所有对局同步并排开打，实时联动{' '}
-                <strong className="text-white">瑞士轮战绩池图</strong>；每次录分后依据
-                <strong className="text-emerald-300">分差倍率</strong>
+                <strong className="text-heading">瑞士轮战绩池图</strong>；每次录分后依据
+                <strong className="text-positive">分差倍率</strong>
                 全自动实时结算排位分涨跌。
               </p>
             </div>
@@ -523,10 +523,10 @@ export function MatchupBanner({ state, isHost }: MatchupBannerProps) {
               type="button"
               disabled={!isHost || !ready}
               onClick={handleStartDraft}
-              className={`font-display inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-bold tracking-wider transition active:scale-[0.98] ${
+              className={`font-display inline-flex w-full items-center justify-center gap-2 rounded-none px-4 py-3 text-xs font-bold tracking-wider transition  ${
                 ready && isHost
-                  ? 'bg-[#ff5500] text-white shadow-[0_6px_20px_rgba(255,85,0,0.3)] hover:bg-[#ff6b22] cursor-pointer'
-                  : 'border border-white/10 bg-white/5 text-slate-400 cursor-not-allowed'
+                  ? 'bg-accent text-ink shadow-none hover:bg-accent cursor-pointer'
+                  : 'border border-line bg-wash/5 text-body cursor-not-allowed'
               }`}
             >
               <Play size={14} weight="fill" />
@@ -546,14 +546,14 @@ export function MatchupBanner({ state, isHost }: MatchupBannerProps) {
         </div>
       ) : (
         /* VS Grid for 5v5 BO3/BO5 */
-        <div className="grid grid-cols-1 divide-y divide-white/8 lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+        <div className="grid grid-cols-1 divide-y divide-line lg:grid-cols-12 lg:divide-x lg:divide-y-0">
         {/* Team A */}
-        <div className="lg:col-span-4 bg-gradient-to-br from-sky-500/[0.08] via-transparent to-transparent p-5 flex flex-col justify-between gap-4">
+        <div className="lg:col-span-4 bg-surface    p-5 flex flex-col justify-between gap-4">
           <div className="flex items-center justify-between gap-2">
-            <span className="font-mono-num text-[11px] font-bold tracking-wider text-sky-400">
-              CAPTAIN A // BLUE
+            <span className="font-mono-num text-[11px] font-bold tracking-wider text-team-a">
+              CAPTAIN A // TEAM A
             </span>
-            <span className="font-mono-num rounded border border-white/12 bg-white/5 px-2 py-0.5 text-[10px] font-semibold text-slate-300">
+            <span className="font-mono-num rounded border border-line bg-wash/5 px-2 py-0.5 text-[10px] font-semibold text-body">
               {state.room.firstPickTeam === 'A' ? '1ST PICK' : '2ND PICK'} ·{' '}
               {state.room.firstVetoTeam === 'A' ? '1ST BAN' : '2ND BAN'}
             </span>
@@ -572,30 +572,30 @@ export function MatchupBanner({ state, isHost }: MatchupBannerProps) {
             onKeyDown={(e) => {
               if (e.key === 'Enter') e.currentTarget.blur();
             }}
-            className="font-display w-full rounded-lg border border-transparent bg-transparent px-1 py-1 text-2xl font-bold uppercase text-white outline-none transition enabled:hover:border-white/10 enabled:focus:border-sky-400 enabled:focus:bg-[#0d0f15]"
+            className="font-display w-full rounded-none border border-transparent bg-transparent px-1 py-1 text-2xl font-bold uppercase text-heading outline-none transition enabled:hover:border-line enabled:focus:border-line-strong enabled:focus:bg-inset"
           />
 
-          <div className="flex items-center justify-between text-xs text-slate-300">
+          <div className="flex items-center justify-between text-xs text-body">
             <span className="inline-flex items-center gap-1.5 font-medium">
-              <Star size={14} weight="fill" className="text-sky-400" />
+              <Star size={14} weight="fill" className="text-team-a" />
               <span>{capA ? capA.name : '未指定队长 A'}</span>
             </span>
             {capA ? (
-              <span className="font-mono-num font-bold text-sky-300">{capA.elo} ELO</span>
+              <span className="font-mono-num font-bold text-team-a">{capA.elo} ELO</span>
             ) : null}
           </div>
         </div>
 
         {/* Center Toss & Launch */}
-        <div className="lg:col-span-4 bg-[#101218] p-5 flex flex-col items-center justify-center gap-3.5 text-center">
+        <div className="lg:col-span-4 bg-inset p-5 flex flex-col items-center justify-center gap-3.5 text-center">
           <button
             type="button"
             disabled={!isHost || state.draft.started}
             onClick={handleCoinFlip}
-            className="group inline-flex items-center gap-3 rounded-xl border border-white/10 bg-[#191c26] px-4 py-2.5 text-xs font-bold text-slate-100 transition hover:border-[#ff5500]/50 hover:bg-[#212634] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+            className="group inline-flex items-center gap-3 rounded-none border border-line bg-elevated px-4 py-2.5 text-xs font-bold text-heading transition hover:border-accent/50 hover:bg-hover  disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
           >
             <span
-              className={`inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#ff5500]/60 bg-[#ff5500]/20 text-[#ff884d] ${
+              className={`inline-flex h-9 w-9 items-center justify-center rounded-full border border-accent/60 bg-accent/20 text-heading ${
                 coinAnimating ? 'coin-flip-anim' : ''
               }`}
             >
@@ -611,7 +611,7 @@ export function MatchupBanner({ state, isHost }: MatchupBannerProps) {
               type="button"
               disabled={!isHost || state.draft.started}
               onClick={() => void sendAction('order:swap', { target: 'pick' })}
-              className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/4 px-2.5 py-1.5 text-[11px] font-medium text-slate-300 transition hover:bg-white/10 hover:text-white disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-none border border-line bg-wash/4 px-2.5 py-1.5 text-[11px] font-medium text-body transition hover:bg-wash/10 hover:text-heading disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
             >
               <ArrowsLeftRight size={12} />
               <span>换选人先手</span>
@@ -620,7 +620,7 @@ export function MatchupBanner({ state, isHost }: MatchupBannerProps) {
               type="button"
               disabled={!isHost || state.veto.started}
               onClick={() => void sendAction('order:swap', { target: 'veto' })}
-              className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/4 px-2.5 py-1.5 text-[11px] font-medium text-slate-300 transition hover:bg-white/10 hover:text-white disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-none border border-line bg-wash/4 px-2.5 py-1.5 text-[11px] font-medium text-body transition hover:bg-wash/10 hover:text-heading disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
             >
               <ArrowsLeftRight size={12} />
               <span>换 BP 先手</span>
@@ -628,7 +628,7 @@ export function MatchupBanner({ state, isHost }: MatchupBannerProps) {
           </div>
 
           {state.room.coinResult ? (
-            <div className="font-mono-num w-full rounded-lg border border-[#ff5500]/30 bg-[#ff5500]/10 px-3 py-1.5 text-[11px] font-medium text-amber-200">
+            <div className="font-mono-num w-full rounded-none border border-accent/30 bg-accent/10 px-3 py-1.5 text-[11px] font-medium text-heading">
               {state.room.coinResult}
             </div>
           ) : null}
@@ -637,10 +637,10 @@ export function MatchupBanner({ state, isHost }: MatchupBannerProps) {
             type="button"
             disabled={!isHost || !ready}
             onClick={handleStartDraft}
-            className={`font-display inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold tracking-wider transition active:scale-[0.98] ${
+            className={`font-display inline-flex w-full items-center justify-center gap-2 rounded-none px-4 py-2.5 text-xs font-bold tracking-wider transition  ${
               ready && isHost
-                ? 'bg-[#ff5500] text-white shadow-[0_6px_20px_rgba(255,85,0,0.3)] hover:bg-[#ff6b22] cursor-pointer'
-                : 'border border-white/10 bg-white/5 text-slate-400 cursor-not-allowed'
+                ? 'bg-accent text-ink shadow-none hover:bg-accent cursor-pointer'
+                : 'border border-line bg-wash/5 text-body cursor-not-allowed'
             }`}
           >
             <Play size={14} weight="fill" />
@@ -657,12 +657,12 @@ export function MatchupBanner({ state, isHost }: MatchupBannerProps) {
         </div>
 
         {/* Team B */}
-        <div className="lg:col-span-4 bg-gradient-to-bl from-amber-500/[0.08] via-transparent to-transparent p-5 flex flex-col justify-between gap-4">
+        <div className="lg:col-span-4 bg-surface    p-5 flex flex-col justify-between gap-4">
           <div className="flex items-center justify-between gap-2">
-            <span className="font-mono-num text-[11px] font-bold tracking-wider text-amber-400">
-              CAPTAIN B // AMBER
+            <span className="font-mono-num text-[11px] font-bold tracking-wider text-heading">
+              CAPTAIN B // TEAM B
             </span>
-            <span className="font-mono-num rounded border border-white/12 bg-white/5 px-2 py-0.5 text-[10px] font-semibold text-slate-300">
+            <span className="font-mono-num rounded border border-line bg-wash/5 px-2 py-0.5 text-[10px] font-semibold text-body">
               {state.room.firstPickTeam === 'B' ? '1ST PICK' : '2ND PICK'} ·{' '}
               {state.room.firstVetoTeam === 'B' ? '1ST BAN' : '2ND BAN'}
             </span>
@@ -681,16 +681,16 @@ export function MatchupBanner({ state, isHost }: MatchupBannerProps) {
             onKeyDown={(e) => {
               if (e.key === 'Enter') e.currentTarget.blur();
             }}
-            className="font-display w-full rounded-lg border border-transparent bg-transparent px-1 py-1 text-2xl font-bold uppercase text-white outline-none transition enabled:hover:border-white/10 enabled:focus:border-amber-400 enabled:focus:bg-[#0d0f15]"
+            className="font-display w-full rounded-none border border-transparent bg-transparent px-1 py-1 text-2xl font-bold uppercase text-heading outline-none transition enabled:hover:border-line enabled:focus:border-warning enabled:focus:bg-inset"
           />
 
-          <div className="flex items-center justify-between text-xs text-slate-300">
+          <div className="flex items-center justify-between text-xs text-body">
             <span className="inline-flex items-center gap-1.5 font-medium">
-              <Star size={14} weight="fill" className="text-amber-400" />
+              <Star size={14} weight="fill" className="text-heading" />
               <span>{capB ? capB.name : '未指定队长 B'}</span>
             </span>
             {capB ? (
-              <span className="font-mono-num font-bold text-amber-300">{capB.elo} ELO</span>
+              <span className="font-mono-num font-bold text-heading">{capB.elo} ELO</span>
             ) : null}
           </div>
         </div>

@@ -63,12 +63,12 @@ export function SummaryPage() {
   return (
     <section className="mx-auto max-w-[1400px] px-4 py-5 sm:px-6 space-y-5">
       {/* Head Card */}
-      <div className="esports-panel rounded-2xl border-t-2 border-t-[#ff5500] p-5 flex flex-wrap items-center justify-between gap-4">
+      <div className="esports-panel rounded-none border-t-2 border-t-accent p-5 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <div className="font-mono-num text-xs font-bold tracking-wider text-[#ff884d]">
+          <div className="font-mono-num text-xs font-bold tracking-wider text-heading">
             OFFICIAL MATCH SHEET // ROOM #{serverState.roomId}
           </div>
-          <h2 className="font-display mt-1 text-xl font-bold text-white sm:text-2xl">
+          <h2 className="font-display mt-1 text-xl font-bold text-heading sm:text-2xl">
             {serverState.room.title}
           </h2>
         </div>
@@ -77,7 +77,7 @@ export function SummaryPage() {
           <button
             type="button"
             onClick={() => void handleCopyAnnouncement()}
-            className="font-display inline-flex items-center gap-1.5 rounded-xl bg-[#ff5500] px-4 py-2 text-xs font-bold text-white shadow-[0_6px_18px_rgba(255,85,0,0.3)] transition hover:bg-[#ff6b22] active:scale-[0.98] cursor-pointer"
+            className="font-display inline-flex items-center gap-1.5 rounded-none bg-accent px-4 py-2 text-xs font-bold text-ink shadow-none transition hover:bg-accent  cursor-pointer"
           >
             <Copy size={14} weight="bold" />
             <span>复制赛程公告</span>
@@ -86,7 +86,7 @@ export function SummaryPage() {
           <button
             type="button"
             onClick={() => void handleExportJson()}
-            className="font-mono-num inline-flex items-center gap-1.5 rounded-xl border border-white/12 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-white/25 hover:bg-white/10 active:scale-[0.98] cursor-pointer"
+            className="font-mono-num inline-flex items-center gap-1.5 rounded-none border border-line bg-wash/5 px-3.5 py-2 text-xs font-semibold text-heading transition hover:border-line hover:bg-wash/10  cursor-pointer"
           >
             <Code size={14} weight="bold" />
             <span>导出 JSON</span>
@@ -107,7 +107,7 @@ export function SummaryPage() {
                   }
                 })
               }
-              className="font-display inline-flex items-center gap-1.5 rounded-xl border border-[#ff5500]/50 bg-[#ff5500]/12 px-3.5 py-2 text-xs font-bold text-[#ff884d] transition hover:bg-[#ff5500] hover:text-white active:scale-[0.98] cursor-pointer"
+              className="font-display inline-flex items-center gap-1.5 rounded-none border border-accent/50 bg-accent/12 px-3.5 py-2 text-xs font-bold text-heading transition hover:bg-accent hover:text-ink  cursor-pointer"
             >
               <ArrowCounterClockwise size={14} weight="bold" />
               <span>开启新一轮</span>
@@ -118,14 +118,14 @@ export function SummaryPage() {
 
       {/* Live / Final BO5 Scoreboard Banner */}
       {summary.playedMaps > 0 || mvp.leaders.length > 0 ? (
-        <div className="esports-panel-elevated rounded-2xl border border-amber-400/25 px-4 py-4 sm:px-6">
+        <div className="esports-panel-elevated rounded-none border border-warning/25 px-4 py-4 sm:px-6">
           <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
             <div className="flex items-center gap-2 min-w-0">
-              <span className="font-display truncate text-base font-bold text-sky-400 sm:text-lg">
+              <span className="font-display truncate text-base font-bold text-team-a sm:text-lg">
                 {serverState.room.teamAName}
               </span>
               {summary.seriesWinner === 'A' ? (
-                <span className="font-mono-num inline-flex items-center gap-1 rounded-md bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
+                <span className="font-mono-num inline-flex items-center gap-1 rounded-none bg-wash/20 px-2 py-0.5 text-[10px] font-bold text-positive">
                   <Trophy size={11} weight="fill" />
                   CHAMPION
                 </span>
@@ -133,12 +133,12 @@ export function SummaryPage() {
             </div>
 
             <div className="flex flex-col items-center">
-              <div className="font-mono-num flex items-center gap-3 text-2xl font-bold text-white sm:text-3xl">
-                <span className="text-sky-400">{summary.winsA}</span>
-                <span className="text-slate-500">:</span>
-                <span className="text-amber-400">{summary.winsB}</span>
+              <div className="font-mono-num flex items-center gap-3 text-2xl font-bold text-heading sm:text-3xl">
+                <span className="text-team-a">{summary.winsA}</span>
+                <span className="text-muted">:</span>
+                <span className="text-heading">{summary.winsB}</span>
               </div>
-              <div className="font-mono-num text-[11px] text-slate-400">
+              <div className="font-mono-num text-[11px] text-body">
                 总回合 {summary.totalRoundsA} : {summary.totalRoundsB}
                 {mvp.leaders.length > 0
                   ? ` · MVP: ${mvp.leaders.map((l) => l.player.name).join(' / ')}`
@@ -148,12 +148,12 @@ export function SummaryPage() {
 
             <div className="flex items-center gap-2 min-w-0">
               {summary.seriesWinner === 'B' ? (
-                <span className="font-mono-num inline-flex items-center gap-1 rounded-md bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
+                <span className="font-mono-num inline-flex items-center gap-1 rounded-none bg-wash/20 px-2 py-0.5 text-[10px] font-bold text-positive">
                   <Trophy size={11} weight="fill" />
                   CHAMPION
                 </span>
               ) : null}
-              <span className="font-display truncate text-base font-bold text-amber-400 sm:text-lg">
+              <span className="font-display truncate text-base font-bold text-heading sm:text-lg">
                 {serverState.room.teamBName}
               </span>
             </div>
@@ -162,17 +162,17 @@ export function SummaryPage() {
       ) : null}
 
       {/* Team ELO Balance Comparison */}
-      <div className="esports-panel rounded-2xl px-4 py-4 sm:px-5 space-y-2.5">
+      <div className="esports-panel rounded-none px-4 py-4 sm:px-5 space-y-2.5">
         <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between text-xs font-bold">
           <div className="flex items-center justify-between gap-3 sm:contents">
-            <span className="font-mono-num min-w-0 truncate text-sky-400">
+            <span className="font-mono-num min-w-0 truncate text-team-a">
               {serverState.room.teamAName} · AVG {avgA}
             </span>
-            <span className="font-mono-num min-w-0 truncate text-amber-400 sm:order-3">
+            <span className="font-mono-num min-w-0 truncate text-heading sm:order-3">
               AVG {avgB} · {serverState.room.teamBName}
             </span>
           </div>
-          <span className="font-mono-num self-center rounded-md border border-white/10 bg-white/4 px-2.5 py-0.5 text-[11px] text-slate-300 sm:order-2">
+          <span className="font-mono-num self-center rounded-none border border-line bg-wash/4 px-2.5 py-0.5 text-[11px] text-body sm:order-2">
             均分差 {Math.abs(avgA - avgB)} ELO
           </span>
         </div>
@@ -194,17 +194,17 @@ export function SummaryPage() {
           return (
             <div
               key={key}
-              className={`esports-panel rounded-2xl overflow-hidden border-t-2 ${
-                isA ? 'border-t-sky-400' : 'border-t-amber-400'
+              className={`esports-panel rounded-none overflow-hidden border-t-2 ${
+                isA ? 'border-t-line-strong' : 'border-t-warning'
               }`}
             >
-              <div className="flex items-center justify-between border-b border-white/8 bg-[#141720] px-4 py-3">
-                <span className="font-display text-base font-bold text-white">
+              <div className="flex items-center justify-between border-b border-line bg-surface px-4 py-3">
+                <span className="font-display text-base font-bold text-heading">
                   {getTeamName(serverState, key)}
                 </span>
                 <span
                   className={`font-mono-num text-xs font-bold ${
-                    isA ? 'text-sky-400' : 'text-amber-400'
+                    isA ? 'text-team-a' : 'text-heading'
                   }`}
                 >
                   AVG {avg}
@@ -218,7 +218,7 @@ export function SummaryPage() {
                     return (
                       <div
                         key={id}
-                        className="font-mono-num rounded-xl border border-dashed border-white/10 px-3 py-2 text-xs text-slate-500"
+                        className="font-mono-num rounded-none border border-dashed border-line px-3 py-2 text-xs text-muted"
                       >
                         已移除成员
                       </div>
@@ -227,7 +227,7 @@ export function SummaryPage() {
                   return (
                     <div
                       key={p.id}
-                      className="flex items-center justify-between gap-2.5 rounded-xl border border-white/8 bg-[#0d0f15] px-3 py-2"
+                      className="flex items-center justify-between gap-2.5 rounded-none border border-line bg-inset px-3 py-2"
                     >
                       <div className="flex min-w-0 flex-1 items-center gap-2.5">
                         <Avatar
@@ -241,17 +241,17 @@ export function SummaryPage() {
                             <Star
                               size={12}
                               weight="fill"
-                              className={isA ? 'shrink-0 text-sky-400' : 'shrink-0 text-amber-400'}
+                              className={isA ? 'shrink-0 text-team-a' : 'shrink-0 text-heading'}
                             />
                           ) : null}
-                          <span className="truncate text-sm font-bold text-white">{p.name}</span>
+                          <span className="truncate text-sm font-bold text-heading">{p.name}</span>
                           {mvpLeaderIds.has(p.id) ? (
-                            <span className="font-mono-num inline-flex items-center gap-0.5 rounded border border-amber-400/50 bg-amber-400/18 px-1.5 py-0.2 text-[10px] font-bold text-amber-300 shrink-0">
+                            <span className="font-mono-num inline-flex items-center gap-0.5 rounded border border-warning/50 bg-warning/18 px-1.5 py-0.2 text-[10px] font-bold text-heading shrink-0">
                               <Crown size={10} weight="fill" />
                               MVP
                             </span>
                           ) : null}
-                          <span className="font-mono-num hidden sm:inline text-[11px] text-slate-400">
+                          <span className="font-mono-num hidden sm:inline text-[11px] text-body">
                             · {p.role}
                           </span>
                         </div>
@@ -267,9 +267,9 @@ export function SummaryPage() {
       </div>
 
       {/* Series Maps */}
-      <div className="esports-panel rounded-2xl overflow-hidden">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/8 bg-[#141720] px-4 py-3 sm:px-5">
-          <h3 className="font-display text-sm font-bold tracking-wide text-white">
+      <div className="esports-panel rounded-none overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-surface px-4 py-3 sm:px-5">
+          <h3 className="font-display text-sm font-bold tracking-wide text-heading">
             {seriesFormat} SERIES MAPS
           </h3>
           <div className="flex flex-wrap items-center gap-2">
@@ -278,7 +278,7 @@ export function SummaryPage() {
               return (
                 <span
                   key={b.mapId}
-                  className="font-mono-num rounded-md border border-rose-500/40 bg-rose-500/12 px-2 py-0.5 text-[11px] font-semibold text-rose-300"
+                  className="font-mono-num rounded-none border border-warning/40 bg-warning/12 px-2 py-0.5 text-[11px] font-semibold text-heading"
                 >
                   BAN: {m ? m.name : b.mapId} ({getTeamName(serverState, b.by)})
                 </span>
@@ -299,7 +299,7 @@ export function SummaryPage() {
             return (
               <div
                 key={p.mapId}
-                className="relative flex min-h-[168px] flex-col justify-between overflow-hidden rounded-xl border border-emerald-400/50 bg-[#0d0f15] p-3.5"
+                className="map-photo relative flex min-h-[168px] flex-col justify-between overflow-hidden rounded-none border border-line-strong bg-inset p-3.5"
               >
                 {m ? (
                   <img
@@ -308,39 +308,39 @@ export function SummaryPage() {
                     className="absolute inset-0 h-full w-full object-cover opacity-75"
                   />
                 ) : null}
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0b0c10]/70 via-[#0b0c10]/50 to-[#0b0c10]/95" />
+                <div className="pointer-events-none absolute inset-0 map-scrim" />
 
                 <div className="relative z-10 flex items-center justify-between gap-2">
-                  <span className="font-display rounded bg-emerald-500 px-2 py-0.5 text-[10px] font-bold text-slate-950">
+                  <span className="font-display rounded bg-positive px-2 py-0.5 text-[10px] font-bold text-ink">
                     MAP {p.mapNum}
                   </span>
-                  <span className="font-mono-num truncate text-[10px] font-semibold text-slate-300">
+                  <span className="font-mono-num truncate text-[10px] font-semibold text-body">
                     {getTeamName(serverState, p.pickedBy)}
                   </span>
                 </div>
 
                 <div className="relative z-10 my-2">
-                  <div className="font-display text-lg font-bold text-white">
+                  <div className="font-display text-lg font-bold text-heading">
                     {m ? m.name : p.mapId}
                   </div>
-                  <div className="text-xs text-slate-300">{m?.cn || ''}</div>
+                  <div className="text-xs text-body">{m?.cn || ''}</div>
                 </div>
 
-                <div className="font-mono-num relative z-10 space-y-0.5 border-t border-white/14 pt-2 text-[11px]">
-                  <div className="truncate text-sky-300">CT: {ctTeamName}</div>
-                  <div className="truncate text-amber-300">T: {tTeamName}</div>
+                <div className="font-mono-num relative z-10 space-y-0.5 border-t border-line pt-2 text-[11px]">
+                  <div className="truncate text-team-a">CT: {ctTeamName}</div>
+                  <div className="truncate text-heading">T: {tTeamName}</div>
                   {mapScore ? (
-                    <div className="mt-1 flex items-center justify-between rounded bg-black/55 px-2 py-0.5 text-xs font-bold text-white">
+                    <div className="mt-1 flex items-center justify-between rounded bg-black/55 px-2 py-0.5 text-xs font-bold text-heading">
                       <span>
                         {mapScore.scoreA} : {mapScore.scoreB}
                       </span>
                       <span
                         className={
                           mapScore.scoreA > mapScore.scoreB
-                            ? 'text-sky-300'
+                            ? 'text-team-a'
                             : mapScore.scoreB > mapScore.scoreA
-                            ? 'text-amber-300'
-                            : 'text-slate-300'
+                            ? 'text-heading'
+                            : 'text-body'
                         }
                       >
                         {mapScore.scoreA > mapScore.scoreB
@@ -351,7 +351,7 @@ export function SummaryPage() {
                       </span>
                     </div>
                   ) : summary.seriesWinner ? (
-                    <div className="mt-1 text-[10px] text-slate-400">
+                    <div className="mt-1 text-[10px] text-body">
                       {seriesFormat} 已决胜 · 未进行
                     </div>
                   ) : null}
@@ -373,7 +373,7 @@ export function SummaryPage() {
                     : `CT: ${getTeamName(serverState, 'B')}`;
 
                 return (
-                  <div className="relative flex min-h-[168px] flex-col justify-between overflow-hidden rounded-xl border border-[#ff5500]/70 bg-[#0d0f15] p-3.5">
+                  <div className="map-photo relative flex min-h-[168px] flex-col justify-between overflow-hidden rounded-none border border-accent/70 bg-inset p-3.5">
                     {dm ? (
                       <img
                         src={dm.image}
@@ -381,38 +381,38 @@ export function SummaryPage() {
                         className="absolute inset-0 h-full w-full object-cover opacity-75"
                       />
                     ) : null}
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0b0c10]/70 via-[#0b0c10]/50 to-[#0b0c10]/95" />
+                    <div className="pointer-events-none absolute inset-0 map-scrim" />
 
                     <div className="relative z-10 flex items-center justify-between gap-2">
-                      <span className="font-display rounded bg-[#ff5500] px-2 py-0.5 text-[10px] font-bold text-white">
+                      <span className="font-display rounded bg-accent px-2 py-0.5 text-[10px] font-bold text-ink">
                         MAP {deciderMapNum}
                       </span>
-                      <span className="font-mono-num text-[10px] font-bold text-[#ff884d]">
+                      <span className="font-mono-num text-[10px] font-bold text-heading">
                         DECIDER
                       </span>
                     </div>
 
                     <div className="relative z-10 my-2">
-                      <div className="font-display text-lg font-bold text-white">
+                      <div className="font-display text-lg font-bold text-heading">
                         {dm ? dm.name : decider.mapId}
                       </div>
-                      <div className="text-xs text-slate-300">{dm?.cn || ''}</div>
+                      <div className="text-xs text-body">{dm?.cn || ''}</div>
                     </div>
 
-                    <div className="font-mono-num relative z-10 space-y-1 border-t border-white/14 pt-2 text-[11px] font-bold text-[#ff884d]">
+                    <div className="font-mono-num relative z-10 space-y-1 border-t border-line pt-2 text-[11px] font-bold text-heading">
                       <div className="truncate">{sideTxt}</div>
                       {mapScore ? (
-                        <div className="flex items-center justify-between rounded bg-black/55 px-2 py-0.5 text-xs font-bold text-white">
+                        <div className="flex items-center justify-between rounded bg-black/55 px-2 py-0.5 text-xs font-bold text-heading">
                           <span>
                             {mapScore.scoreA} : {mapScore.scoreB}
                           </span>
                           <span
                             className={
                               mapScore.scoreA > mapScore.scoreB
-                                ? 'text-sky-300'
+                                ? 'text-team-a'
                                 : mapScore.scoreB > mapScore.scoreA
-                                ? 'text-amber-300'
-                                : 'text-slate-300'
+                                ? 'text-heading'
+                                : 'text-body'
                             }
                           >
                             {mapScore.scoreA > mapScore.scoreB
@@ -423,7 +423,7 @@ export function SummaryPage() {
                           </span>
                         </div>
                       ) : summary.seriesWinner ? (
-                        <div className="text-[10px] font-normal text-slate-400">
+                        <div className="text-[10px] font-normal text-body">
                           {seriesFormat} 已决胜 · 未进行
                         </div>
                       ) : null}
@@ -442,11 +442,11 @@ export function SummaryPage() {
       <PostmatchPanel state={serverState} userId={userId} />
 
       {/* Text Announcement Preview */}
-      <div className="esports-panel rounded-2xl p-4 sm:p-5 space-y-2">
-        <div className="font-mono-num text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+      <div className="esports-panel rounded-none p-4 sm:p-5 space-y-2">
+        <div className="font-mono-num text-[11px] font-semibold uppercase tracking-wider text-body">
           赛前赛程公告（含阵容与 {seriesFormat} 地图 BP）
         </div>
-        <pre className="font-mono-num m-0 overflow-x-auto whitespace-pre-wrap rounded-xl border border-white/8 bg-[#0d0f15] p-4 text-xs leading-relaxed text-slate-200">
+        <pre className="font-mono-num m-0 overflow-x-auto whitespace-pre-wrap rounded-none border border-line bg-inset p-4 text-xs leading-relaxed text-heading">
           {announcement}
         </pre>
       </div>

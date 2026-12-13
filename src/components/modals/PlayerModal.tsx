@@ -67,7 +67,7 @@ export function PlayerModal({ player, onClose }: PlayerModalProps) {
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg border border-white/12 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:bg-white/10 active:scale-[0.98] cursor-pointer"
+            className="rounded-none border border-line bg-wash/5 px-3.5 py-1.5 text-xs font-semibold text-heading transition hover:bg-wash/10  cursor-pointer"
           >
             取消
           </button>
@@ -75,7 +75,7 @@ export function PlayerModal({ player, onClose }: PlayerModalProps) {
             type="submit"
             form="player-modal-form"
             disabled={submitting}
-            className="rounded-lg bg-[#ff5500] px-4 py-1.5 text-xs font-bold text-white transition hover:bg-[#ff6b22] active:scale-[0.98] cursor-pointer disabled:opacity-50"
+            className="rounded-none bg-accent px-4 py-1.5 text-xs font-bold text-ink transition hover:bg-accent  cursor-pointer disabled:opacity-50"
           >
             {isEdit ? '保存更改' : '确认添加'}
           </button>
@@ -86,7 +86,7 @@ export function PlayerModal({ player, onClose }: PlayerModalProps) {
         <div>
           <label
             htmlFor="modal-player-name"
-            className="font-mono-num mb-1.5 block text-[11px] font-semibold tracking-wider text-slate-300"
+            className="font-mono-num mb-1.5 block text-[11px] font-semibold tracking-wider text-body"
           >
             PLAYER ID / 游戏昵称
           </label>
@@ -98,16 +98,16 @@ export function PlayerModal({ player, onClose }: PlayerModalProps) {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="输入游戏 ID"
-            className="w-full rounded-lg border border-white/12 bg-[#0d0f15] px-3 py-2 text-sm text-white placeholder-slate-500 outline-none transition focus:border-[#ff5500]"
+            className="w-full rounded-none border border-line bg-inset px-3 py-2 text-sm text-heading placeholder-muted outline-none transition focus:border-accent"
           />
-          {error ? <p className="mt-1 text-xs text-rose-400">{error}</p> : null}
+          {error ? <p className="mt-1 text-xs text-heading">{error}</p> : null}
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
             <label
               htmlFor="modal-player-elo"
-              className="font-mono-num mb-1.5 block text-[11px] font-semibold tracking-wider text-slate-300"
+              className="font-mono-num mb-1.5 block text-[11px] font-semibold tracking-wider text-body"
             >
               {canEditElo
                 ? '5E ELO 分数'
@@ -123,14 +123,14 @@ export function PlayerModal({ player, onClose }: PlayerModalProps) {
               disabled={!canEditElo}
               value={elo}
               onChange={(e) => setElo(e.target.value)}
-              className="font-mono-num w-full rounded-lg border border-white/12 bg-[#0d0f15] px-3 py-2 text-sm text-white outline-none transition focus:border-[#ff5500] disabled:opacity-50"
+              className="font-mono-num w-full rounded-none border border-line bg-inset px-3 py-2 text-sm text-heading outline-none transition focus:border-accent disabled:opacity-50"
             />
           </div>
 
           <div>
             <label
               htmlFor="modal-player-role"
-              className="font-mono-num mb-1.5 block text-[11px] font-semibold tracking-wider text-slate-300"
+              className="font-mono-num mb-1.5 block text-[11px] font-semibold tracking-wider text-body"
             >
               擅长位置
             </label>
@@ -138,7 +138,7 @@ export function PlayerModal({ player, onClose }: PlayerModalProps) {
               id="modal-player-role"
               value={role}
               onChange={(e) => setRole(e.target.value)}
-              className="w-full rounded-lg border border-white/12 bg-[#0d0f15] px-3 py-2 text-sm text-white outline-none transition focus:border-[#ff5500]"
+              className="w-full rounded-none border border-line bg-inset px-3 py-2 text-sm text-heading outline-none transition focus:border-accent"
             >
               {ROLES.map((r) => (
                 <option key={r} value={r}>

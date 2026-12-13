@@ -15,6 +15,7 @@ import { useMatchStore } from '../../store/useMatchStore';
 import type { NavPhase, UserRole } from '../../types/match';
 import { Avatar } from '../common/Avatar';
 import { StatusDot } from '../common/StatusDot';
+import { ThemeToggle } from './ThemeToggle';
 
 const NAV_TABS: Array<{ id: NavPhase; code: string; label: string }> = [
   { id: 'login', code: '01', label: '进入房间' },
@@ -27,27 +28,27 @@ const NAV_TABS: Array<{ id: NavPhase; code: string; label: string }> = [
 const ROLE_META: Record<UserRole, { label: string; badgeClass: string }> = {
   admin: {
     label: 'ADMIN / 裁判',
-    badgeClass: 'admin-badge-glow border-purple-400/60 bg-purple-500/20 text-purple-200'
+    badgeClass: 'admin-badge-glow border-line-strong bg-wash/20 text-signal'
   },
   host: {
     label: '房主 / 裁判',
-    badgeClass: 'border-[#ff5500]/45 bg-[#ff5500]/14 text-[#ff884d]'
+    badgeClass: 'border-accent/45 bg-accent/14 text-heading'
   },
   captainA: {
     label: '队长 A',
-    badgeClass: 'border-sky-400/45 bg-sky-400/12 text-sky-300'
+    badgeClass: 'border-line-strong bg-wash/12 text-team-a'
   },
   captainB: {
     label: '队长 B',
-    badgeClass: 'border-amber-400/45 bg-amber-400/12 text-amber-300'
+    badgeClass: 'border-warning/45 bg-warning/12 text-heading'
   },
   player: {
     label: '房间队员',
-    badgeClass: 'border-white/15 bg-white/6 text-slate-200'
+    badgeClass: 'border-line bg-wash/6 text-heading'
   },
   spectator: {
     label: '观战席',
-    badgeClass: 'border-white/10 bg-white/4 text-slate-400'
+    badgeClass: 'border-line bg-wash/4 text-body'
   }
 };
 
@@ -90,18 +91,18 @@ export function TopBar() {
   const displayAvatar = myPlayer?.avatarUrl || myAdmin?.avatarUrl || mySpectator?.avatarUrl;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/8 bg-[#0b0c10]/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-3 px-3 sm:px-6">
+    <header className="end-command-bar sticky top-0 z-40 border-b border-line">
+      <div className="end-header-inner mx-auto flex max-w-[1400px] items-center justify-between gap-3 px-3 sm:px-6">
         {/* Brand */}
         <div className="flex items-center gap-2.5 shrink-0">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#ff5500] text-white shadow-[0_0_18px_rgba(255,85,0,0.35)]">
+          <div className="end-brand-mark flex h-9 w-9 items-center justify-center text-heading">
             <Crosshair size={20} weight="bold" />
           </div>
           <div className="hidden sm:block leading-tight">
-            <div className="font-display text-sm font-bold tracking-wider text-white">
+            <div className="font-display text-sm font-bold tracking-wider text-heading">
               CS2 INHOUSE
             </div>
-            <div className="font-mono-num text-[10px] tracking-widest text-slate-400">
+            <div className="font-mono-num text-[10px] tracking-widest text-body">
               5EPL · BO3/BO5 · 1V1 SOLO
             </div>
           </div>
@@ -109,7 +110,7 @@ export function TopBar() {
 
         {/* Phase Stepper */}
         <nav
-          className="no-scrollbar flex items-stretch self-stretch overflow-x-auto"
+          className="end-phase-nav no-scrollbar flex overflow-x-auto"
           aria-label="赛事阶段导航"
         >
           {navTabs.map((tab) => {
@@ -131,6 +132,7 @@ export function TopBar() {
               <button
                 key={tab.id}
                 type="button"
+                aria-current={active ? 'step' : undefined}
                 disabled={!clickable && !active}
                 title={
                   !serverState
@@ -146,19 +148,19 @@ export function TopBar() {
                 }}
                 className={`relative inline-flex items-center gap-1.5 whitespace-nowrap px-2 sm:px-3.5 text-xs font-semibold transition border-b-2 ${
                   active
-                    ? 'border-[#ff5500] bg-[#ff5500]/8 text-white'
+                    ? 'border-accent bg-accent/8 text-heading'
                     : done
-                    ? 'border-transparent text-slate-300 hover:bg-white/5 hover:text-white'
-                    : 'border-transparent text-slate-500'
+                    ? 'border-transparent text-body hover:bg-wash/5 hover:text-heading'
+                    : 'border-transparent text-muted'
                 } ${clickable ? 'cursor-pointer' : 'disabled:opacity-60 disabled:cursor-default'}`}
               >
                 <span
                   className={`font-mono-num text-[10px] ${
                     active
-                      ? 'text-[#ff7733]'
+                      ? 'text-heading'
                       : done
-                      ? 'text-emerald-400'
-                      : 'text-slate-600'
+                      ? 'text-positive'
+                      : 'text-muted'
                   }`}
                 >
                   {done && !active ? <Check size={12} weight="bold" /> : tab.code}
@@ -171,15 +173,16 @@ export function TopBar() {
 
         {/* User / Status Area */}
         <div className="flex items-center gap-2 shrink-0">
+          <ThemeToggle />
           <button
             type="button"
             onClick={toggleSoundMuted}
             title={soundMuted ? '已静音（点击开启提示音效）' : '提示音效已开启（点击静音）'}
             aria-label={soundMuted ? '开启提示音效' : '静音提示音效'}
-            className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border transition cursor-pointer ${
+            className={`inline-flex h-8 w-8 items-center justify-center rounded-none border transition cursor-pointer ${
               soundMuted
-                ? 'border-white/10 bg-white/4 text-slate-500 hover:border-white/25 hover:text-slate-300'
-                : 'border-[#ff5500]/35 bg-[#ff5500]/12 text-[#ff884d] hover:bg-[#ff5500]/22'
+                ? 'border-line bg-wash/4 text-muted hover:border-line hover:text-body'
+                : 'border-accent/35 bg-accent/12 text-heading hover:bg-accent/22'
             }`}
           >
             {soundMuted ? <SpeakerSlash size={15} weight="bold" /> : <SpeakerHigh size={15} weight="bold" />}
@@ -190,20 +193,20 @@ export function TopBar() {
               <button
                 type="button"
                 onClick={() => openModal({ kind: 'globalRooms' })}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-purple-400/50 bg-purple-500/18 px-2.5 py-1.5 text-[11px] font-bold text-purple-200 transition hover:bg-purple-500/30 cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-none border border-line-strong bg-wash/18 px-2.5 py-1.5 text-[11px] font-bold text-signal transition hover:bg-wash/30 cursor-pointer"
               >
                 <GlobeHemisphereWest size={14} weight="bold" />
                 <span>全局控制台</span>
               </button>
             ) : (
-              <span className="font-mono-num rounded-lg border border-white/10 bg-white/4 px-2.5 py-1 text-[11px] font-medium text-slate-400">
+              <span className="font-mono-num rounded-none border border-line bg-wash/4 px-2.5 py-1 text-[11px] font-medium text-body">
                 STANDBY
               </span>
             )
           ) : (
             <>
               <div
-                className="hidden md:inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-[#12141b] px-2.5 py-1.5 text-[11px] font-medium text-slate-200"
+                className="hidden md:inline-flex items-center gap-1.5 rounded-none border border-line bg-surface px-2.5 py-1.5 text-[11px] font-medium text-heading"
                 title="当前房间实时联机状态"
               >
                 <StatusDot
@@ -215,7 +218,7 @@ export function TopBar() {
               </div>
 
               <span
-                className={`font-display rounded-lg border px-2.5 py-1 text-[11px] font-bold tracking-wide ${rm.badgeClass}`}
+                className={`font-display rounded-none border px-2.5 py-1 text-[11px] font-bold tracking-wide ${rm.badgeClass}`}
               >
                 {rm.label}
               </span>
@@ -226,7 +229,7 @@ export function TopBar() {
                   onClick={() => openModal({ kind: 'auditLog' })}
                   title="查看本房裁判审计日志"
                   aria-label="查看裁判审计日志"
-                  className="inline-flex items-center gap-1 rounded-lg border border-white/12 bg-white/5 px-2 py-1.5 text-[11px] font-medium text-slate-300 transition hover:border-white/25 hover:text-white cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-none border border-line bg-wash/5 px-2 py-1.5 text-[11px] font-medium text-body transition hover:border-line hover:text-heading cursor-pointer"
                 >
                   <ClipboardText size={14} weight="bold" />
                   <span className="font-mono-num hidden lg:inline">
@@ -239,7 +242,7 @@ export function TopBar() {
                 <button
                   type="button"
                   onClick={() => setAdminDrawerOpen(!adminDrawerOpen)}
-                  className="admin-badge-glow inline-flex items-center gap-1.5 rounded-lg border border-purple-400/60 bg-purple-600/25 px-2.5 py-1.5 text-xs font-bold text-purple-100 transition hover:bg-purple-600/45 active:scale-[0.98] cursor-pointer"
+                  className="admin-badge-glow inline-flex items-center gap-1.5 rounded-none border border-line-strong bg-wash/25 px-2.5 py-1.5 text-xs font-bold text-signal transition hover:bg-wash/45  cursor-pointer"
                 >
                   <SlidersHorizontal size={14} weight="bold" />
                   <span>裁判台</span>
@@ -250,13 +253,13 @@ export function TopBar() {
                   onClick={() => openModal({ kind: 'adminAuth' })}
                   title="管理员密钥提权"
                   aria-label="管理员密钥提权"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/12 bg-white/5 text-slate-400 transition hover:border-purple-400/50 hover:bg-purple-500/15 hover:text-purple-200 cursor-pointer"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-none border border-line bg-wash/5 text-body transition hover:border-line-strong hover:bg-wash/15 hover:text-signal cursor-pointer"
                 >
                   <Key size={14} weight="bold" />
                 </button>
               ) : null}
 
-              <div className="hidden sm:flex items-center gap-2 rounded-lg border border-white/10 bg-[#12141b] py-1 pl-1.5 pr-2.5">
+              <div className="hidden sm:flex items-center gap-2 rounded-none border border-line bg-surface py-1 pl-1.5 pr-2.5">
                 <Avatar
                   name={displayName}
                   color={displayColor}
@@ -264,10 +267,10 @@ export function TopBar() {
                   size="sm"
                 />
                 <div className="leading-tight">
-                  <div className="max-w-[100px] truncate text-xs font-semibold text-white">
+                  <div className="max-w-[100px] truncate text-xs font-semibold text-heading">
                     {displayName}
                   </div>
-                  <div className="font-mono-num text-[10px] text-slate-400">
+                  <div className="font-mono-num text-[10px] text-body">
                     #{serverState.roomId}
                   </div>
                 </div>
@@ -277,7 +280,7 @@ export function TopBar() {
                 type="button"
                 onClick={() => void exitRoom()}
                 title="退出当前房间"
-                className="inline-flex items-center gap-1 rounded-lg border border-rose-500/35 bg-rose-500/10 px-2.5 py-1.5 text-xs font-semibold text-rose-300 transition hover:border-rose-500/60 hover:bg-rose-500/20 hover:text-white active:scale-[0.98] cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-none border border-warning/35 bg-warning/10 px-2.5 py-1.5 text-xs font-semibold text-heading transition hover:border-warning/60 hover:bg-warning/20 hover:text-heading  cursor-pointer"
               >
                 <SignOut size={14} weight="bold" />
                 <span className="hidden sm:inline">退出</span>
@@ -287,8 +290,16 @@ export function TopBar() {
         </div>
       </div>
 
+      <div className="end-system-strip">
+        <div>
+          <span><i className="end-strip-marker" aria-hidden="true" />PRIVATE MATCH OPERATIONS</span>
+          <span className="end-strip-secondary">5V5 / 1V1 · REALTIME ROOM SYNC</span>
+          <span>{serverState ? `ROOM / ${serverState.roomId}` : 'AWAITING ROOM ENTRY'}</span>
+        </div>
+      </div>
+
       {serverState && reconnecting ? (
-        <div className="border-t border-amber-500/25 bg-amber-500/10 px-4 py-1.5 text-center text-xs font-medium text-amber-200">
+        <div className="border-t border-warning/25 bg-warning/10 px-4 py-1.5 text-center text-xs font-medium text-heading">
           <span className="inline-flex items-center gap-1.5">
             <WifiSlash size={14} weight="bold" />
             正在尝试重新连接房间服务器，重连成功后将自动同步最新赛事状态...

@@ -63,7 +63,7 @@ export function GlobalRoomsModal({ onClose }: GlobalRoomsModalProps) {
             type="button"
             disabled={loadingGlobalRooms}
             onClick={() => void fetchGlobalRooms()}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/12 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-slate-200 hover:bg-white/10 cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-none border border-line bg-wash/5 px-3.5 py-1.5 text-xs font-semibold text-heading hover:bg-wash/10 cursor-pointer disabled:opacity-50"
           >
             <ArrowsClockwise size={13} weight="bold" className={loadingGlobalRooms ? 'animate-spin' : ''} />
             <span>刷新列表</span>
@@ -71,7 +71,7 @@ export function GlobalRoomsModal({ onClose }: GlobalRoomsModalProps) {
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg bg-[#ff5500] px-4 py-1.5 text-xs font-bold text-white hover:bg-[#ff6b22] cursor-pointer"
+            className="rounded-none bg-accent px-4 py-1.5 text-xs font-bold text-ink hover:bg-accent cursor-pointer"
           >
             关闭
           </button>
@@ -79,8 +79,8 @@ export function GlobalRoomsModal({ onClose }: GlobalRoomsModalProps) {
       }
     >
       {globalRooms.length === 0 ? (
-        <div className="flex flex-col items-center justify-center gap-2 py-10 text-center text-xs text-slate-400">
-          <GlobeHemisphereWest size={34} className="text-slate-600" />
+        <div className="flex flex-col items-center justify-center gap-2 py-10 text-center text-xs text-body">
+          <GlobeHemisphereWest size={34} className="text-muted" />
           <span>{loadingGlobalRooms ? '正在拉取服务器房间列表...' : '当前服务器上暂无活跃房间'}</span>
         </div>
       ) : (
@@ -90,37 +90,37 @@ export function GlobalRoomsModal({ onClose }: GlobalRoomsModalProps) {
             return (
               <div
                 key={rm.roomId}
-                className={`flex flex-col gap-3 rounded-xl border p-3.5 sm:flex-row sm:items-center sm:justify-between ${
+                className={`flex flex-col gap-3 rounded-none border p-3.5 sm:flex-row sm:items-center sm:justify-between ${
                   isCurr
-                    ? 'border-purple-400/50 bg-purple-500/10'
-                    : 'border-white/8 bg-[#0d0f15]'
+                    ? 'border-line-strong bg-wash/10'
+                    : 'border-line bg-inset'
                 }`}
               >
                 <div className="min-w-0 space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono-num rounded bg-[#ff5500]/20 px-2 py-0.5 text-xs font-bold text-[#ff884d]">
+                    <span className="font-mono-num rounded bg-accent/20 px-2 py-0.5 text-xs font-bold text-heading">
                       #{rm.roomId}
                     </span>
-                    <span className="font-display truncate text-sm font-bold text-white">
+                    <span className="font-display truncate text-sm font-bold text-heading">
                       {rm.title}
                     </span>
-                    <span className="font-mono-num rounded border border-white/12 bg-white/5 px-1.5 py-0.5 text-[10px] text-slate-300">
+                    <span className="font-mono-num rounded border border-line bg-wash/5 px-1.5 py-0.5 text-[10px] text-body">
                       {PHASE_LABEL[rm.phase] || rm.phase}
                     </span>
                     {rm.roomLocked ? (
-                      <span className="inline-flex items-center gap-0.5 rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">
+                      <span className="inline-flex items-center gap-0.5 rounded bg-warning/20 px-1.5 py-0.5 text-[10px] font-bold text-heading">
                         <Lock size={10} weight="fill" />
                         锁定
                       </span>
                     ) : null}
                     {rm.frozen ? (
-                      <span className="inline-flex items-center gap-0.5 rounded bg-rose-500/20 px-1.5 py-0.5 text-[10px] font-bold text-rose-300">
+                      <span className="inline-flex items-center gap-0.5 rounded bg-warning/20 px-1.5 py-0.5 text-[10px] font-bold text-heading">
                         <Snowflake size={10} weight="fill" />
                         冻结
                       </span>
                     ) : null}
                   </div>
-                  <div className="font-mono-num text-[11px] text-slate-400">
+                  <div className="font-mono-num text-[11px] text-body">
                     {rm.seriesFormat ? `[${rm.seriesFormat}] · ` : ''}参赛 {rm.playerCount}/
                     {rm.maxPlayers || 10} · 在线 {rm.onlineCount} 人 · 观战 {rm.spectatorCount}{' '}
                     人 · 裁判 {rm.adminCount} 人
@@ -129,14 +129,14 @@ export function GlobalRoomsModal({ onClose }: GlobalRoomsModalProps) {
 
                 <div className="flex shrink-0 items-center gap-2">
                   {isCurr ? (
-                    <span className="font-mono-num rounded-lg border border-purple-400/40 bg-purple-500/20 px-2.5 py-1.5 text-[11px] font-bold text-purple-200">
+                    <span className="font-mono-num rounded-none border border-line-strong bg-wash/20 px-2.5 py-1.5 text-[11px] font-bold text-signal">
                       当前所在
                     </span>
                   ) : (
                     <button
                       type="button"
                       onClick={() => void handleJumpIntoRoom(rm.roomId)}
-                      className="inline-flex items-center gap-1 rounded-lg bg-purple-600 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-purple-500 cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-none bg-signal px-3 py-1.5 text-xs font-bold text-ink transition hover:bg-signal cursor-pointer"
                     >
                       <SignIn size={13} weight="bold" />
                       <span>空降接管</span>
@@ -157,7 +157,7 @@ export function GlobalRoomsModal({ onClose }: GlobalRoomsModalProps) {
                         }
                       })
                     }
-                    className="inline-flex items-center gap-1 rounded-lg border border-rose-500/40 bg-rose-500/12 px-2.5 py-1.5 text-xs font-semibold text-rose-300 transition hover:bg-rose-500 hover:text-white cursor-pointer"
+                    className="end-delete inline-flex items-center gap-1 rounded-none border border-warning/40 bg-warning/12 px-2.5 py-1.5 text-xs font-semibold text-heading transition hover:bg-warning hover:text-ink cursor-pointer"
                   >
                     <Trash size={13} weight="bold" />
                     <span>解散</span>

@@ -45,10 +45,10 @@ interface DuelStageCardProps {
 }
 
 const POOL_BADGE_STYLE: Record<DuelPoolTone, string> = {
-  high: 'border-emerald-400/40 bg-emerald-500/15 text-emerald-300',
-  neutral: 'border-sky-400/35 bg-sky-500/12 text-sky-200',
-  mixed: 'border-dashed border-amber-400/45 bg-amber-500/15 text-amber-200',
-  low: 'border-rose-400/35 bg-rose-500/12 text-rose-200'
+  high: 'border-line-strong bg-wash/15 text-positive',
+  neutral: 'border-line-strong bg-wash/12 text-team-a',
+  mixed: 'border-dashed border-warning/45 bg-warning/15 text-heading',
+  low: 'border-warning/35 bg-warning/12 text-heading'
 };
 
 export function DuelStageCard({
@@ -120,29 +120,29 @@ export function DuelStageCard({
         data-testid="duel-match-card"
         data-match-status={match.status}
         data-stage=""
-        className={`esports-panel rounded-2xl overflow-hidden flex flex-col justify-between border transition ${rowWidthClass} ${
+        className={`esports-panel rounded-none overflow-hidden flex flex-col justify-between border transition ${rowWidthClass} ${
           highlighted
-            ? 'border-emerald-400 shadow-[0_0_28px_rgba(16,185,129,0.28)]'
+            ? 'border-line-strong shadow-none'
             : hasTrackedHit
-            ? 'border-[#ff5500] shadow-[0_0_22px_rgba(255,85,0,0.2)]'
+            ? 'border-accent shadow-none'
             : isMyBye
-            ? 'border-emerald-400/55 bg-emerald-500/[0.04]'
-            : 'border-white/12'
+            ? 'border-line-strong bg-wash/[0.04]'
+            : 'border-line'
         } ${dimmed ? 'opacity-45' : ''}`}
       >
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/8 bg-[#141720] px-4 py-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-surface px-4 py-2.5">
           <div className="flex items-center gap-2">
-            <span className="font-mono-num rounded border border-emerald-400/45 bg-emerald-500/20 px-2 py-0.5 text-[11px] font-bold text-emerald-300">
+            <span className="font-mono-num rounded border border-line-strong bg-wash/20 px-2 py-0.5 text-[11px] font-bold text-positive">
               BYE 轮空
             </span>
-            <span className="font-mono-num text-[11px] font-semibold text-slate-400">
+            <span className="font-mono-num text-[11px] font-semibold text-body">
               R{match.round}
             </span>
             <span className={`font-mono-num rounded border px-1.5 py-0.5 text-[10px] ${poolBadgeClass}`}>
               {poolLabel}
             </span>
           </div>
-          <span className="font-mono-num text-[10px] font-semibold text-emerald-300">
+          <span className="font-mono-num text-[10px] font-semibold text-positive">
             自动胜出 +1 胜
           </span>
         </div>
@@ -155,25 +155,25 @@ export function DuelStageCard({
           <button
             type="button"
             onClick={() => onTrackPlayer?.(match.p1Id)}
-            className={`font-display rounded-md px-2.5 py-0.5 text-sm font-bold transition cursor-pointer ${
+            className={`font-display rounded-none px-2.5 py-0.5 text-sm font-bold transition cursor-pointer ${
               p1Tracked
-                ? 'bg-[#ff5500] text-white'
-                : 'text-white hover:bg-white/10'
+                ? 'bg-accent text-ink'
+                : 'text-heading hover:bg-wash/10'
             }`}
           >
             {p1?.name || match.p1Id}
           </button>
-          <div className="font-mono-num text-xs text-slate-300">
-            排位分 <strong className="text-sky-300">{r1}</strong> · {s1?.wins ?? 0}W-{s1?.losses ?? 0}L
+          <div className="font-mono-num text-xs text-body">
+            排位分 <strong className="text-team-a">{r1}</strong> · {s1?.wins ?? 0}W-{s1?.losses ?? 0}L
             {p1 ? ` · 种子 #${p1.seedRank}` : ''}
           </div>
-          <div className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/30 bg-emerald-500/10 px-3 py-1.5 text-[11px] text-emerald-200">
+          <div className="inline-flex items-center gap-1.5 rounded-none border border-line-strong bg-wash/10 px-3 py-1.5 text-[11px] text-positive">
             <Coffee size={13} weight="fill" />
             <span>本轮奇数轮空自动获胜（+1 胜 · +0 排位分）</span>
           </div>
         </div>
 
-        <div className="flex items-center justify-between border-t border-white/8 bg-[#12151d] px-4 py-2 text-[10px] text-slate-500">
+        <div className="flex items-center justify-between border-t border-line bg-surface px-4 py-2 text-[10px] text-muted">
           <span>规则：{duel.config.ruleNote}</span>
           <span>不计入 Buchholz 对手分</span>
         </div>
@@ -277,44 +277,44 @@ export function DuelStageCard({
       data-testid="duel-match-card"
       data-match-status={match.status}
       data-stage={effectiveStage ?? ''}
-      className={`esports-panel rounded-2xl overflow-hidden flex flex-col justify-between border transition ${rowWidthClass} ${
+      className={`esports-panel rounded-none overflow-hidden flex flex-col justify-between border transition ${rowWidthClass} ${
         highlighted
-          ? 'border-emerald-400 shadow-[0_0_28px_rgba(16,185,129,0.32)]'
+          ? 'border-line-strong shadow-none'
           : hasTrackedHit
-          ? 'border-[#ff5500] shadow-[0_0_24px_rgba(255,85,0,0.22)]'
+          ? 'border-accent shadow-none'
           : isCompleted
-          ? 'border-emerald-500/35 bg-emerald-500/[0.02]'
+          ? 'border-line-strong bg-wash/[0.02]'
           : isPendingConfirm
-          ? 'border-amber-400/60 shadow-[0_0_20px_rgba(245,158,11,0.12)]'
+          ? 'border-warning/60 shadow-none'
           : amIPlayingHere
-          ? 'border-[#ff5500]/75 shadow-[0_0_24px_rgba(255,85,0,0.16)]'
+          ? 'border-accent/75 shadow-none'
           : isPaused
-          ? 'border-slate-500/30 opacity-90'
-          : 'border-white/12'
+          ? 'border-line/30 opacity-90'
+          : 'border-line'
       } ${dimmed ? 'opacity-45' : ''}`}
     >
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/8 bg-[#141720] px-3.5 py-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-surface px-3.5 py-2.5">
         <div className="flex flex-wrap items-center gap-1.5">
           <span
             className={`font-mono-num rounded px-2 py-0.5 text-[11px] font-bold ${
               isCompleted
-                ? 'border border-emerald-400/40 bg-emerald-500/18 text-emerald-300'
+                ? 'border border-line-strong bg-wash/18 text-positive'
                 : effectiveStage === 1
-                ? 'bg-[#ff5500] text-white'
-                : 'border border-white/15 bg-white/8 text-slate-200'
+                ? 'bg-accent text-ink'
+                : 'border border-line bg-wash/8 text-heading'
             }`}
           >
             {effectiveStage ? `STAGE ${effectiveStage}` : '对局'}
           </span>
-          <span className="font-mono-num text-[11px] font-semibold text-slate-400">
+          <span className="font-mono-num text-[11px] font-semibold text-body">
             R{match.round}
           </span>
           <span className={`font-mono-num rounded border px-1.5 py-0.5 text-[10px] font-semibold ${poolBadgeClass}`}>
             {poolLabel}
           </span>
           {amIPlayingHere ? (
-            <span className="font-mono-num inline-flex items-center gap-1 rounded bg-[#ff5500]/20 px-1.5 py-0.5 text-[10px] font-bold text-[#ff884d]">
+            <span className="font-mono-num inline-flex items-center gap-1 rounded bg-accent/20 px-1.5 py-0.5 text-[10px] font-bold text-heading">
               <Fire size={10} weight="fill" />
               你的对战
             </span>
@@ -323,20 +323,20 @@ export function DuelStageCard({
 
         <div className="flex items-center gap-1.5">
           {match.status === 'live' ? (
-            <span className="font-mono-num inline-flex items-center gap-1 rounded border border-emerald-400/35 bg-emerald-500/12 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
+            <span className="font-mono-num inline-flex items-center gap-1 rounded border border-line-strong bg-wash/12 px-2 py-0.5 text-[10px] font-bold text-positive">
               <StatusDot status="online" />
               <span>LIVE</span>
             </span>
           ) : isPendingConfirm ? (
-            <span className="font-mono-num rounded border border-amber-400/45 bg-amber-500/18 px-2 py-0.5 text-[10px] font-bold text-amber-200">
+            <span className="font-mono-num rounded border border-warning/45 bg-warning/18 px-2 py-0.5 text-[10px] font-bold text-heading">
               待确认
             </span>
           ) : isCompleted ? (
-            <span className="font-mono-num rounded border border-emerald-400/40 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
+            <span className="font-mono-num rounded border border-line-strong bg-wash/15 px-2 py-0.5 text-[10px] font-bold text-positive">
               已完赛
             </span>
           ) : (
-            <span className="font-mono-num rounded border border-white/15 bg-white/8 px-2 py-0.5 text-[10px] font-bold text-slate-300">
+            <span className="font-mono-num rounded border border-line bg-wash/8 px-2 py-0.5 text-[10px] font-bold text-body">
               已暂停
             </span>
           )}
@@ -346,7 +346,7 @@ export function DuelStageCard({
               type="button"
               title="临时暂停本场对局"
               onClick={() => void sendAction('duel:unassignStage', { matchId: match.id })}
-              className="inline-flex items-center gap-0.5 rounded border border-white/12 bg-white/5 px-1.5 py-0.5 text-[10px] font-semibold text-slate-300 hover:bg-white/12 hover:text-white cursor-pointer"
+              className="inline-flex items-center gap-0.5 rounded border border-line bg-wash/5 px-1.5 py-0.5 text-[10px] font-semibold text-body hover:bg-wash/12 hover:text-heading cursor-pointer"
             >
               <Pause size={10} weight="bold" />
               <span>暂停</span>
@@ -361,21 +361,21 @@ export function DuelStageCard({
         <div className="grid grid-cols-11 items-stretch gap-2">
           {/* P1 */}
           <div
-            className={`col-span-5 rounded-xl border p-2.5 text-center flex flex-col justify-between space-y-1 transition ${
+            className={`col-span-5 rounded-none border p-2.5 text-center flex flex-col justify-between space-y-1 transition ${
               p1Tracked
-                ? 'border-[#ff5500] bg-[#ff5500]/12'
+                ? 'border-accent bg-accent/12'
                 : p1Won
-                ? 'border-emerald-400/55 bg-emerald-500/10'
+                ? 'border-line-strong bg-wash/10'
                 : isCompleted
-                ? 'border-white/10 bg-white/[0.02] opacity-75'
-                : 'border-sky-400/25 bg-sky-500/[0.05]'
+                ? 'border-line bg-wash/[0.02] opacity-75'
+                : 'border-line-strong bg-wash/[0.05]'
             }`}
           >
             <div className="flex items-center justify-center gap-1.5">
               <StatusDot status={p1?.online ? 'online' : 'offline'} />
               <Avatar name={p1?.name || '?'} color={p1?.color} avatarUrl={p1?.avatarUrl} size="md" />
               {p1Won ? (
-                <span className="font-mono-num rounded bg-emerald-500 px-1 py-0.2 text-[9px] font-extrabold text-slate-950">
+                <span className="font-mono-num rounded bg-positive px-1 py-0.2 text-[9px] font-extrabold text-ink">
                   WIN
                 </span>
               ) : null}
@@ -385,21 +385,21 @@ export function DuelStageCard({
               title={onTrackPlayer ? `点击在瑞士轮池子图与赛场中追踪 ${p1?.name || ''}` : p1?.name}
               onClick={() => onTrackPlayer?.(match.p1Id)}
               className={`mx-auto max-w-full truncate rounded px-1.5 py-0.5 text-xs font-bold transition ${
-                onTrackPlayer ? 'cursor-pointer hover:bg-white/10' : 'cursor-default'
-              } ${p1Tracked ? 'bg-[#ff5500] text-white' : 'text-white'}`}
+                onTrackPlayer ? 'cursor-pointer hover:bg-wash/10' : 'cursor-default'
+              } ${p1Tracked ? 'bg-accent text-ink' : 'text-heading'}`}
             >
               {p1?.name || match.p1Id}
             </button>
             <div className="font-mono-num flex items-center justify-center gap-1 text-[11px]">
-              <span className={p1Won ? 'font-bold text-emerald-300' : 'font-bold text-sky-300'}>
+              <span className={p1Won ? 'font-bold text-positive' : 'font-bold text-team-a'}>
                 {r1}
               </span>
-              <span className="text-slate-500">
+              <span className="text-muted">
                 ({s1?.wins ?? 0}W-{s1?.losses ?? 0}L)
               </span>
             </div>
             {p1 ? (
-              <div className="font-mono-num text-[10px] text-slate-400">
+              <div className="font-mono-num text-[10px] text-body">
                 种子 #{p1.seedRank} · 5E {p1.seedElo}
               </div>
             ) : null}
@@ -408,43 +408,43 @@ export function DuelStageCard({
           {/* Center Score / VS */}
           <div className="col-span-1 flex flex-col items-center justify-center">
             {isCompleted ? (
-              <div className="font-mono-num flex flex-col items-center justify-center gap-0.5 rounded-lg border border-emerald-400/35 bg-black/50 px-1 py-1.5 text-center">
+              <div className="font-mono-num flex flex-col items-center justify-center gap-0.5 rounded-none border border-line-strong bg-black/50 px-1 py-1.5 text-center">
                 {match.forfeit ? (
-                  <span className="text-[10px] font-extrabold text-amber-300">FF</span>
+                  <span className="text-[10px] font-extrabold text-heading">FF</span>
                 ) : (
                   <>
-                    <span className={`text-xs font-extrabold ${p1Won ? 'text-emerald-300' : 'text-slate-300'}`}>
+                    <span className={`text-xs font-extrabold ${p1Won ? 'text-positive' : 'text-body'}`}>
                       {match.score1}
                     </span>
-                    <span className="text-[9px] text-slate-500">:</span>
-                    <span className={`text-xs font-extrabold ${p2Won ? 'text-emerald-300' : 'text-slate-300'}`}>
+                    <span className="text-[9px] text-muted">:</span>
+                    <span className={`text-xs font-extrabold ${p2Won ? 'text-positive' : 'text-body'}`}>
                       {match.score2}
                     </span>
                   </>
                 )}
               </div>
             ) : (
-              <span className="font-display text-xs font-extrabold text-slate-500">VS</span>
+              <span className="font-display text-xs font-extrabold text-muted">VS</span>
             )}
           </div>
 
           {/* P2 */}
           <div
-            className={`col-span-5 rounded-xl border p-2.5 text-center flex flex-col justify-between space-y-1 transition ${
+            className={`col-span-5 rounded-none border p-2.5 text-center flex flex-col justify-between space-y-1 transition ${
               p2Tracked
-                ? 'border-[#ff5500] bg-[#ff5500]/12'
+                ? 'border-accent bg-accent/12'
                 : p2Won
-                ? 'border-emerald-400/55 bg-emerald-500/10'
+                ? 'border-line-strong bg-wash/10'
                 : isCompleted
-                ? 'border-white/10 bg-white/[0.02] opacity-75'
-                : 'border-amber-400/25 bg-amber-500/[0.05]'
+                ? 'border-line bg-wash/[0.02] opacity-75'
+                : 'border-warning/25 bg-warning/[0.05]'
             }`}
           >
             <div className="flex items-center justify-center gap-1.5">
               <StatusDot status={p2?.online ? 'online' : 'offline'} />
               <Avatar name={p2?.name || '?'} color={p2?.color} avatarUrl={p2?.avatarUrl} size="md" />
               {p2Won ? (
-                <span className="font-mono-num rounded bg-emerald-500 px-1 py-0.2 text-[9px] font-extrabold text-slate-950">
+                <span className="font-mono-num rounded bg-positive px-1 py-0.2 text-[9px] font-extrabold text-ink">
                   WIN
                 </span>
               ) : null}
@@ -455,24 +455,24 @@ export function DuelStageCard({
                 title={onTrackPlayer ? `点击在瑞士轮池子图与赛场中追踪 ${p2?.name || ''}` : p2?.name}
                 onClick={() => onTrackPlayer?.(match.p2Id!)}
                 className={`mx-auto max-w-full truncate rounded px-1.5 py-0.5 text-xs font-bold transition ${
-                  onTrackPlayer ? 'cursor-pointer hover:bg-white/10' : 'cursor-default'
-                } ${p2Tracked ? 'bg-[#ff5500] text-white' : 'text-white'}`}
+                  onTrackPlayer ? 'cursor-pointer hover:bg-wash/10' : 'cursor-default'
+                } ${p2Tracked ? 'bg-accent text-ink' : 'text-heading'}`}
               >
                 {p2?.name || match.p2Id}
               </button>
             ) : (
-              <div className="truncate text-xs font-bold text-slate-400">-</div>
+              <div className="truncate text-xs font-bold text-body">-</div>
             )}
             <div className="font-mono-num flex items-center justify-center gap-1 text-[11px]">
-              <span className={p2Won ? 'font-bold text-emerald-300' : 'font-bold text-amber-300'}>
+              <span className={p2Won ? 'font-bold text-positive' : 'font-bold text-heading'}>
                 {r2}
               </span>
-              <span className="text-slate-500">
+              <span className="text-muted">
                 ({s2?.wins ?? 0}W-{s2?.losses ?? 0}L)
               </span>
             </div>
             {p2 ? (
-              <div className="font-mono-num text-[10px] text-slate-400">
+              <div className="font-mono-num text-[10px] text-body">
                 种子 #{p2.seedRank} · 5E {p2.seedElo}
               </div>
             ) : null}
@@ -480,11 +480,11 @@ export function DuelStageCard({
         </div>
 
         {/* Pre-Match Expected Winrate Bar */}
-        <div className="rounded-lg border border-white/6 bg-[#0d0f15]/70 px-2.5 py-1.5 space-y-1">
-          <div className="font-mono-num flex items-center justify-between text-[10px] text-slate-400">
-            <span className="text-sky-300">{expP1Pct}%</span>
+        <div className="rounded-none border border-line bg-inset/70 px-2.5 py-1.5 space-y-1">
+          <div className="font-mono-num flex items-center justify-between text-[10px] text-body">
+            <span className="text-team-a">{expP1Pct}%</span>
             <span>赛前单挑期望胜率 ({preR1} vs {preR2})</span>
-            <span className="text-amber-300">{100 - expP1Pct}%</span>
+            <span className="text-heading">{100 - expP1Pct}%</span>
           </div>
           <progress
             max={100}
@@ -496,13 +496,13 @@ export function DuelStageCard({
 
         {/* Pending Self-Report Banner */}
         {isPendingConfirm && match.pendingReport ? (
-          <div className="rounded-xl border border-amber-400/45 bg-amber-500/12 p-2.5 space-y-2">
+          <div className="rounded-none border border-warning/45 bg-warning/12 p-2.5 space-y-2">
             <div className="flex items-center justify-between gap-2 text-[11px]">
-              <span className="inline-flex items-center gap-1 font-bold text-amber-200">
-                <WarningCircle size={14} weight="fill" className="text-amber-300 shrink-0" />
+              <span className="inline-flex items-center gap-1 font-bold text-heading">
+                <WarningCircle size={14} weight="fill" className="text-heading shrink-0" />
                 <span>
                   {match.pendingReport.reportedByName} 上报比分：
-                  <strong className="font-mono-num ml-1 text-white">
+                  <strong className="font-mono-num ml-1 text-heading">
                     {match.pendingReport.score1} : {match.pendingReport.score2}
                   </strong>
                 </span>
@@ -513,7 +513,7 @@ export function DuelStageCard({
                 <button
                   type="button"
                   onClick={() => void sendAction('duel:confirmScore', { matchId: match.id })}
-                  className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg bg-emerald-500 px-2.5 py-1.5 text-[11px] font-bold text-slate-950 hover:bg-emerald-400 cursor-pointer"
+                  className="inline-flex flex-1 items-center justify-center gap-1 rounded-none bg-positive px-2.5 py-1.5 text-[11px] font-bold text-ink hover:bg-positive cursor-pointer"
                 >
                   <CheckCircle size={13} weight="fill" />
                   <span>{isHost ? '批准生效' : '同意确认'}</span>
@@ -523,7 +523,7 @@ export function DuelStageCard({
                 <button
                   type="button"
                   onClick={() => void sendAction('duel:disputeScore', { matchId: match.id })}
-                  className="inline-flex items-center justify-center gap-1 rounded-lg border border-rose-400/45 bg-rose-500/15 px-2.5 py-1.5 text-[11px] font-bold text-rose-200 hover:bg-rose-500 hover:text-white cursor-pointer"
+                  className="inline-flex items-center justify-center gap-1 rounded-none border border-warning/45 bg-warning/15 px-2.5 py-1.5 text-[11px] font-bold text-heading hover:bg-warning hover:text-ink cursor-pointer"
                 >
                   <XCircle size={13} weight="bold" />
                   <span>{iReportedPending && !isHost ? '撤回重填' : '有异议'}</span>
@@ -535,22 +535,22 @@ export function DuelStageCard({
 
         {/* State-specific Main Action Block */}
         {isCompleted ? (
-          <div className="rounded-xl border border-emerald-400/30 bg-emerald-500/[0.06] p-3 space-y-2.5">
+          <div className="rounded-none border border-line-strong bg-wash/[0.06] p-3 space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="font-mono-num flex items-center gap-2 text-xs">
-                <span className="rounded bg-black/50 px-2 py-0.5 font-extrabold text-white">
+                <span className="rounded bg-black/50 px-2 py-0.5 font-extrabold text-heading">
                   {match.forfeit ? 'FF 弃权胜' : `${match.score1} : ${match.score2}`}
                 </span>
-                <span className="font-bold text-emerald-300">
+                <span className="font-bold text-positive">
                   {p1Won ? p1?.name : p2?.name} 胜
                 </span>
               </div>
               <div className="font-mono-num flex items-center gap-1.5 text-[11px]">
-                <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 font-bold text-emerald-300">
+                <span className="rounded bg-wash/20 px-1.5 py-0.5 font-bold text-positive">
                   ±{match.ratingDelta} 分
                 </span>
                 {match.marginMultiplier && !match.forfeit ? (
-                  <span className="text-slate-400">
+                  <span className="text-body">
                     倍率 ×{match.marginMultiplier.toFixed(2)}
                   </span>
                 ) : null}
@@ -559,7 +559,7 @@ export function DuelStageCard({
 
             {isHost ? (
               editingResult ? (
-                <div className="flex flex-wrap items-center gap-2 border-t border-white/10 pt-2">
+                <div className="flex flex-wrap items-center gap-2 border-t border-line pt-2">
                   <input
                     type="number"
                     min={0}
@@ -567,9 +567,9 @@ export function DuelStageCard({
                     value={editS1}
                     onChange={(e) => setEditS1(e.target.value)}
                     aria-label={`改判 ${p1?.name || 'P1'} 比分`}
-                    className="font-mono-num w-14 rounded-lg border border-sky-400/40 bg-[#141720] px-1.5 py-1 text-center text-xs font-bold text-white outline-none focus:border-sky-400"
+                    className="font-mono-num w-14 rounded-none border border-line-strong bg-surface px-1.5 py-1 text-center text-xs font-bold text-heading outline-none focus:border-line-strong"
                   />
-                  <span className="font-mono-num text-xs text-slate-400">:</span>
+                  <span className="font-mono-num text-xs text-body">:</span>
                   <input
                     type="number"
                     min={0}
@@ -577,12 +577,12 @@ export function DuelStageCard({
                     value={editS2}
                     onChange={(e) => setEditS2(e.target.value)}
                     aria-label={`改判 ${p2?.name || 'P2'} 比分`}
-                    className="font-mono-num w-14 rounded-lg border border-amber-400/40 bg-[#141720] px-1.5 py-1 text-center text-xs font-bold text-white outline-none focus:border-amber-400"
+                    className="font-mono-num w-14 rounded-none border border-warning/40 bg-surface px-1.5 py-1 text-center text-xs font-bold text-heading outline-none focus:border-warning"
                   />
                   <button
                     type="button"
                     onClick={() => void handleSaveEdit()}
-                    className="inline-flex items-center gap-1 rounded-lg bg-emerald-500 px-2.5 py-1 text-[11px] font-bold text-slate-950 hover:bg-emerald-400 cursor-pointer"
+                    className="inline-flex items-center gap-1 rounded-none bg-positive px-2.5 py-1 text-[11px] font-bold text-ink hover:bg-positive cursor-pointer"
                   >
                     <Check size={12} weight="bold" />
                     <span>保存重算</span>
@@ -590,22 +590,22 @@ export function DuelStageCard({
                   <button
                     type="button"
                     onClick={() => setEditingResult(false)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-white/5 px-2 py-1 text-[11px] text-slate-300 hover:bg-white/12 cursor-pointer"
+                    className="inline-flex items-center gap-1 rounded-none border border-line bg-wash/5 px-2 py-1 text-[11px] text-body hover:bg-wash/12 cursor-pointer"
                   >
                     <X size={12} weight="bold" />
                     <span>取消</span>
                   </button>
                 </div>
               ) : (
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2">
-                  <span className="text-[10px] text-slate-400">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-2">
+                  <span className="text-[10px] text-body">
                     {match.forfeitReason || '已计入瑞士轮实时排位榜'}
                   </span>
                   <div className="flex items-center gap-1.5">
                     <button
                       type="button"
                       onClick={handleOpenEdit}
-                      className="inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/5 px-2 py-1 text-[10px] font-bold text-slate-200 hover:bg-white/15 cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-none border border-line bg-wash/5 px-2 py-1 text-[10px] font-bold text-heading hover:bg-wash/15 cursor-pointer"
                     >
                       <PencilSimple size={11} weight="bold" />
                       <span>改分</span>
@@ -614,7 +614,7 @@ export function DuelStageCard({
                       <button
                         type="button"
                         onClick={() => void sendAction('duel:revertMatch', { matchId: match.id })}
-                        className="inline-flex items-center gap-1 rounded-md border border-rose-400/35 bg-rose-500/12 px-2 py-1 text-[10px] font-bold text-rose-300 hover:bg-rose-500 hover:text-white cursor-pointer"
+                        className="inline-flex items-center gap-1 rounded-none border border-warning/35 bg-warning/12 px-2 py-1 text-[10px] font-bold text-heading hover:bg-warning hover:text-ink cursor-pointer"
                       >
                         <ArrowCounterClockwise size={11} weight="bold" />
                         <span>撤销重打</span>
@@ -626,15 +626,15 @@ export function DuelStageCard({
             ) : null}
           </div>
         ) : isPaused ? (
-          <div className="rounded-xl border border-dashed border-white/15 bg-[#0d0f15] p-3 text-center space-y-2">
-            <div className="text-xs text-slate-300">
+          <div className="rounded-none border border-dashed border-line bg-inset p-3 text-center space-y-2">
+            <div className="text-xs text-body">
               本场已由房主临时暂停，可随时恢复同步进行
             </div>
             {isHost && !duel.completed ? (
               <button
                 type="button"
                 onClick={() => void handleResumeStage()}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#ff5500] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#ff6b22] cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-none bg-accent px-3 py-1.5 text-xs font-bold text-ink hover:bg-accent cursor-pointer"
               >
                 <Play size={12} weight="fill" />
                 <span>恢复开打</span>
@@ -642,10 +642,10 @@ export function DuelStageCard({
             ) : null}
           </div>
         ) : canEnterScore ? (
-          <div className="rounded-xl border border-white/10 bg-[#0d0f15] p-3 space-y-2.5">
-            <div className="flex items-center justify-between text-[11px] text-slate-400">
+          <div className="rounded-none border border-line bg-inset p-3 space-y-2.5">
+            <div className="flex items-center justify-between text-[11px] text-body">
               <span>{isHost ? '房主/裁判直接录入赛果' : '选手自助提交赛果'}</span>
-              <span className="font-mono-num text-[10px] text-slate-500">
+              <span className="font-mono-num text-[10px] text-muted">
                 {duel.config.ruleNote}
               </span>
             </div>
@@ -659,9 +659,9 @@ export function DuelStageCard({
                 onChange={(e) => setScore1Draft(e.target.value)}
                 aria-label={`${p1?.name || 'P1'} 比分`}
                 placeholder="35"
-                className="font-mono-num w-16 rounded-lg border border-sky-400/35 bg-[#141720] px-2 py-1.5 text-center text-sm font-bold text-white outline-none focus:border-sky-400"
+                className="font-mono-num w-16 rounded-none border border-line-strong bg-surface px-2 py-1.5 text-center text-sm font-bold text-heading outline-none focus:border-line-strong"
               />
-              <span className="font-mono-num text-sm font-bold text-slate-500">:</span>
+              <span className="font-mono-num text-sm font-bold text-muted">:</span>
               <input
                 type="number"
                 min={0}
@@ -670,22 +670,22 @@ export function DuelStageCard({
                 onChange={(e) => setScore2Draft(e.target.value)}
                 aria-label={`${p2?.name || 'P2'} 比分`}
                 placeholder="35"
-                className="font-mono-num w-16 rounded-lg border border-amber-400/35 bg-[#141720] px-2 py-1.5 text-center text-sm font-bold text-white outline-none focus:border-amber-400"
+                className="font-mono-num w-16 rounded-none border border-warning/35 bg-surface px-2 py-1.5 text-center text-sm font-bold text-heading outline-none focus:border-warning"
               />
               <button
                 type="button"
                 disabled={submitting}
                 onClick={() => void handleSubmitScore()}
-                className="font-display flex-1 rounded-lg bg-[#ff5500] px-3 py-1.5 text-xs font-bold text-white transition hover:bg-[#ff6b22] active:scale-[0.98] disabled:opacity-50 cursor-pointer"
+                className="font-display flex-1 rounded-none bg-accent px-3 py-1.5 text-xs font-bold text-ink transition hover:bg-accent  disabled:opacity-50 cursor-pointer"
               >
                 {isHost ? '确认赛果' : '提交比分'}
               </button>
             </div>
 
             {preview ? (
-              <div className="font-mono-num flex items-center justify-between rounded-lg border border-emerald-400/25 bg-emerald-500/8 px-2.5 py-1 text-[10px] text-emerald-200">
+              <div className="font-mono-num flex items-center justify-between rounded-none border border-line-strong bg-wash/8 px-2.5 py-1 text-[10px] text-positive">
                 <span className="inline-flex items-center gap-1">
-                  <Sparkle size={11} weight="fill" className="text-emerald-300" />
+                  <Sparkle size={11} weight="fill" className="text-positive" />
                   <span>
                     胜者：{preview.winnerNum === 1 ? p1?.name : p2?.name} (+{preview.delta} 分)
                   </span>
@@ -695,8 +695,8 @@ export function DuelStageCard({
             ) : null}
 
             {isHost ? (
-              <div className="flex items-center justify-between gap-2 border-t border-white/8 pt-2">
-                <span className="inline-flex items-center gap-1 text-[10px] text-slate-500">
+              <div className="flex items-center justify-between gap-2 border-t border-line pt-2">
+                <span className="inline-flex items-center gap-1 text-[10px] text-muted">
                   <Flag size={11} />
                   <span>弃权判负 (FF)：</span>
                 </span>
@@ -706,7 +706,7 @@ export function DuelStageCard({
                     onClick={() =>
                       void sendAction('duel:forfeit', { matchId: match.id, winnerId: match.p1Id })
                     }
-                    className="rounded border border-sky-400/35 bg-sky-500/12 px-2 py-0.5 text-[10px] font-bold text-sky-300 hover:bg-sky-500 hover:text-slate-950 cursor-pointer"
+                    className="rounded border border-line-strong bg-wash/12 px-2 py-0.5 text-[10px] font-bold text-heading hover:bg-team-a hover:text-ink cursor-pointer"
                   >
                     判 {p1?.name} 胜
                   </button>
@@ -716,7 +716,7 @@ export function DuelStageCard({
                       onClick={() =>
                         void sendAction('duel:forfeit', { matchId: match.id, winnerId: match.p2Id })
                       }
-                      className="rounded border border-amber-400/35 bg-amber-500/12 px-2 py-0.5 text-[10px] font-bold text-amber-300 hover:bg-amber-500 hover:text-slate-950 cursor-pointer"
+                      className="rounded border border-warning/35 bg-warning/12 px-2 py-0.5 text-[10px] font-bold text-heading hover:bg-warning hover:text-ink cursor-pointer"
                     >
                       判 {p2?.name} 胜
                     </button>
@@ -726,9 +726,9 @@ export function DuelStageCard({
             ) : null}
           </div>
         ) : (
-          <div className="rounded-xl border border-white/8 bg-[#0d0f15] px-3 py-2 text-center text-[11px] text-slate-400">
+          <div className="rounded-none border border-line bg-inset px-3 py-2 text-center text-[11px] text-body">
             {frozen ? (
-              <span className="inline-flex items-center gap-1 text-rose-300">
+              <span className="inline-flex items-center gap-1 text-heading">
                 <ShieldWarning size={13} />
                 裁判已冻结流程，暂停选手报分
               </span>
@@ -741,8 +741,8 @@ export function DuelStageCard({
         )}
 
         {/* Stage Live Betting (Pick'Em) */}
-        <div className="rounded-xl border border-white/8 bg-[#0d0f15]/70 px-3 py-2 space-y-1.5">
-          <div className="flex items-center justify-between text-[10px] text-slate-400">
+        <div className="rounded-none border border-line bg-inset/70 px-3 py-2 space-y-1.5">
+          <div className="flex items-center justify-between text-[10px] text-body">
             <span>舞台实时押注（{totalVotes} 人支持）</span>
             <span className="font-mono-num">
               {p1Pct}% vs {100 - p1Pct}%
@@ -761,10 +761,10 @@ export function DuelStageCard({
                 onClick={() =>
                   void sendAction('duel:bet', { matchId: match.id, pickPlayerId: match.p1Id })
                 }
-                className={`truncate rounded-md border px-2 py-1 text-[10px] font-bold transition cursor-pointer ${
+                className={`truncate rounded-none border px-2 py-1 text-[10px] font-bold transition cursor-pointer ${
                   myBet?.pickPlayerId === match.p1Id
-                    ? 'border-sky-400 bg-sky-500 text-slate-950'
-                    : 'border-white/10 bg-white/5 text-slate-200 hover:border-sky-400/50'
+                    ? 'border-line-strong bg-team-a text-ink'
+                    : 'border-line bg-wash/5 text-heading hover:border-line-strong'
                 }`}
               >
                 押 {p1?.name} ({p1Votes})
@@ -775,10 +775,10 @@ export function DuelStageCard({
                   onClick={() =>
                     void sendAction('duel:bet', { matchId: match.id, pickPlayerId: match.p2Id })
                   }
-                  className={`truncate rounded-md border px-2 py-1 text-[10px] font-bold transition cursor-pointer ${
+                  className={`truncate rounded-none border px-2 py-1 text-[10px] font-bold transition cursor-pointer ${
                     myBet?.pickPlayerId === match.p2Id
-                      ? 'border-amber-400 bg-amber-500 text-slate-950'
-                      : 'border-white/10 bg-white/5 text-slate-200 hover:border-amber-400/50'
+                      ? 'border-warning bg-warning text-ink'
+                      : 'border-line bg-wash/5 text-heading hover:border-warning/50'
                   }`}
                 >
                   押 {p2?.name} ({p2Votes})
@@ -786,7 +786,7 @@ export function DuelStageCard({
               ) : null}
             </div>
           ) : amIPlayingHere && isLiveOrPending ? (
-            <div className="text-center text-[10px] text-slate-500">
+            <div className="text-center text-[10px] text-muted">
               本场参赛选手本人不可押注自己所在舞台
             </div>
           ) : null}
@@ -794,7 +794,7 @@ export function DuelStageCard({
       </div>
 
       {/* Footer */}
-      <div className="flex items-center justify-between border-t border-white/8 bg-[#12151d] px-3.5 py-2 text-[10px] text-slate-500">
+      <div className="flex items-center justify-between border-t border-line bg-surface px-3.5 py-2 text-[10px] text-muted">
         <span>规则：{duel.config.ruleNote}</span>
         <span className="font-mono-num">
           {isCompleted ? '已完成' : isPaused ? '已暂停' : '本轮全场同步进行'}

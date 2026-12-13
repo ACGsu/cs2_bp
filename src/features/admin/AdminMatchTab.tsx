@@ -81,28 +81,28 @@ export function AdminMatchTab({ state }: AdminMatchTabProps) {
     <div className="space-y-4">
       {/* Tactical Freeze */}
       <div
-        className={`rounded-xl border p-3.5 space-y-2.5 ${
+        className={`rounded-none border p-3.5 space-y-2.5 ${
           state.adminControl.frozen
-            ? 'border-rose-500/50 bg-rose-500/10'
-            : 'border-white/10 bg-[#0d0f15]'
+            ? 'border-warning/50 bg-warning/10'
+            : 'border-line bg-inset'
         }`}
       >
         <div className="flex items-center justify-between gap-2">
           <div>
-            <div className="text-xs font-bold text-white">
+            <div className="text-xs font-bold text-heading">
               战术冻结：{state.adminControl.frozen ? '已冻结（队长操作已锁定）' : '正常运行中'}
             </div>
-            <div className="text-[11px] text-slate-400">
+            <div className="text-[11px] text-body">
               冻结时自动暂停倒计时，仅管理员可继续代操或调整
             </div>
           </div>
           <button
             type="button"
             onClick={() => void handleToggleFreeze()}
-            className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-none px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
               state.adminControl.frozen
-                ? 'bg-emerald-500 text-slate-950 hover:bg-emerald-400'
-                : 'border border-rose-500/50 bg-rose-500/20 text-rose-200 hover:bg-rose-500 hover:text-white'
+                ? 'bg-positive text-ink hover:bg-positive'
+                : 'border border-warning/50 bg-warning/20 text-heading hover:bg-warning hover:text-ink'
             }`}
           >
             {state.adminControl.frozen ? <Play size={13} weight="fill" /> : <Snowflake size={13} weight="fill" />}
@@ -117,19 +117,19 @@ export function AdminMatchTab({ state }: AdminMatchTabProps) {
             value={freezeReason}
             onChange={(e) => setFreezeReason(e.target.value)}
             placeholder="可选：冻结原因（例如：等待队员重连）"
-            className="w-full rounded-lg border border-white/12 bg-[#141720] px-2.5 py-1.5 text-xs text-white placeholder-slate-500 outline-none focus:border-rose-400"
+            className="w-full rounded-none border border-line bg-surface px-2.5 py-1.5 text-xs text-heading placeholder-muted outline-none focus:border-warning"
           />
         ) : null}
       </div>
 
       {/* Tiered Resets */}
-      <div className="rounded-xl border border-white/10 bg-[#0d0f15] p-3.5 space-y-2.5">
-        <div className="font-mono-num text-[11px] font-bold uppercase tracking-wider text-slate-300">
+      <div className="rounded-none border border-line bg-inset p-3.5 space-y-2.5">
+        <div className="font-mono-num text-[11px] font-bold uppercase tracking-wider text-body">
           {isDuelMode ? '1v1 赛程与重置控制' : '分级重置控制'}
         </div>
         {isDuelMode ? (
           <div className="space-y-2">
-            <div className="text-[11px] leading-relaxed text-slate-400">
+            <div className="text-[11px] leading-relaxed text-body">
               1v1 模式下可直接在三舞台卡片与对局记录中执行：确认/改判比分、撤销当前轮对局、弃权判负 (FF) 及选手退赛处理。
             </div>
             <button
@@ -146,7 +146,7 @@ export function AdminMatchTab({ state }: AdminMatchTabProps) {
                   }
                 })
               }
-              className="inline-flex w-full items-center justify-center gap-1 rounded-lg border border-rose-500/45 bg-rose-500/12 px-2.5 py-2 text-[11px] font-bold text-rose-300 hover:bg-rose-500/25 cursor-pointer"
+              className="end-delete inline-flex w-full items-center justify-center gap-1 rounded-none border border-warning/45 bg-warning/12 px-2.5 py-2 text-[11px] font-bold text-heading hover:bg-warning/25 cursor-pointer"
             >
               <Trash size={13} weight="bold" />
               <span>重置整局 1v1 排位并退回大厅</span>
@@ -169,7 +169,7 @@ export function AdminMatchTab({ state }: AdminMatchTabProps) {
                 }
               })
             }
-            className="inline-flex items-center justify-center gap-1 rounded-lg border border-sky-400/35 bg-sky-500/10 px-2.5 py-2 text-[11px] font-bold text-sky-300 hover:bg-sky-500/20 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+            className="inline-flex items-center justify-center gap-1 rounded-none border border-line-strong bg-wash/10 px-2.5 py-2 text-[11px] font-bold text-team-a hover:bg-wash/20 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
           >
             <ArrowCounterClockwise size={13} weight="bold" />
             <span>仅重开选人</span>
@@ -190,7 +190,7 @@ export function AdminMatchTab({ state }: AdminMatchTabProps) {
                 }
               })
             }
-            className="inline-flex items-center justify-center gap-1 rounded-lg border border-amber-400/35 bg-amber-500/10 px-2.5 py-2 text-[11px] font-bold text-amber-300 hover:bg-amber-500/20 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+            className="inline-flex items-center justify-center gap-1 rounded-none border border-warning/35 bg-warning/10 px-2.5 py-2 text-[11px] font-bold text-heading hover:bg-warning/20 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
           >
             <MapTrifold size={13} weight="bold" />
             <span>仅重开 BP</span>
@@ -210,7 +210,7 @@ export function AdminMatchTab({ state }: AdminMatchTabProps) {
                 }
               })
             }
-            className="inline-flex items-center justify-center gap-1 rounded-lg border border-rose-500/45 bg-rose-500/12 px-2.5 py-2 text-[11px] font-bold text-rose-300 hover:bg-rose-500/25 cursor-pointer"
+            className="end-delete inline-flex items-center justify-center gap-1 rounded-none border border-warning/45 bg-warning/12 px-2.5 py-2 text-[11px] font-bold text-heading hover:bg-warning/25 cursor-pointer"
           >
             <Trash size={13} weight="bold" />
             <span>重置整局</span>
@@ -221,8 +221,8 @@ export function AdminMatchTab({ state }: AdminMatchTabProps) {
 
       {/* First Pick / Veto Order Override */}
       {!isDuelMode ? (
-      <div className="rounded-xl border border-white/10 bg-[#0d0f15] p-3.5 space-y-2.5">
-        <div className="font-mono-num text-[11px] font-bold uppercase tracking-wider text-slate-300">
+      <div className="rounded-none border border-line bg-inset p-3.5 space-y-2.5">
+        <div className="font-mono-num text-[11px] font-bold uppercase tracking-wider text-body">
           先手裁决与硬币重抛
         </div>
         <div className="grid grid-cols-2 gap-2">
@@ -234,7 +234,7 @@ export function AdminMatchTab({ state }: AdminMatchTabProps) {
                 firstPickTeam: state.room.firstPickTeam === 'A' ? 'B' : 'A'
               })
             }
-            className="inline-flex items-center justify-center gap-1 rounded-lg border border-white/12 bg-white/5 px-2.5 py-1.5 text-[11px] font-semibold text-slate-200 hover:bg-white/12 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+            className="inline-flex items-center justify-center gap-1 rounded-none border border-line bg-wash/5 px-2.5 py-1.5 text-[11px] font-semibold text-heading hover:bg-wash/12 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
           >
             <ArrowsLeftRight size={12} />
             <span>选人先手：{state.room.firstPickTeam}</span>
@@ -247,7 +247,7 @@ export function AdminMatchTab({ state }: AdminMatchTabProps) {
                 firstVetoTeam: state.room.firstVetoTeam === 'A' ? 'B' : 'A'
               })
             }
-            className="inline-flex items-center justify-center gap-1 rounded-lg border border-white/12 bg-white/5 px-2.5 py-1.5 text-[11px] font-semibold text-slate-200 hover:bg-white/12 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+            className="inline-flex items-center justify-center gap-1 rounded-none border border-line bg-wash/5 px-2.5 py-1.5 text-[11px] font-semibold text-heading hover:bg-wash/12 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
           >
             <ArrowsLeftRight size={12} />
             <span>BP 先手：{state.room.firstVetoTeam}</span>
@@ -257,7 +257,7 @@ export function AdminMatchTab({ state }: AdminMatchTabProps) {
           type="button"
           disabled={state.draft.started || state.veto.started}
           onClick={() => void sendAction('admin:forceOrder', { reflipCoin: true })}
-          className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-white/12 bg-[#141720] px-3 py-1.5 text-xs font-semibold text-amber-200 hover:border-amber-400/40 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+          className="inline-flex w-full items-center justify-center gap-1.5 rounded-none border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-heading hover:border-warning/40 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
         >
           <Coins size={13} weight="fill" />
           <span>裁判强制重抛硬币</span>
@@ -267,14 +267,14 @@ export function AdminMatchTab({ state }: AdminMatchTabProps) {
 
       {/* Draft Controls */}
       {state.draft.started ? (
-        <div className="rounded-xl border border-sky-500/25 bg-[#0d0f15] p-3.5 space-y-3">
-          <div className="font-mono-num text-[11px] font-bold uppercase tracking-wider text-sky-300">
+        <div className="rounded-none border border-line-strong bg-inset p-3.5 space-y-3">
+          <div className="font-mono-num text-[11px] font-bold uppercase tracking-wider text-team-a">
             5EPL 选人精细干涉
           </div>
 
           {!state.draft.completed ? (
             <div className="space-y-1.5">
-              <div className="flex items-center justify-between text-[11px] text-slate-400">
+              <div className="flex items-center justify-between text-[11px] text-body">
                 <span className="inline-flex items-center gap-1">
                   <Clock size={12} />
                   <span>调整选人倒计时（当前 {timerSec}s）</span>
@@ -288,7 +288,7 @@ export function AdminMatchTab({ state }: AdminMatchTabProps) {
                       seconds: Math.min(120, timerSec + 15)
                     })
                   }
-                  className="rounded-lg border border-white/12 bg-white/5 py-1 text-xs font-bold text-white hover:bg-white/12 cursor-pointer"
+                  className="rounded-none border border-line bg-wash/5 py-1 text-xs font-bold text-heading hover:bg-wash/12 cursor-pointer"
                 >
                   +15 秒
                 </button>
@@ -299,14 +299,14 @@ export function AdminMatchTab({ state }: AdminMatchTabProps) {
                       seconds: Math.min(120, timerSec + 30)
                     })
                   }
-                  className="rounded-lg border border-white/12 bg-white/5 py-1 text-xs font-bold text-white hover:bg-white/12 cursor-pointer"
+                  className="rounded-none border border-line bg-wash/5 py-1 text-xs font-bold text-heading hover:bg-wash/12 cursor-pointer"
                 >
                   +30 秒
                 </button>
                 <button
                   type="button"
                   onClick={() => void sendAction('admin:setTimer', { seconds: 30 })}
-                  className="rounded-lg border border-white/12 bg-white/5 py-1 text-xs font-bold text-slate-300 hover:bg-white/12 cursor-pointer"
+                  className="rounded-none border border-line bg-wash/5 py-1 text-xs font-bold text-body hover:bg-wash/12 cursor-pointer"
                 >
                   重置 30s
                 </button>
@@ -315,14 +315,14 @@ export function AdminMatchTab({ state }: AdminMatchTabProps) {
           ) : null}
 
           {/* Swap Players Between Team A & B */}
-          <div className="space-y-2 border-t border-white/8 pt-2.5">
-            <div className="text-[11px] font-semibold text-slate-300">选后互换双队指定队员</div>
+          <div className="space-y-2 border-t border-line pt-2.5">
+            <div className="text-[11px] font-semibold text-body">选后互换双队指定队员</div>
             <div className="grid grid-cols-2 gap-2">
               <select
                 aria-label="选择 A 队队员"
                 value={swapAId}
                 onChange={(e) => setSwapAId(e.target.value)}
-                className="rounded-lg border border-sky-400/25 bg-[#141720] px-2 py-1.5 text-xs text-white outline-none"
+                className="rounded-none border border-line-strong bg-surface px-2 py-1.5 text-xs text-heading outline-none"
               >
                 <option value="">A 队队员...</option>
                 {state.draft.teamA.map((id) => {
@@ -339,7 +339,7 @@ export function AdminMatchTab({ state }: AdminMatchTabProps) {
                 aria-label="选择 B 队队员"
                 value={swapBId}
                 onChange={(e) => setSwapBId(e.target.value)}
-                className="rounded-lg border border-amber-400/25 bg-[#141720] px-2 py-1.5 text-xs text-white outline-none"
+                className="rounded-none border border-warning/25 bg-surface px-2 py-1.5 text-xs text-heading outline-none"
               >
                 <option value="">B 队队员...</option>
                 {state.draft.teamB.map((id) => {
@@ -355,7 +355,7 @@ export function AdminMatchTab({ state }: AdminMatchTabProps) {
             <button
               type="button"
               onClick={() => void handleSwapPlayers()}
-              className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-white/12 bg-white/6 py-1.5 text-xs font-bold text-white hover:bg-white/14 cursor-pointer"
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-none border border-line bg-wash/6 py-1.5 text-xs font-bold text-heading hover:bg-wash/14 cursor-pointer"
             >
               <ArrowsLeftRight size={13} weight="bold" />
               <span>互换这两名队员</span>
@@ -364,23 +364,23 @@ export function AdminMatchTab({ state }: AdminMatchTabProps) {
 
           {/* Draft Timeline Rollback */}
           {state.draft.history.length > 0 ? (
-            <div className="space-y-1.5 border-t border-white/8 pt-2.5">
-              <div className="text-[11px] font-semibold text-slate-300">选人时间线指定步回滚</div>
+            <div className="space-y-1.5 border-t border-line pt-2.5">
+              <div className="text-[11px] font-semibold text-body">选人时间线指定步回滚</div>
               <div className="max-h-40 space-y-1 overflow-y-auto pr-1">
                 {state.draft.history.map((h, idx) => {
                   const p = getPlayer(state, h.playerId);
                   return (
                     <div
                       key={`${h.step}-${h.playerId}`}
-                      className="flex items-center justify-between gap-2 rounded-lg border border-white/6 bg-[#141720] px-2.5 py-1 text-[11px]"
+                      className="flex items-center justify-between gap-2 rounded-none border border-line bg-surface px-2.5 py-1 text-[11px]"
                     >
-                      <span className="truncate text-slate-200">
+                      <span className="truncate text-heading">
                         #{h.step} {getTeamName(state, h.team)} → {p ? p.name : h.playerId}
                       </span>
                       <button
                         type="button"
                         onClick={() => void sendAction('admin:draftRollback', { stepIndex: idx })}
-                        className="shrink-0 rounded border border-rose-500/35 bg-rose-500/12 px-2 py-0.5 text-[10px] font-bold text-rose-300 hover:bg-rose-500 hover:text-white cursor-pointer"
+                        className="shrink-0 rounded border border-warning/35 bg-warning/12 px-2 py-0.5 text-[10px] font-bold text-heading hover:bg-warning hover:text-ink cursor-pointer"
                       >
                         退回此步前
                       </button>
@@ -395,14 +395,14 @@ export function AdminMatchTab({ state }: AdminMatchTabProps) {
 
       {/* Veto Controls */}
       {state.veto.started ? (
-        <div className="rounded-xl border border-[#ff5500]/30 bg-[#0d0f15] p-3.5 space-y-3">
-          <div className="font-mono-num text-[11px] font-bold uppercase tracking-wider text-[#ff884d]">
+        <div className="rounded-none border border-accent/30 bg-inset p-3.5 space-y-3">
+          <div className="font-mono-num text-[11px] font-bold uppercase tracking-wider text-heading">
             {seriesFormat} 地图 BP 精细干涉
           </div>
 
           {!state.veto.completed ? (
             <div className="space-y-1.5">
-              <div className="flex items-center justify-between text-[11px] text-slate-400">
+              <div className="flex items-center justify-between text-[11px] text-body">
                 <span className="inline-flex items-center gap-1">
                   <Clock size={12} />
                   <span>调整 BP 倒计时（当前 {vetoTimerSec}s）</span>
@@ -417,7 +417,7 @@ export function AdminMatchTab({ state }: AdminMatchTabProps) {
                       seconds: Math.min(120, vetoTimerSec + 15)
                     })
                   }
-                  className="rounded-lg border border-white/12 bg-white/5 py-1 text-xs font-bold text-white hover:bg-white/12 cursor-pointer"
+                  className="rounded-none border border-line bg-wash/5 py-1 text-xs font-bold text-heading hover:bg-wash/12 cursor-pointer"
                 >
                   +15 秒
                 </button>
@@ -429,14 +429,14 @@ export function AdminMatchTab({ state }: AdminMatchTabProps) {
                       seconds: Math.min(120, vetoTimerSec + 30)
                     })
                   }
-                  className="rounded-lg border border-white/12 bg-white/5 py-1 text-xs font-bold text-white hover:bg-white/12 cursor-pointer"
+                  className="rounded-none border border-line bg-wash/5 py-1 text-xs font-bold text-heading hover:bg-wash/12 cursor-pointer"
                 >
                   +30 秒
                 </button>
                 <button
                   type="button"
                   onClick={() => void sendAction('admin:setTimer', { scope: 'veto', seconds: 30 })}
-                  className="rounded-lg border border-white/12 bg-white/5 py-1 text-xs font-bold text-slate-300 hover:bg-white/12 cursor-pointer"
+                  className="rounded-none border border-line bg-wash/5 py-1 text-xs font-bold text-body hover:bg-wash/12 cursor-pointer"
                 >
                   重置 30s
                 </button>
@@ -447,21 +447,21 @@ export function AdminMatchTab({ state }: AdminMatchTabProps) {
           {/* Override Picked Map Sides */}
           {state.veto.picks.length > 0 ? (
             <div className="space-y-1.5">
-              <div className="text-[11px] font-semibold text-slate-300">直接改判已选图 CT/T 选边</div>
+              <div className="text-[11px] font-semibold text-body">直接改判已选图 CT/T 选边</div>
               <div className="space-y-1.5">
                 {state.veto.picks.map((pick) => {
                   const m = getMapMeta(pick.mapId);
                   return (
                     <div
                       key={pick.mapNum}
-                      className="flex items-center justify-between gap-2 rounded-lg border border-white/6 bg-[#141720] px-2.5 py-1.5 text-xs"
+                      className="flex items-center justify-between gap-2 rounded-none border border-line bg-surface px-2.5 py-1.5 text-xs"
                     >
                       <div className="min-w-0 truncate">
-                        <span className="font-mono-num font-bold text-emerald-300">
+                        <span className="font-mono-num font-bold text-positive">
                           MAP {pick.mapNum}
                         </span>{' '}
-                        <span className="text-white">{m ? m.name : pick.mapId}</span>
-                        <span className="text-[10px] text-slate-400">
+                        <span className="text-heading">{m ? m.name : pick.mapId}</span>
+                        <span className="text-[10px] text-body">
                           {' '}
                           ({getTeamName(state, pick.sidePicker)}选边)
                         </span>
@@ -480,9 +480,9 @@ export function AdminMatchTab({ state }: AdminMatchTabProps) {
                             className={`rounded px-2 py-0.5 text-[10px] font-bold cursor-pointer ${
                               pick.side === side
                                 ? side === 'CT'
-                                  ? 'bg-sky-500 text-slate-950'
-                                  : 'bg-amber-500 text-slate-950'
-                                : 'bg-white/8 text-slate-300 hover:bg-white/15'
+                                  ? 'bg-team-a text-ink'
+                                  : 'bg-warning text-ink'
+                                : 'bg-wash/8 text-body hover:bg-wash/15'
                             }`}
                           >
                             {side}
@@ -498,8 +498,8 @@ export function AdminMatchTab({ state }: AdminMatchTabProps) {
 
           {/* Replace Map in Ban / Pick / Decider */}
           {state.veto.bans.length > 0 || state.veto.picks.length > 0 || state.veto.decider ? (
-            <div className="space-y-2 border-t border-white/8 pt-2.5">
-              <div className="text-[11px] font-semibold text-slate-300">
+            <div className="space-y-2 border-t border-line pt-2.5">
+              <div className="text-[11px] font-semibold text-body">
                 直接替换/互换 BP 地图（确保七图无重）
               </div>
               <div className="grid grid-cols-2 gap-2">
@@ -507,7 +507,7 @@ export function AdminMatchTab({ state }: AdminMatchTabProps) {
                   aria-label="选择目标 BP 槽位"
                   value={replaceTarget}
                   onChange={(e) => setReplaceTarget(e.target.value)}
-                  className="rounded-lg border border-white/12 bg-[#141720] px-2 py-1.5 text-xs text-white outline-none"
+                  className="rounded-none border border-line bg-surface px-2 py-1.5 text-xs text-heading outline-none"
                 >
                   <option value="">选择 BP 槽位...</option>
                   {state.veto.bans.map((b, idx) => (
@@ -531,7 +531,7 @@ export function AdminMatchTab({ state }: AdminMatchTabProps) {
                   aria-label="选择替换地图"
                   value={replaceNewMapId}
                   onChange={(e) => setReplaceNewMapId(e.target.value)}
-                  className="rounded-lg border border-white/12 bg-[#141720] px-2 py-1.5 text-xs text-white outline-none"
+                  className="rounded-none border border-line bg-surface px-2 py-1.5 text-xs text-heading outline-none"
                 >
                   {state.activeMapIds.map((id) => (
                     <option key={id} value={id}>
@@ -543,7 +543,7 @@ export function AdminMatchTab({ state }: AdminMatchTabProps) {
               <button
                 type="button"
                 onClick={() => void handleReplaceMap()}
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#ff5500]/45 bg-[#ff5500]/15 py-1.5 text-xs font-bold text-[#ff884d] hover:bg-[#ff5500] hover:text-white cursor-pointer"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-none border border-accent/45 bg-accent/15 py-1.5 text-xs font-bold text-heading hover:bg-accent hover:text-ink cursor-pointer"
               >
                 <MapTrifold size={13} weight="bold" />
                 <span>应用地图调整</span>
@@ -553,23 +553,23 @@ export function AdminMatchTab({ state }: AdminMatchTabProps) {
 
           {/* Veto Timeline Rollback */}
           {state.veto.history.length > 0 || state.veto.awaitingSide ? (
-            <div className="space-y-1.5 border-t border-white/8 pt-2.5">
-              <div className="text-[11px] font-semibold text-slate-300">BP 历史精准回滚</div>
+            <div className="space-y-1.5 border-t border-line pt-2.5">
+              <div className="text-[11px] font-semibold text-body">BP 历史精准回滚</div>
               <div className="max-h-40 space-y-1 overflow-y-auto pr-1">
                 {state.veto.history.map((h, idx) => {
                   const m = getMapMeta(h.mapId);
                   return (
                     <div
                       key={`${h.type}-${h.mapId}-${idx}`}
-                      className="flex items-center justify-between gap-2 rounded-lg border border-white/6 bg-[#141720] px-2.5 py-1 text-[11px]"
+                      className="flex items-center justify-between gap-2 rounded-none border border-line bg-surface px-2.5 py-1 text-[11px]"
                     >
-                      <span className="truncate text-slate-200">
+                      <span className="truncate text-heading">
                         #{idx + 1} {h.type} {m ? m.name : h.mapId}
                       </span>
                       <button
                         type="button"
                         onClick={() => void sendAction('admin:vetoRollback', { stepIndex: idx })}
-                        className="shrink-0 rounded border border-rose-500/35 bg-rose-500/12 px-2 py-0.5 text-[10px] font-bold text-rose-300 hover:bg-rose-500 hover:text-white cursor-pointer"
+                        className="shrink-0 rounded border border-warning/35 bg-warning/12 px-2 py-0.5 text-[10px] font-bold text-heading hover:bg-warning hover:text-ink cursor-pointer"
                       >
                         退回此步前
                       </button>

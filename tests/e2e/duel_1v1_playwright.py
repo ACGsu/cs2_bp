@@ -240,13 +240,14 @@ def measure_responsive(page, out_dir: Path):
     return results
 
 
-def run_e2e(base_url: str, out_dir: Path):
+def run_e2e(base_url: str, out_dir: Path, theme: str = "night"):
     out_dir.mkdir(parents=True, exist_ok=True)
     room_id = f"E2E-1V1-{int(time.time()) % 10000}"
     room_pass = "solo2468"
 
     report = {
         "baseUrl": base_url,
+        "theme": theme,
         "roomId": room_id,
         "startedAt": time.strftime("%Y-%m-%dT%H:%M:%S"),
         "scenarios": {},
@@ -268,6 +269,7 @@ def run_e2e(base_url: str, out_dir: Path):
             for r in roles:
                 ctx = browser.new_context(viewport={"width": 1440, "height": 900}, accept_downloads=True)
                 ctx.add_init_script(INIT_PROBE_SCRIPT)
+                ctx.add_init_script(f"localStorage.setItem('cs2-inhouse-theme', '{theme}');")
                 page = ctx.new_page()
                 cdp = ctx.new_cdp_session(page) if r in ("host", "playerB") else None
                 contexts[r] = ctx
@@ -288,6 +290,8 @@ def run_e2e(base_url: str, out_dir: Path):
             enter_room(pb_page, base_url, room_id, room_pass, "RivalBeta", 2280, "AWP 狙击")
             enter_room(pc_page, base_url, room_id, room_pass, "RivalGamma", 2020, "ENTRY 突破")
             enter_room(spec_page, base_url, room_id, room_pass, "ObsDelta", 1900, "SUP 辅助")
+            for pg in pages.values():
+                expect(pg.locator("html")).to_have_attribute("data-theme", theme)
 
             # Spectator 切换去观战席 S1
             spec_page.get_by_role("button", name="去观战", exact=True).click()
@@ -330,7 +334,7 @@ def run_e2e(base_url: str, out_dir: Path):
 
             pb_page.locator("text=12 / 16").first.wait_for(state="visible", timeout=8000)
             # 校验 RivalBeta 保留自己的真实 ELO 2280，未被房主导入文本 1500 覆盖
-            pb_card_text = pb_page.locator("div.rounded-xl").filter(has_text="RivalBeta").first.inner_text()
+            pb_card_text = pb_page.get_by_test_id("lobby-player-card").filter(has_text="RivalBeta").first.inner_text()
             assert "2280" in pb_card_text and "1500" not in pb_card_text, f"批量导入不应覆盖他人真实 ELO: {pb_card_text}"
 
             # Host 发起全员点名，验证 PlayerB 收到音效与标题闪烁
@@ -603,6 +607,7 @@ def run_e2e(base_url: str, out_dir: Path):
 def main():
     parser = argparse.ArgumentParser(description="CS2 1v1 单挑排位赛多端 Playwright + CDP 回归测试")
     parser.add_argument("--base-url", default="http://127.0.0.1:3189")
+    parser.add_argument("--theme", choices=["night", "day"], default="night")
     parser.add_argument(
         "--out-dir",
         default=str(Path(__file__).resolve().parents[2] / "tmp_e2e_out"),
@@ -648,7 +653,7 @@ def main():
             else:
                 raise RuntimeError("内置测试服务器启动超时")
 
-        return run_e2e(args.base_url, Path(args.out_dir))
+        return run_e2e(args.base_url, Path(args.out_dir), args.theme)
     finally:
         if server_proc is not None:
             server_proc.terminate()

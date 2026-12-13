@@ -1,6 +1,6 @@
 {
   "name": "cs2-inhouse-hub",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "description": "CS2 内战组织平台：房间号密码准入 + 5EPL 队长蛇形选人 + Major BO3/BO5 地图 BP + 1v1 全场同步并排瑞士轮单挑排位",
   "main": "server/index.js",
   "engines": {

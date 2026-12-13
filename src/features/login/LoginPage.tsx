@@ -8,16 +8,14 @@ import {
   EyeSlash,
   GlobeHemisphereWest,
   Key,
-  Lightning,
   LinkSimple,
-  MapTrifold,
-  ShieldCheck,
   SignOut,
+  ShieldCheck,
   Sparkle,
   Trash,
-  UploadSimple,
-  UsersThree
+  UploadSimple
 } from '@phosphor-icons/react';
+import mirageImage from '../../assets/maps/de_mirage.webp';
 import { Avatar } from '../../components/common/Avatar';
 import { AVATAR_PRESETS, ROLES, getAvatarToneClass } from '../../constants/game';
 import { compressAvatarFile } from '../../services/avatar';
@@ -154,93 +152,65 @@ export function LoginPage() {
   };
 
   return (
-    <section className="mx-auto max-w-[1400px] px-4 py-6 sm:px-6 lg:py-10">
-      <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
-        {/* Left: Asymmetric Brand & Workflow Overview */}
-        <div className="lg:col-span-5 space-y-6 lg:pt-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#ff5500]/35 bg-[#ff5500]/10 px-3 py-1 text-xs font-semibold text-[#ff884d]">
-            <Lightning size={14} weight="fill" />
-            <span>云端实时同步 · 服务端权威状态机</span>
+    <section className="end-entry mx-auto max-w-[1400px] px-4 pb-6 sm:px-6">
+      <div className="end-entry-grid grid grid-cols-1 items-start lg:grid-cols-12">
+        <div className="end-entry-story lg:col-span-5">
+          <div className="end-entry-tag">CS2 / PRIVATE MATCH OPERATIONS</div>
+          <h1 className="end-hero-title">
+            <span>ASSEMBLE.</span>
+            <span className="end-outline-title">COMPETE.</span>
+          </h1>
+          <h2 className="end-hero-subtitle">集结你的队伍，掌控每一场对局。</h2>
+          <p className="end-hero-copy">
+            从组队到赛果，一站完成。创建专属房间，与你的队友实时同步选人、地图 BP 与单挑排位，让每一场内战有序开局。
+          </p>
+          <div className="end-hero-media" aria-hidden="true">
+            <img src={mirageImage} alt="" />
+            <div className="end-hero-crosshair" />
+            <div className="end-media-caption"><span>DE_MIRAGE / TACTICAL OVERVIEW</span><span>+ 01</span></div>
           </div>
-
-          <div className="space-y-3">
-            <h1 className="font-display text-3xl font-bold tracking-tight text-white sm:text-5xl leading-[1.08] [text-wrap:balance]">
-              CS2 5v5 内战组织与 BO3/BO5 导播台
-            </h1>
-            <p className="max-w-[54ch] text-sm leading-relaxed text-slate-300 sm:text-base">
-              输入房间号与密码即刻开局：群内双队长 5EPL 蛇形选人，无缝衔接到 Major 赛制 BO3 / BO5 七图 BP 与赛程导出。
-            </p>
+          <div className="end-format-readout" aria-label="支持的赛制">
+            <div><strong>5V5</strong><span>TEAM DRAFT</span></div>
+            <div><strong>BO3 / 5</strong><span>MAP VETO</span></div>
+            <div><strong>1V1</strong><span>SWISS RANKED</span></div>
           </div>
-
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-1">
-            <div className="esports-panel rounded-xl p-4 flex items-start gap-3.5">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-sky-500/15 text-sky-400 border border-sky-400/25">
-                <UsersThree size={18} weight="bold" />
-              </div>
-              <div>
-                <div className="font-display text-sm font-bold text-white">5EPL 蛇形选人</div>
-                <p className="mt-1 text-xs leading-relaxed text-slate-400">
-                  真随机抛硬币定先手，严格按 1-2-2-2-1 轮次与 30 秒倒计时选人，实时对比双队均分。
-                </p>
-              </div>
-            </div>
-
-            <div className="esports-panel rounded-xl p-4 flex items-start gap-3.5">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#ff5500]/15 text-[#ff7733] border border-[#ff5500]/25">
-                <MapTrifold size={18} weight="bold" />
-              </div>
-              <div>
-                <div className="font-display text-sm font-bold text-white">Major BO3 / BO5 地图 BP</div>
-                <p className="mt-1 text-xs leading-relaxed text-slate-400">
-                  支持 BO3 与 BO5 双赛制切换、自定义 7 图池与倒计时选图选边，一键导出公告文本与 JSON。
-                </p>
-              </div>
-            </div>
-
-            <div className="esports-panel rounded-xl p-4 flex items-start gap-3.5">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">
-                <ShieldCheck size={18} weight="bold" />
-              </div>
-              <div>
-                <div className="font-display text-sm font-bold text-white">防篡改角色权限</div>
-                <p className="mt-1 text-xs leading-relaxed text-slate-400">
-                  自动区分房主、队长 A/B、队员与观战席权限，刷新断线自动恢复原有槽位。
-                </p>
-              </div>
-            </div>
+          <div className="end-workflows">
+            <div className="end-workflow"><span className="end-workflow-code">01 /</span><div><strong>队长选人 · 组建阵容</strong><p>抛硬币决定先手，1-2-2-2-1 蛇形选人，实时对比双队 ELO。</p></div></div>
+            <div className="end-workflow"><span className="end-workflow-code">02 /</span><div><strong>地图 BP · 制定战术</strong><p>Major BO3 / BO5 七图流程，逐图选边，倒计时自动兜底。</p></div></div>
+            <div className="end-workflow"><span className="end-workflow-code">03 /</span><div><strong>单挑排位 · 决出胜者</strong><p>2–16 人同步瑞士轮，动态排位分、竞猜与完整战报导出。</p></div></div>
           </div>
         </div>
 
-        {/* Right: Double-Bezel Matchroom Entry Card */}
-        <div className="lg:col-span-7">
-          <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-1.5 sm:p-2 shadow-[0_24px_60px_rgba(0,0,0,0.6)]">
-            <div className="esports-panel-elevated rounded-[14px] overflow-hidden">
-              <div className="flex items-center justify-between gap-4 border-b border-white/8 bg-[#12141b] px-5 py-4 sm:px-6">
+        {/* Matchroom entry: existing profile, credentials and admin controls. */}
+        <div className="end-entry-console lg:col-span-7">
+          <div className="end-entry-frame">
+            <div className="esports-panel-elevated rounded-none overflow-hidden">
+              <div className="end-entry-form-header flex items-center justify-between gap-4 border-b border-line bg-surface px-5 py-4 sm:px-6">
                 <div>
-                  <h2 className="font-display text-lg font-bold tracking-wide text-white">
-                    ENTER MATCHROOM
+                  <h2 className="font-display text-lg font-bold tracking-wide text-heading">
+                    进入对局大厅
                   </h2>
-                  <p className="font-mono-num mt-0.5 text-[11px] text-slate-400">
+                  <p className="font-mono-num mt-0.5 text-[11px] text-body">
                     创建新房间或凭密码实时加入好友房间
                   </p>
                 </div>
-                <span className="font-display rounded-md border border-[#ff5500]/45 bg-[#ff5500]/14 px-2.5 py-1 text-xs font-bold text-[#ff884d]">
-                  5V5 HUB
+                <span className="font-mono-num border border-line-strong px-2 py-1 text-[10px] text-body">
+                  ENTRY / 01
                 </span>
               </div>
 
               <form onSubmit={(e) => void handleSubmit(e)} className="p-5 sm:p-6 space-y-5">
                 {inviteToken && invitedMode ? (
-                  <div className="flex items-start gap-2.5 rounded-xl border border-emerald-400/45 bg-emerald-500/12 px-4 py-3 text-xs leading-relaxed text-emerald-100">
-                    <LinkSimple size={16} weight="bold" className="mt-0.5 shrink-0 text-emerald-300" />
+                  <div className="flex items-start gap-2.5 rounded-none border border-line-strong bg-wash/12 px-4 py-3 text-xs leading-relaxed text-positive">
+                    <LinkSimple size={16} weight="bold" className="mt-0.5 shrink-0 text-positive" />
                     <span>
                       你正在使用管理员定向直通邀请加入房间 <strong className="font-mono-num">#{roomId}</strong>
                       ，无需输入房间密码，填写你的游戏 ID 即可入座。
                     </span>
                   </div>
                 ) : invitedMode ? (
-                  <div className="flex items-start gap-2.5 rounded-xl border border-[#ff5500]/40 bg-[#ff5500]/12 px-4 py-3 text-xs leading-relaxed text-amber-100">
-                    <Sparkle size={16} weight="fill" className="mt-0.5 shrink-0 text-[#ff7733]" />
+                  <div className="flex items-start gap-2.5 rounded-none border border-accent/40 bg-accent/12 px-4 py-3 text-xs leading-relaxed text-heading">
+                    <Sparkle size={16} weight="fill" className="mt-0.5 shrink-0 text-heading" />
                     <span>
                       你正在通过邀请链接加入房间 <strong className="font-mono-num">#{roomId}</strong>
                       ，请输入房主分享的密码并填写你的游戏 ID。
@@ -248,8 +218,8 @@ export function LoginPage() {
                   </div>
                 ) : null}
 
-                {/* Player Profile Panel */}
-                <div className="rounded-xl border border-white/8 bg-[#0d0f15] p-4 space-y-4">
+                <div className="end-form-section-label"><b>01</b> PLAYER IDENTITY / 玩家档案</div>
+                <div className="rounded-none border border-line bg-inset p-4 space-y-4">
                   <div className="flex flex-wrap items-center gap-4">
                     <Avatar
                       name={nickname || 'P'}
@@ -259,7 +229,7 @@ export function LoginPage() {
                     />
                     <div className="flex-1 min-w-[200px] space-y-2.5">
                       <div className="flex flex-wrap items-center gap-2.5">
-                        <label className="inline-flex items-center gap-1.5 rounded-lg border border-white/14 bg-[#191c26] px-3 py-1.5 text-xs font-semibold text-slate-100 transition hover:border-white/25 hover:bg-[#212634] cursor-pointer">
+                        <label className="inline-flex items-center gap-1.5 rounded-none border border-line bg-elevated px-3 py-1.5 text-xs font-semibold text-heading transition hover:border-line hover:bg-hover cursor-pointer">
                           <UploadSimple size={14} weight="bold" />
                           <span>上传头像</span>
                           <input
@@ -274,13 +244,13 @@ export function LoginPage() {
                           <button
                             type="button"
                             onClick={() => setAvatarUrl('')}
-                            className="inline-flex items-center gap-1 text-xs font-medium text-rose-300 transition hover:text-rose-200 cursor-pointer"
+                            className="end-delete inline-flex items-center gap-1 text-xs font-medium text-heading transition hover:text-heading cursor-pointer"
                           >
                             <Trash size={13} weight="bold" />
                             <span>清除头像</span>
                           </button>
                         ) : (
-                          <span className="text-[11px] text-slate-400">
+                          <span className="text-[11px] text-body">
                             支持 PNG/JPG/WebP，自动压缩裁剪
                           </span>
                         )}
@@ -299,11 +269,11 @@ export function LoginPage() {
                                 setAvatarColor(preset.color);
                                 setAvatarUrl('');
                               }}
-                              className={`h-6 w-6 rounded-md transition cursor-pointer ${getAvatarToneClass(
+                              className={`h-6 w-6 rounded-none transition cursor-pointer ${getAvatarToneClass(
                                 preset.color
                               )} ${
                                 selected
-                                  ? 'ring-2 ring-white ring-offset-2 ring-offset-[#0d0f15] scale-110'
+                                  ? 'ring-2 ring-line ring-offset-2 ring-offset-inset scale-110'
                                   : 'opacity-70 hover:opacity-100'
                               }`}
                             />
@@ -316,7 +286,7 @@ export function LoginPage() {
                   <div>
                     <label
                       htmlFor="entry-nickname"
-                      className="font-mono-num mb-1.5 block text-[11px] font-semibold tracking-wider text-slate-300"
+                      className="font-mono-num mb-1.5 block text-[11px] font-semibold tracking-wider text-body"
                     >
                       PLAYER ID / 玩家昵称
                     </label>
@@ -328,10 +298,10 @@ export function LoginPage() {
                       value={nickname}
                       onChange={(e) => setNickname(e.target.value)}
                       placeholder="输入你的 CS2 游戏 ID"
-                      className="w-full rounded-lg border border-white/12 bg-[#12141b] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition focus:border-[#ff5500]"
+                      className="w-full rounded-none border border-line bg-surface px-3.5 py-2.5 text-sm text-heading placeholder-muted outline-none transition focus:border-accent"
                     />
                     {fieldErrors.nickname ? (
-                      <p className="mt-1 text-xs text-rose-400">{fieldErrors.nickname}</p>
+                      <p className="mt-1 text-xs text-heading">{fieldErrors.nickname}</p>
                     ) : null}
                   </div>
 
@@ -339,7 +309,7 @@ export function LoginPage() {
                     <div>
                       <label
                         htmlFor="entry-elo"
-                        className="font-mono-num mb-1.5 block text-[11px] font-semibold tracking-wider text-slate-300"
+                        className="font-mono-num mb-1.5 block text-[11px] font-semibold tracking-wider text-body"
                       >
                         5E ELO 分数（仅本人可改）
                       </label>
@@ -351,17 +321,17 @@ export function LoginPage() {
                         required
                         value={elo}
                         onChange={(e) => setElo(e.target.value)}
-                        className="font-mono-num w-full rounded-lg border border-white/12 bg-[#12141b] px-3.5 py-2 text-sm text-white outline-none transition focus:border-[#ff5500]"
+                        className="font-mono-num w-full rounded-none border border-line bg-surface px-3.5 py-2 text-sm text-heading outline-none transition focus:border-accent"
                       />
                       {fieldErrors.elo ? (
-                        <p className="mt-1 text-xs text-rose-400">{fieldErrors.elo}</p>
+                        <p className="mt-1 text-xs text-heading">{fieldErrors.elo}</p>
                       ) : null}
                     </div>
 
                     <div>
                       <label
                         htmlFor="entry-role"
-                        className="font-mono-num mb-1.5 block text-[11px] font-semibold tracking-wider text-slate-300"
+                        className="font-mono-num mb-1.5 block text-[11px] font-semibold tracking-wider text-body"
                       >
                         擅长位置（自动记忆）
                       </label>
@@ -369,7 +339,7 @@ export function LoginPage() {
                         id="entry-role"
                         value={role}
                         onChange={(e) => setRole(e.target.value)}
-                        className="w-full rounded-lg border border-white/12 bg-[#12141b] px-3.5 py-2 text-sm text-white outline-none transition focus:border-[#ff5500]"
+                        className="w-full rounded-none border border-line bg-surface px-3.5 py-2 text-sm text-heading outline-none transition focus:border-accent"
                       >
                         {ROLES.map((r) => (
                           <option key={r} value={r}>
@@ -381,13 +351,13 @@ export function LoginPage() {
                   </div>
                 </div>
 
-                {/* Room Credentials */}
+                <div className="end-form-section-label"><b>02</b> ROOM ACCESS / 房间凭证</div>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
                     <div className="mb-1.5 flex items-center justify-between gap-2">
                       <label
                         htmlFor="entry-room-id"
-                        className="font-mono-num text-[11px] font-semibold tracking-wider text-slate-300"
+                        className="font-mono-num text-[11px] font-semibold tracking-wider text-body"
                       >
                         ROOM ID / 房间号
                       </label>
@@ -398,7 +368,7 @@ export function LoginPage() {
                           setInviteToken('');
                           setRoomId(generateRoomCode());
                         }}
-                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#ff7733] transition hover:text-[#ff9966] cursor-pointer"
+                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-heading transition hover:text-heading cursor-pointer"
                       >
                         <DiceFive size={13} weight="bold" />
                         <span>随机房号</span>
@@ -412,10 +382,10 @@ export function LoginPage() {
                       value={roomId}
                       onChange={(e) => setRoomId(e.target.value.toUpperCase())}
                       placeholder="例如：CS2-A7K9M2"
-                      className="font-mono-num w-full rounded-lg border border-white/12 bg-[#0d0f15] px-3.5 py-2.5 text-sm uppercase text-white placeholder-slate-500 outline-none transition focus:border-[#ff5500]"
+                      className="font-mono-num w-full rounded-none border border-line bg-inset px-3.5 py-2.5 text-sm uppercase text-heading placeholder-muted outline-none transition focus:border-accent"
                     />
                     {fieldErrors.roomId ? (
-                      <p className="mt-1 text-xs text-rose-400">{fieldErrors.roomId}</p>
+                      <p className="mt-1 text-xs text-heading">{fieldErrors.roomId}</p>
                     ) : null}
                   </div>
 
@@ -423,7 +393,7 @@ export function LoginPage() {
                     <div className="mb-1.5 flex items-center justify-between gap-2">
                       <label
                         htmlFor="entry-room-pass"
-                        className="font-mono-num text-[11px] font-semibold tracking-wider text-slate-300"
+                        className="font-mono-num text-[11px] font-semibold tracking-wider text-body"
                       >
                         {passwordOptional ? 'PASSWORD / 房间密码 (可留空)' : 'PASSWORD / 房间密码'}
                       </label>
@@ -435,13 +405,13 @@ export function LoginPage() {
                           setShowPassword(true);
                           pushToast('已生成随机房间密码，建房后可一键复制群邀请', 'info');
                         }}
-                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#ff7733] transition hover:text-[#ff9966] cursor-pointer"
+                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-heading transition hover:text-heading cursor-pointer"
                       >
                         <DiceFive size={13} weight="bold" />
                         <span>随机密码</span>
                       </button>
                     </div>
-                    <div className="flex overflow-hidden rounded-lg border border-white/12 bg-[#0d0f15] focus-within:border-[#ff5500] transition">
+                    <div className="flex overflow-hidden rounded-none border border-line bg-inset focus-within:border-accent transition">
                       <input
                         id="entry-room-pass"
                         type={showPassword ? 'text' : 'password'}
@@ -456,37 +426,37 @@ export function LoginPage() {
                             ? '管理员模式可免填密码'
                             : '4~64 位密码'
                         }
-                        className="font-mono-num min-w-0 flex-1 bg-transparent px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none"
+                        className="font-mono-num min-w-0 flex-1 bg-transparent px-3.5 py-2.5 text-sm text-heading placeholder-muted outline-none"
                       />
                       <button
                         type="button"
                         onClick={() => setShowPassword((prev) => !prev)}
                         aria-label={showPassword ? '隐藏密码' : '显示密码'}
-                        className="inline-flex items-center gap-1 border-l border-white/10 bg-white/4 px-3 text-xs font-medium text-slate-300 transition hover:bg-white/8 hover:text-white cursor-pointer"
+                        className="inline-flex items-center gap-1 border-l border-line bg-wash/4 px-3 text-xs font-medium text-body transition hover:bg-wash/8 hover:text-heading cursor-pointer"
                       >
                         {showPassword ? <EyeSlash size={15} /> : <Eye size={15} />}
                         <span>{showPassword ? '隐藏' : '显示'}</span>
                       </button>
                     </div>
                     {fieldErrors.password ? (
-                      <p className="mt-1 text-xs text-rose-400">{fieldErrors.password}</p>
+                      <p className="mt-1 text-xs text-heading">{fieldErrors.password}</p>
                     ) : null}
                   </div>
                 </div>
 
                 {/* Collapsible Admin / Referee Channel */}
                 {adminEnabled ? (
-                  <div className="rounded-xl border border-white/10 bg-[#0d0f15] overflow-hidden">
+                  <div className="rounded-none border border-line bg-inset overflow-hidden">
                     <button
                       type="button"
                       onClick={() => setAdminExpanded((prev) => !prev)}
-                      className="flex w-full items-center justify-between gap-2 px-4 py-2.5 text-left text-xs font-semibold text-slate-300 transition hover:bg-white/5 hover:text-white cursor-pointer"
+                      className="flex w-full items-center justify-between gap-2 px-4 py-2.5 text-left text-xs font-semibold text-body transition hover:bg-wash/5 hover:text-heading cursor-pointer"
                     >
                       <span className="inline-flex items-center gap-2">
                         <Key
                           size={14}
                           weight="bold"
-                          className={isAdmin ? 'text-purple-400' : 'text-slate-400'}
+                          className={isAdmin ? 'text-signal' : 'text-body'}
                         />
                         <span>
                           {isAdmin
@@ -498,18 +468,18 @@ export function LoginPage() {
                     </button>
 
                     {adminExpanded ? (
-                      <div className="border-t border-white/8 px-4 py-3.5 space-y-3">
+                      <div className="border-t border-line px-4 py-3.5 space-y-3">
                         {isAdmin ? (
-                          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-purple-400/40 bg-purple-500/12 px-3 py-2">
-                            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-purple-200">
-                              <ShieldCheck size={15} weight="fill" className="text-purple-300" />
+                          <div className="flex flex-wrap items-center justify-between gap-2 rounded-none border border-line-strong bg-wash/12 px-3 py-2">
+                            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-signal">
+                              <ShieldCheck size={15} weight="fill" className="text-signal" />
                               <span>超级管理员会话已激活（可免房密空降任意房间）</span>
                             </span>
                             <div className="flex items-center gap-2">
                               <button
                                 type="button"
                                 onClick={() => openModal({ kind: 'globalRooms' })}
-                                className="inline-flex items-center gap-1 rounded-md bg-purple-600 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-purple-500 cursor-pointer"
+                                className="inline-flex items-center gap-1 rounded-none bg-signal px-2.5 py-1 text-[11px] font-bold text-ink hover:bg-signal cursor-pointer"
                               >
                                 <GlobeHemisphereWest size={12} weight="bold" />
                                 <span>全局房间大盘</span>
@@ -517,7 +487,7 @@ export function LoginPage() {
                               <button
                                 type="button"
                                 onClick={() => void logoutAdmin()}
-                                className="inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/6 px-2 py-1 text-[11px] text-slate-300 hover:text-white cursor-pointer"
+                                className="inline-flex items-center gap-1 rounded-none border border-line bg-wash/6 px-2 py-1 text-[11px] text-body hover:text-heading cursor-pointer"
                               >
                                 <SignOut size={12} />
                                 <span>退出</span>
@@ -527,7 +497,7 @@ export function LoginPage() {
                         ) : (
                           <div className="space-y-2">
                             <div className="flex gap-2">
-                              <div className="flex flex-1 overflow-hidden rounded-lg border border-white/12 bg-[#12141b] focus-within:border-purple-400">
+                              <div className="flex flex-1 overflow-hidden rounded-none border border-line bg-surface focus-within:border-line-strong">
                                 <input
                                   id="entry-admin-key"
                                   type={showAdminKey ? 'text' : 'password'}
@@ -535,13 +505,13 @@ export function LoginPage() {
                                   value={adminKeyInput}
                                   onChange={(e) => setAdminKeyInput(e.target.value)}
                                   placeholder="输入管理员密钥 ADMIN_KEY"
-                                  className="font-mono-num min-w-0 flex-1 bg-transparent px-3 py-2 text-xs text-white placeholder-slate-500 outline-none"
+                                  className="font-mono-num min-w-0 flex-1 bg-transparent px-3 py-2 text-xs text-heading placeholder-muted outline-none"
                                 />
                                 <button
                                   type="button"
                                   onClick={() => setShowAdminKey((prev) => !prev)}
                                   aria-label={showAdminKey ? '隐藏管理员密钥' : '显示管理员密钥'}
-                                  className="inline-flex items-center border-l border-white/10 bg-white/4 px-2.5 text-slate-400 hover:text-white cursor-pointer"
+                                  className="inline-flex items-center border-l border-line bg-wash/4 px-2.5 text-body hover:text-heading cursor-pointer"
                                 >
                                   {showAdminKey ? <EyeSlash size={14} /> : <Eye size={14} />}
                                 </button>
@@ -550,7 +520,7 @@ export function LoginPage() {
                                 type="button"
                                 disabled={verifyingAdmin || !adminKeyInput.trim()}
                                 onClick={() => void handleVerifyAdminOnly()}
-                                className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-purple-400/45 bg-purple-500/18 px-3 py-2 text-xs font-bold text-purple-200 hover:bg-purple-500/35 disabled:opacity-45 cursor-pointer disabled:cursor-not-allowed"
+                                className="inline-flex shrink-0 items-center gap-1 rounded-none border border-line-strong bg-wash/18 px-3 py-2 text-xs font-bold text-signal hover:bg-wash/35 disabled:opacity-45 cursor-pointer disabled:cursor-not-allowed"
                               >
                                 <GlobeHemisphereWest size={13} weight="bold" />
                                 <span>{verifyingAdmin ? '校验中...' : '打开控制台'}</span>
@@ -559,12 +529,12 @@ export function LoginPage() {
                           </div>
                         )}
 
-                        <label className="flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none">
+                        <label className="flex items-center gap-2 text-xs text-body cursor-pointer select-none">
                           <input
                             type="checkbox"
                             checked={joinAsReferee}
                             onChange={(e) => setJoinAsReferee(e.target.checked)}
-                            className="h-3.5 w-3.5 accent-purple-500 cursor-pointer"
+                            className="h-3.5 w-3.5 accent-signal cursor-pointer"
                           />
                           <span>以独立「超级裁判席」进房（不占用 10 人参赛席位，进房后可随时切换参战）</span>
                         </label>
@@ -573,14 +543,14 @@ export function LoginPage() {
                   </div>
                 ) : null}
 
-                <p className="text-xs leading-relaxed text-slate-400">
+                <p className="text-xs leading-relaxed text-body">
                   输入尚不存在的房间号将自动创建房间并成为房主/裁判；输入已有房间号及密码即可实时同步加入。
                 </p>
 
                 <button
                   type="submit"
                   disabled={entering}
-                  className="font-display group flex w-full items-center justify-center gap-2 rounded-xl bg-[#ff5500] px-5 py-3.5 text-sm font-bold tracking-wider text-white shadow-[0_8px_24px_rgba(255,85,0,0.3)] transition hover:bg-[#ff6b22] active:scale-[0.99] disabled:opacity-50 cursor-pointer"
+                  className="end-entry-submit font-display group flex w-full items-center justify-center gap-2 rounded-none end-primary px-5 py-3.5 text-sm font-bold tracking-wider text-heading shadow-none transition hover:bg-accent  disabled:opacity-50 cursor-pointer"
                 >
                   <span>
                     {entering

@@ -15,12 +15,12 @@ export function DraftTimer({ isHost }: DraftTimerProps) {
   const isDanger = clamped <= 10;
 
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#0d0f15] px-3.5 py-2">
+    <div className="flex items-center gap-3 rounded-none border border-line bg-inset px-3.5 py-2">
       <div className="min-w-[82px]">
         <div
           id="draft-timer-value"
           className={`font-mono-num text-xl font-bold leading-none ${
-            isDanger ? 'text-rose-400 animate-pulse' : 'text-white'
+            isDanger ? 'text-heading animate-pulse' : 'text-heading'
           }`}
         >
           {String(Math.floor(clamped / 60)).padStart(2, '0')}:{String(clamped % 60).padStart(2, '0')}
@@ -37,10 +37,10 @@ export function DraftTimer({ isHost }: DraftTimerProps) {
         <button
           type="button"
           onClick={() => void sendAction('draft:timerToggle')}
-          className={`font-mono-num inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11px] font-bold transition active:scale-[0.97] cursor-pointer ${
+          className={`font-mono-num inline-flex items-center gap-1 rounded-none border px-2.5 py-1.5 text-[11px] font-bold transition  cursor-pointer ${
             timerRunning
-              ? 'border-amber-400/50 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25'
-              : 'border-emerald-400/50 bg-emerald-500/15 text-emerald-200 hover:bg-emerald-500/25'
+              ? 'border-warning/50 bg-warning/15 text-heading hover:bg-warning/25'
+              : 'border-line-strong bg-wash/15 text-positive hover:bg-wash/25'
           }`}
         >
           {timerRunning ? <Pause size={12} weight="fill" /> : <Play size={12} weight="fill" />}

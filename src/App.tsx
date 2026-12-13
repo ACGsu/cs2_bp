@@ -4,6 +4,7 @@ import { BootSkeleton } from './components/common/BootSkeleton';
 import { ModalHost } from './components/layout/ModalHost';
 import { ToastStack } from './components/layout/ToastStack';
 import { TopBar } from './components/layout/TopBar';
+import { PhaseHeading } from './components/layout/PhaseHeading';
 import { AdminDrawer } from './features/admin/AdminDrawer';
 import { DraftPage } from './features/draft/DraftPage';
 import { DuelPage } from './features/duel/DuelPage';
@@ -61,9 +62,9 @@ export function App() {
         serverState.adminControl.roomLocked) ? (
         <div className="mx-auto w-full max-w-[1400px] px-4 pt-3 sm:px-6 space-y-2">
           {serverState.adminControl.frozen ? (
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-500/50 bg-rose-500/15 px-4 py-2.5 text-xs font-semibold text-rose-100">
+            <div className="end-warning flex flex-wrap items-center justify-between gap-2 rounded-none border border-warning/50 bg-warning/15 px-4 py-2.5 text-xs font-semibold text-heading">
               <div className="flex items-center gap-2">
-                <Snowflake size={16} weight="fill" className="shrink-0 text-rose-300 animate-pulse" />
+                <Snowflake size={16} weight="fill" className="shrink-0 text-heading animate-pulse" />
                 <span>
                   裁判已冻结比赛流程（选人、地图 BP 与单挑报分已暂停）
                   {serverState.adminControl.frozenReason
@@ -75,7 +76,7 @@ export function App() {
                 <button
                   type="button"
                   onClick={() => void sendAction('admin:toggleFreeze', { frozen: false })}
-                  className="inline-flex items-center gap-1 rounded-lg bg-emerald-500 px-2.5 py-1 text-[11px] font-bold text-slate-950 hover:bg-emerald-400 cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-none bg-positive px-2.5 py-1 text-[11px] font-bold text-ink hover:bg-positive cursor-pointer"
                 >
                   <Play size={12} weight="fill" />
                   <span>解除冻结</span>
@@ -85,22 +86,22 @@ export function App() {
           ) : null}
 
           {serverState.adminControl.refereeBanner ? (
-            <div className="flex items-center gap-2 rounded-xl border border-amber-400/45 bg-amber-500/14 px-4 py-2.5 text-xs font-semibold text-amber-100">
-              <Megaphone size={16} weight="fill" className="shrink-0 text-amber-300" />
+            <div className="end-warning flex items-center gap-2 rounded-none border border-warning/45 bg-warning/14 px-4 py-2.5 text-xs font-semibold text-heading">
+              <Megaphone size={16} weight="fill" className="shrink-0 text-heading" />
               <span>裁判公告：{serverState.adminControl.refereeBanner}</span>
             </div>
           ) : null}
 
           {serverState.adminControl.roomLocked && isAdmin ? (
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-purple-400/35 bg-purple-500/10 px-4 py-2 text-[11px] font-medium text-purple-200">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-none border border-line-strong bg-wash/10 px-4 py-2 text-[11px] font-medium text-signal">
               <span className="inline-flex items-center gap-1.5">
-                <Lock size={13} weight="fill" className="text-purple-300" />
+                <Lock size={13} weight="fill" className="text-signal" />
                 当前房间已开启准入锁：陌生人无法凭密码进入，需管理员解锁或通过定向直通邀请加入
               </span>
               <button
                 type="button"
                 onClick={() => void sendAction('admin:toggleRoomLock', { locked: false })}
-                className="rounded border border-purple-400/45 bg-purple-500/20 px-2 py-0.5 text-[10px] font-bold text-white hover:bg-purple-500/35 cursor-pointer"
+                className="rounded border border-line-strong bg-wash/20 px-2 py-0.5 text-[10px] font-bold text-heading hover:bg-wash/35 cursor-pointer"
               >
                 快速解锁
               </button>
@@ -109,7 +110,16 @@ export function App() {
         </div>
       ) : null}
 
-      <main className="flex-1 pb-10">{renderBody()}</main>
+      <main className="flex-1 pb-10">
+        {serverState && !booting ? <PhaseHeading state={serverState} /> : null}
+        {renderBody()}
+      </main>
+      <footer className="end-footer">
+        <div>
+          <span>CS2 INHOUSE / MATCH CONTROL SYSTEM</span>
+          <span>5EPL DRAFT · MAJOR VETO · SWISS ARENA</span>
+        </div>
+      </footer>
       <AdminDrawer />
       <ModalHost />
       <ToastStack />

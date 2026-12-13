@@ -71,28 +71,28 @@ export function RosterGrid({ state, userId, isHost, isAdmin = false }: RosterGri
   return (
     <div className="space-y-5">
       {/* 10 Player Seats */}
-      <div className="esports-panel rounded-2xl overflow-hidden">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/8 bg-[#141720] px-4 py-3 sm:px-5">
+      <div className="esports-panel rounded-none overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-surface px-4 py-3 sm:px-5">
           <div className="flex items-center gap-2.5">
-            <h3 className="font-display text-sm font-bold tracking-wide text-white">
+            <h3 className="font-display text-sm font-bold tracking-wide text-heading">
               LOBBY PLAYERS // 参赛席位
             </h3>
-            <span className="font-mono-num rounded-md border border-white/12 bg-white/5 px-2 py-0.5 text-xs font-bold text-slate-200">
+            <span className="font-mono-num rounded-none border border-line bg-wash/5 px-2 py-0.5 text-xs font-bold text-heading">
               {state.players.length} / {maxPlayers}
             </span>
             {boundPlayers.length > 0 ? (
               <span
-                className={`font-mono-num rounded-md border px-2 py-0.5 text-[11px] font-bold ${
+                className={`font-mono-num rounded-none border px-2 py-0.5 text-[11px] font-bold ${
                   readyCount === boundPlayers.length
-                    ? 'border-emerald-400/45 bg-emerald-500/15 text-emerald-300'
-                    : 'border-white/10 bg-white/4 text-slate-300'
+                    ? 'border-line-strong bg-wash/15 text-positive'
+                    : 'border-line bg-wash/4 text-body'
                 }`}
               >
                 已准备 {readyCount}/{boundPlayers.length}
               </span>
             ) : null}
           </div>
-          <div className="font-mono-num text-xs text-slate-400">
+          <div className="font-mono-num text-xs text-body">
             在线 {state.onlineCount || 0} 人 · 观战席 {state.spectatorCount || 0}/{maxSpectators} 人
           </div>
         </div>
@@ -105,18 +105,20 @@ export function RosterGrid({ state, userId, isHost, isAdmin = false }: RosterGri
             const canEditThis = isHost || isMe;
 
             const cardTone = isCapA
-              ? 'border-sky-400/40 bg-sky-500/[0.06]'
+              ? 'border-line-strong bg-wash/[0.06]'
               : isCapB
-              ? 'border-amber-400/40 bg-amber-500/[0.06]'
-              : 'border-white/8 bg-[#0d0f15] hover:border-white/16';
+              ? 'border-warning/40 bg-warning/[0.06]'
+              : 'border-line bg-inset hover:border-line';
 
             return (
               <div
                 key={player.id}
-                className={`flex flex-wrap items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 transition ${cardTone}`}
+                data-testid="lobby-player-card"
+                data-player-id={player.id}
+                className={`flex flex-wrap items-center justify-between gap-3 rounded-none border px-3.5 py-2.5 transition ${cardTone}`}
               >
                 <div className="flex min-w-0 flex-1 items-center gap-3">
-                  <span className="font-mono-num w-5 shrink-0 text-[11px] font-semibold text-slate-500">
+                  <span className="font-mono-num w-5 shrink-0 text-[11px] font-semibold text-muted">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
                   <StatusDot
@@ -137,20 +139,20 @@ export function RosterGrid({ state, userId, isHost, isAdmin = false }: RosterGri
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="truncate text-sm font-bold text-white">{player.name}</span>
+                      <span className="truncate text-sm font-bold text-heading">{player.name}</span>
                       {isMe ? (
-                        <span className="font-mono-num rounded bg-[#ff5500]/20 px-1.5 py-0.5 text-[10px] font-bold text-[#ff884d]">
+                        <span className="font-mono-num rounded bg-accent/20 px-1.5 py-0.5 text-[10px] font-bold text-heading">
                           YOU
                         </span>
                       ) : null}
                       {isCapA ? (
-                        <span className="font-display inline-flex items-center gap-0.5 rounded bg-sky-500/20 px-1.5 py-0.5 text-[10px] font-bold text-sky-300">
+                        <span className="font-display inline-flex items-center gap-0.5 rounded bg-wash/20 px-1.5 py-0.5 text-[10px] font-bold text-team-a">
                           <Crown size={10} weight="fill" />
                           <span>CAP A</span>
                         </span>
                       ) : null}
                       {isCapB ? (
-                        <span className="font-display inline-flex items-center gap-0.5 rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">
+                        <span className="font-display inline-flex items-center gap-0.5 rounded bg-warning/20 px-1.5 py-0.5 text-[10px] font-bold text-heading">
                           <Crown size={10} weight="fill" />
                           <span>CAP B</span>
                         </span>
@@ -159,8 +161,8 @@ export function RosterGrid({ state, userId, isHost, isAdmin = false }: RosterGri
                         <span
                           className={`font-mono-num inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[10px] font-bold ${
                             player.ready
-                              ? 'bg-emerald-500/20 text-emerald-300'
-                              : 'bg-white/6 text-slate-400'
+                              ? 'bg-wash/20 text-positive'
+                              : 'bg-wash/6 text-body'
                           }`}
                         >
                           {player.ready ? (
@@ -176,12 +178,12 @@ export function RosterGrid({ state, userId, isHost, isAdmin = false }: RosterGri
                           )}
                         </span>
                       ) : (
-                        <span className="font-mono-num rounded bg-white/5 px-1.5 py-0.5 text-[10px] text-slate-500">
+                        <span className="font-mono-num rounded bg-wash/5 px-1.5 py-0.5 text-[10px] text-muted">
                           待认领
                         </span>
                       )}
                     </div>
-                    <div className="font-mono-num mt-0.5 text-[11px] text-slate-400">
+                    <div className="font-mono-num mt-0.5 text-[11px] text-body">
                       {player.role}
                     </div>
                   </div>
@@ -195,10 +197,10 @@ export function RosterGrid({ state, userId, isHost, isAdmin = false }: RosterGri
                       <button
                         type="button"
                         onClick={() => void sendAction('player:toggleReady')}
-                        className={`font-mono-num inline-flex items-center gap-1 rounded-md border px-2 py-1 text-[11px] font-bold transition active:scale-[0.97] cursor-pointer ${
+                        className={`font-mono-num inline-flex items-center gap-1 rounded-none border px-2 py-1 text-[11px] font-bold transition  cursor-pointer ${
                           player.ready
-                            ? 'border-emerald-400/50 bg-emerald-500/20 text-emerald-200 hover:bg-emerald-500/30'
-                            : 'border-[#ff5500]/55 bg-[#ff5500]/18 text-[#ff884d] hover:bg-[#ff5500] hover:text-white'
+                            ? 'border-line-strong bg-wash/20 text-positive hover:bg-wash/30'
+                            : 'border-accent/55 bg-accent/18 text-heading hover:bg-accent hover:text-ink'
                         }`}
                       >
                         <CheckCircle size={12} weight={player.ready ? 'fill' : 'bold'} />
@@ -214,7 +216,7 @@ export function RosterGrid({ state, userId, isHost, isAdmin = false }: RosterGri
                             : '让出当前参赛席并切去观战席'
                         }
                         onClick={() => void sendAction('seat:switch', { target: 'spectator' })}
-                        className="inline-flex items-center gap-1 rounded-md border border-white/12 bg-white/5 px-2 py-1 text-[11px] font-semibold text-slate-300 transition hover:border-violet-400/50 hover:text-violet-200 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                        className="inline-flex items-center gap-1 rounded-none border border-line bg-wash/5 px-2 py-1 text-[11px] font-semibold text-body transition hover:border-line-strong hover:text-signal disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                       >
                         <Eye size={12} weight="bold" />
                         <span>去观战</span>
@@ -227,10 +229,10 @@ export function RosterGrid({ state, userId, isHost, isAdmin = false }: RosterGri
                       <button
                         type="button"
                         onClick={() => void sendAction('captain:set', { slot: 'A', playerId: player.id })}
-                        className={`font-display rounded-md border px-2 py-1 text-[11px] font-bold transition active:scale-[0.97] cursor-pointer ${
+                        className={`font-display rounded-none border px-2 py-1 text-[11px] font-bold transition  cursor-pointer ${
                           isCapA
-                            ? 'border-sky-400 bg-sky-500 text-slate-950'
-                            : 'border-white/12 bg-white/5 text-slate-300 hover:border-sky-400/50 hover:text-sky-300'
+                            ? 'border-line-strong bg-team-a text-ink'
+                            : 'border-line bg-wash/5 text-body hover:border-line-strong hover:text-team-a'
                         }`}
                       >
                         队A
@@ -238,10 +240,10 @@ export function RosterGrid({ state, userId, isHost, isAdmin = false }: RosterGri
                       <button
                         type="button"
                         onClick={() => void sendAction('captain:set', { slot: 'B', playerId: player.id })}
-                        className={`font-display rounded-md border px-2 py-1 text-[11px] font-bold transition active:scale-[0.97] cursor-pointer ${
+                        className={`font-display rounded-none border px-2 py-1 text-[11px] font-bold transition  cursor-pointer ${
                           isCapB
-                            ? 'border-amber-400 bg-amber-500 text-slate-950'
-                            : 'border-white/12 bg-white/5 text-slate-300 hover:border-amber-400/50 hover:text-amber-300'
+                            ? 'border-warning bg-warning text-ink'
+                            : 'border-line bg-wash/5 text-body hover:border-warning/50 hover:text-heading'
                         }`}
                       >
                         队B
@@ -255,7 +257,7 @@ export function RosterGrid({ state, userId, isHost, isAdmin = false }: RosterGri
                       title={isMe ? '编辑个人资料与 ELO' : '编辑玩家昵称与位置'}
                       aria-label={`编辑 ${player.name}`}
                       onClick={() => openModal({ kind: 'player', player })}
-                      className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-white/10 bg-white/5 text-slate-300 transition hover:border-white/25 hover:bg-white/10 hover:text-white cursor-pointer"
+                      className="inline-flex h-7 w-7 items-center justify-center rounded-none border border-line bg-wash/5 text-body transition hover:border-line hover:bg-wash/10 hover:text-heading cursor-pointer"
                     >
                       <PencilSimple size={14} weight="bold" />
                     </button>
@@ -278,7 +280,7 @@ export function RosterGrid({ state, userId, isHost, isAdmin = false }: RosterGri
                           }
                         })
                       }
-                      className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-rose-500/30 bg-rose-500/10 text-rose-300 transition hover:border-rose-500/60 hover:bg-rose-500/25 hover:text-white cursor-pointer"
+                      className="end-delete inline-flex h-7 w-7 items-center justify-center rounded-none border border-warning/30 bg-warning/10 text-heading transition hover:border-warning/60 hover:bg-warning/25 hover:text-heading cursor-pointer"
                     >
                       <Trash size={14} weight="bold" />
                     </button>
@@ -296,17 +298,17 @@ export function RosterGrid({ state, userId, isHost, isAdmin = false }: RosterGri
                 key={`empty-${slotNum}`}
                 type="button"
                 onClick={() => void handleEmptyPlayerSlotClick()}
-                className="flex items-center justify-between rounded-xl border border-dashed border-white/12 bg-white/[0.015] px-4 py-3 text-left transition hover:border-[#ff5500]/45 hover:bg-[#ff5500]/[0.05] cursor-pointer"
+                className="flex items-center justify-between rounded-none border border-dashed border-line bg-wash/[0.015] px-4 py-3 text-left transition hover:border-accent/45 hover:bg-accent/[0.05] cursor-pointer"
               >
                 <div className="flex items-center gap-3">
-                  <span className="font-mono-num text-[11px] font-semibold text-slate-600">
+                  <span className="font-mono-num text-[11px] font-semibold text-muted">
                     {String(slotNum).padStart(2, '0')}
                   </span>
-                  <span className="text-xs font-medium text-slate-400">
+                  <span className="text-xs font-medium text-body">
                     {spectatorCanJoin ? '点击切入此参赛席位' : '等待队员加入或房主录入...'}
                   </span>
                 </div>
-                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#ff7733]">
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-heading">
                   {spectatorCanJoin ? (
                     <>
                       <ArrowsLeftRight size={13} weight="bold" />
@@ -331,18 +333,18 @@ export function RosterGrid({ state, userId, isHost, isAdmin = false }: RosterGri
       </div>
 
       {/* Fixed 6 Spectator Seats */}
-      <div className="esports-panel rounded-2xl overflow-hidden">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/8 bg-[#141720] px-4 py-3 sm:px-5">
+      <div className="esports-panel rounded-none overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-surface px-4 py-3 sm:px-5">
           <div className="flex items-center gap-2.5">
-            <Eye size={16} weight="bold" className="text-violet-300" />
-            <h3 className="font-display text-sm font-bold tracking-wide text-white">
+            <Eye size={16} weight="bold" className="text-signal" />
+            <h3 className="font-display text-sm font-bold tracking-wide text-heading">
               SPECTATOR SEATS // 观众席位
             </h3>
-            <span className="font-mono-num rounded-md border border-violet-400/30 bg-violet-500/12 px-2 py-0.5 text-xs font-bold text-violet-200">
+            <span className="font-mono-num rounded-none border border-line-strong bg-wash/12 px-2 py-0.5 text-xs font-bold text-signal">
               {state.spectators.length} / {maxSpectators}
             </span>
           </div>
-          <div className="font-mono-num text-xs text-slate-400">
+          <div className="font-mono-num text-xs text-body">
             {canSwitchSeat
               ? '开赛前可在参赛席与观众席之间自由切座'
               : '比赛已开始，席位已锁定'}
@@ -356,14 +358,14 @@ export function RosterGrid({ state, userId, isHost, isAdmin = false }: RosterGri
             return (
               <div
                 key={sp.userId}
-                className={`flex items-center justify-between gap-2.5 rounded-xl border px-3.5 py-2.5 transition ${
+                className={`flex items-center justify-between gap-2.5 rounded-none border px-3.5 py-2.5 transition ${
                   isMe
-                    ? 'border-violet-400/50 bg-violet-500/10'
-                    : 'border-white/10 bg-[#0d0f15]'
+                    ? 'border-line-strong bg-wash/10'
+                    : 'border-line bg-inset'
                 }`}
               >
                 <div className="flex min-w-0 flex-1 items-center gap-2.5">
-                  <span className="font-mono-num w-5 shrink-0 text-[11px] font-semibold text-violet-400">
+                  <span className="font-mono-num w-5 shrink-0 text-[11px] font-semibold text-signal">
                     S{idx + 1}
                   </span>
                   <StatusDot status={sp.online ? 'online' : 'offline'} />
@@ -375,14 +377,14 @@ export function RosterGrid({ state, userId, isHost, isAdmin = false }: RosterGri
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5">
-                      <span className="truncate text-xs font-bold text-white">{sp.name}</span>
+                      <span className="truncate text-xs font-bold text-heading">{sp.name}</span>
                       {isMe ? (
-                        <span className="font-mono-num rounded bg-violet-500/25 px-1.5 py-0.2 text-[9px] font-bold text-violet-200">
+                        <span className="font-mono-num rounded bg-wash/25 px-1.5 py-0.2 text-[9px] font-bold text-signal">
                           YOU
                         </span>
                       ) : null}
                     </div>
-                    <div className="font-mono-num mt-0.5 text-[10px] text-slate-400">
+                    <div className="font-mono-num mt-0.5 text-[10px] text-body">
                       {sp.role || '观战席'}
                     </div>
                   </div>
@@ -401,7 +403,7 @@ export function RosterGrid({ state, userId, isHost, isAdmin = false }: RosterGri
                           : `参赛席已满 ${maxPlayers} 人`
                       }
                       onClick={() => void sendAction('seat:switch', { target: 'player' })}
-                      className="inline-flex items-center gap-1 rounded-md border border-emerald-400/45 bg-emerald-500/15 px-2 py-1 text-[11px] font-bold text-emerald-200 transition hover:bg-emerald-500 hover:text-slate-950 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-none border border-line-strong bg-wash/15 px-2 py-1 text-[11px] font-bold text-heading transition hover:bg-positive hover:text-ink disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                     >
                       <UserPlus size={11} weight="bold" />
                       <span>加入参赛</span>
@@ -413,7 +415,7 @@ export function RosterGrid({ state, userId, isHost, isAdmin = false }: RosterGri
                       type="button"
                       title={`将 ${sp.name} 调入参赛席`}
                       onClick={() => void sendAction('admin:moveToPlayer', { userId: sp.userId })}
-                      className="rounded bg-emerald-500/20 p-1 text-emerald-300 hover:bg-emerald-500 hover:text-slate-950 cursor-pointer"
+                      className="rounded bg-wash/20 p-1 text-heading hover:bg-positive hover:text-ink cursor-pointer"
                     >
                       <UserPlus size={12} weight="bold" />
                     </button>
@@ -430,7 +432,7 @@ export function RosterGrid({ state, userId, isHost, isAdmin = false }: RosterGri
                           ban: false
                         })
                       }
-                      className="rounded bg-rose-500/20 p-1 text-rose-300 hover:bg-rose-500 hover:text-white cursor-pointer"
+                      className="rounded bg-warning/20 p-1 text-heading hover:bg-warning hover:text-ink cursor-pointer"
                     >
                       <UserMinus size={12} weight="bold" />
                     </button>
@@ -450,15 +452,15 @@ export function RosterGrid({ state, userId, isHost, isAdmin = false }: RosterGri
                   key={`spec-empty-${slotNum}`}
                   type="button"
                   onClick={() => void sendAction('seat:switch', { target: 'spectator' })}
-                  className="flex items-center justify-between rounded-xl border border-dashed border-violet-400/25 bg-violet-500/[0.03] px-3.5 py-2.5 text-left transition hover:border-violet-400/60 hover:bg-violet-500/10 cursor-pointer"
+                  className="flex items-center justify-between rounded-none border border-dashed border-line-strong bg-wash/[0.03] px-3.5 py-2.5 text-left transition hover:border-line-strong hover:bg-wash/10 cursor-pointer"
                 >
                   <div className="flex items-center gap-2.5">
-                    <span className="font-mono-num text-[11px] font-semibold text-violet-400/70">
+                    <span className="font-mono-num text-[11px] font-semibold text-signal/70">
                       S{slotNum}
                     </span>
-                    <span className="text-xs font-medium text-slate-300">点击切去观战席</span>
+                    <span className="text-xs font-medium text-body">点击切去观战席</span>
                   </div>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-violet-300">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-signal">
                     <Eye size={12} weight="bold" />
                     <span>去观战</span>
                   </span>
@@ -469,30 +471,30 @@ export function RosterGrid({ state, userId, isHost, isAdmin = false }: RosterGri
             return (
               <div
                 key={`spec-empty-${slotNum}`}
-                className="flex items-center justify-between rounded-xl border border-dashed border-white/10 bg-white/[0.015] px-3.5 py-2.5"
+                className="flex items-center justify-between rounded-none border border-dashed border-line bg-wash/[0.015] px-3.5 py-2.5"
               >
                 <div className="flex items-center gap-2.5">
-                  <span className="font-mono-num text-[11px] font-semibold text-slate-600">
+                  <span className="font-mono-num text-[11px] font-semibold text-muted">
                     S{slotNum}
                   </span>
-                  <span className="text-xs text-slate-500">空闲观众席位</span>
+                  <span className="text-xs text-muted">空闲观众席位</span>
                 </div>
-                <span className="font-mono-num text-[10px] text-slate-600">OPEN</span>
+                <span className="font-mono-num text-[10px] text-muted">OPEN</span>
               </div>
             );
           })}
         </div>
 
         {state.admins && state.admins.length > 0 ? (
-          <div className="flex flex-wrap items-center gap-2 border-t border-white/8 bg-[#0d0f15] px-4 py-3 text-xs text-slate-400">
-            <span className="inline-flex items-center gap-1.5 font-semibold text-purple-300">
+          <div className="flex flex-wrap items-center gap-2 border-t border-line bg-inset px-4 py-3 text-xs text-body">
+            <span className="inline-flex items-center gap-1.5 font-semibold text-signal">
               <ShieldCheck size={14} weight="fill" />
               <span>超级裁判席（不占 {maxPlayers}+{maxSpectators} 名额）：</span>
             </span>
             {state.admins.map((adm) => (
               <span
                 key={adm.userId}
-                className="inline-flex items-center gap-1.5 rounded-md border border-purple-400/35 bg-purple-500/12 px-2.5 py-1 text-xs text-purple-100"
+                className="inline-flex items-center gap-1.5 rounded-none border border-line-strong bg-wash/12 px-2.5 py-1 text-xs text-signal"
               >
                 <StatusDot status={adm.online ? 'online' : 'offline'} />
                 <span>{adm.name}</span>

@@ -19,7 +19,7 @@ export function EloBadge({ elo, highlight = false, compact = false }: EloBadgePr
       <span
         className={`font-mono-num font-bold leading-none ${
           compact ? 'text-xs' : 'text-sm'
-        } ${highlight ? 'text-[#ff7733]' : 'text-slate-100'}`}
+        } ${highlight ? 'text-heading' : 'text-heading'}`}
       >
         {elo}
       </span>

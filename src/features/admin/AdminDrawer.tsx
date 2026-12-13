@@ -81,7 +81,7 @@ export function AdminDrawer() {
 
   return (
     <div
-      className="fixed inset-0 z-40 flex justify-end bg-black/60 backdrop-blur-[2px]"
+      className="fixed inset-0 z-40 flex justify-end bg-black/60"
       role="dialog"
       aria-modal="true"
       aria-label="超级裁判控制台"
@@ -91,18 +91,18 @@ export function AdminDrawer() {
         }
       }}
     >
-      <aside className="drawer-enter esports-panel-elevated flex h-full w-full max-w-[460px] flex-col border-l border-purple-400/25 bg-[#12141b]">
+      <aside className="drawer-enter esports-panel-elevated flex h-full w-full max-w-[460px] flex-col border-l border-line-strong bg-surface">
         {/* Header */}
-        <div className="flex items-center justify-between gap-3 border-b border-white/8 bg-[#0b0c10] px-4 py-3.5">
+        <div className="flex items-center justify-between gap-3 border-b border-line bg-canvas px-4 py-3.5">
           <div className="flex items-center gap-2.5 min-w-0">
-            <span className="admin-badge-glow inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-purple-400/50 bg-purple-500/20 text-purple-300">
+            <span className="admin-badge-glow inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-none border border-line-strong bg-wash/20 text-signal">
               <ShieldCheck size={18} weight="fill" />
             </span>
             <div className="min-w-0">
-              <div className="font-display truncate text-sm font-bold tracking-wide text-white">
+              <div className="font-display truncate text-sm font-bold tracking-wide text-heading">
                 SUPER ADMIN CONSOLE
               </div>
-              <div className="font-mono-num text-[11px] text-purple-300">
+              <div className="font-mono-num text-[11px] text-signal">
                 超级裁判导播台 · #{serverState.roomId}
               </div>
             </div>
@@ -112,14 +112,14 @@ export function AdminDrawer() {
             type="button"
             onClick={() => setAdminDrawerOpen(false)}
             aria-label="收起裁判控制台"
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/12 bg-white/5 text-slate-300 hover:bg-white/12 hover:text-white cursor-pointer"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-none border border-line bg-wash/5 text-body hover:bg-wash/12 hover:text-heading cursor-pointer"
           >
             <X size={16} weight="bold" />
           </button>
         </div>
 
         {/* Tabs */}
-        <div className="grid grid-cols-4 border-b border-white/8 bg-[#0d0f15]">
+        <div className="grid grid-cols-4 border-b border-line bg-inset">
           {tabs.map((tab) => {
             const active = activeTab === tab.id;
             const Icon = tab.Icon;
@@ -130,8 +130,8 @@ export function AdminDrawer() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex flex-col items-center justify-center gap-1 border-b-2 py-2.5 text-[11px] font-bold transition cursor-pointer ${
                   active
-                    ? 'border-purple-400 bg-purple-500/12 text-purple-200'
-                    : 'border-transparent text-slate-400 hover:bg-white/5 hover:text-slate-200'
+                    ? 'border-line-strong bg-wash/12 text-signal'
+                    : 'border-transparent text-body hover:bg-wash/5 hover:text-heading'
                 }`}
               >
                 <Icon size={15} weight={active ? 'fill' : 'bold'} />
@@ -149,14 +149,14 @@ export function AdminDrawer() {
           {activeTab === 'rooms' ? (
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <span className="font-mono-num text-xs font-bold text-slate-300">
+                <span className="font-mono-num text-xs font-bold text-body">
                   全部活跃房间 ({globalRooms.length})
                 </span>
                 <button
                   type="button"
                   disabled={loadingGlobalRooms}
                   onClick={() => void fetchGlobalRooms()}
-                  className="inline-flex items-center gap-1 rounded-lg border border-white/12 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-slate-200 hover:bg-white/10 cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center gap-1 rounded-none border border-line bg-wash/5 px-2.5 py-1 text-[11px] font-semibold text-heading hover:bg-wash/10 cursor-pointer disabled:opacity-50"
                 >
                   <ArrowsClockwise size={12} className={loadingGlobalRooms ? 'animate-spin' : ''} />
                   <span>刷新</span>
@@ -168,26 +168,26 @@ export function AdminDrawer() {
                 return (
                   <div
                     key={rm.roomId}
-                    className={`rounded-xl border p-3 space-y-2 ${
+                    className={`rounded-none border p-3 space-y-2 ${
                       isCurr
-                        ? 'border-purple-400/50 bg-purple-500/10'
-                        : 'border-white/8 bg-[#0d0f15]'
+                        ? 'border-line-strong bg-wash/10'
+                        : 'border-line bg-inset'
                     }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-1.5 min-w-0">
-                        <span className="font-mono-num rounded bg-[#ff5500]/20 px-1.5 py-0.5 text-[11px] font-bold text-[#ff884d]">
+                        <span className="font-mono-num rounded bg-accent/20 px-1.5 py-0.5 text-[11px] font-bold text-heading">
                           #{rm.roomId}
                         </span>
-                        <span className="truncate text-xs font-bold text-white">{rm.title}</span>
+                        <span className="truncate text-xs font-bold text-heading">{rm.title}</span>
                       </div>
                       <div className="flex items-center gap-1">
-                        {rm.roomLocked ? <Lock size={12} className="text-amber-300" /> : null}
-                        {rm.frozen ? <Snowflake size={12} className="text-rose-300" /> : null}
+                        {rm.roomLocked ? <Lock size={12} className="text-heading" /> : null}
+                        {rm.frozen ? <Snowflake size={12} className="text-heading" /> : null}
                       </div>
                     </div>
 
-                    <div className="font-mono-num text-[11px] text-slate-400">
+                    <div className="font-mono-num text-[11px] text-body">
                       阶段 {rm.phase.toUpperCase()} · 参赛 {rm.playerCount}/10 · 在线 {rm.onlineCount} · 观战{' '}
                       {rm.spectatorCount}
                     </div>
@@ -197,13 +197,13 @@ export function AdminDrawer() {
                         <button
                           type="button"
                           onClick={() => void handleJumpRoom(rm.roomId)}
-                          className="inline-flex items-center gap-1 rounded-lg bg-purple-600 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-purple-500 cursor-pointer"
+                          className="inline-flex items-center gap-1 rounded-none bg-signal px-2.5 py-1 text-[11px] font-bold text-ink hover:bg-signal cursor-pointer"
                         >
                           <SignIn size={12} weight="bold" />
                           <span>空降切换</span>
                         </button>
                       ) : (
-                        <span className="font-mono-num text-[11px] font-bold text-purple-300">
+                        <span className="font-mono-num text-[11px] font-bold text-signal">
                           当前房间
                         </span>
                       )}
@@ -222,7 +222,7 @@ export function AdminDrawer() {
                             }
                           })
                         }
-                        className="inline-flex items-center gap-1 rounded-lg border border-rose-500/40 bg-rose-500/12 px-2.5 py-1 text-[11px] font-semibold text-rose-300 hover:bg-rose-500 hover:text-white cursor-pointer"
+                        className="end-delete inline-flex items-center gap-1 rounded-none border border-warning/40 bg-warning/12 px-2.5 py-1 text-[11px] font-semibold text-heading hover:bg-warning hover:text-ink cursor-pointer"
                       >
                         <Trash size={12} weight="bold" />
                         <span>解散</span>
@@ -236,8 +236,8 @@ export function AdminDrawer() {
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between gap-2 border-t border-white/8 bg-[#0b0c10] px-4 py-3">
-          <span className="font-mono-num text-[10px] text-slate-400">
+        <div className="flex items-center justify-between gap-2 border-t border-line bg-canvas px-4 py-3">
+          <span className="font-mono-num text-[10px] text-body">
             房内裁判：{serverState.admins.length} 人
           </span>
           <button
@@ -253,7 +253,7 @@ export function AdminDrawer() {
                 }
               })
             }
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/12 bg-white/5 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:border-rose-400/50 hover:bg-rose-500/15 hover:text-rose-200 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-none border border-line bg-wash/5 px-3 py-1.5 text-xs font-semibold text-body hover:border-warning/50 hover:bg-warning/15 hover:text-heading cursor-pointer"
           >
             <SignOut size={13} weight="bold" />
             <span>退出管理员模式</span>

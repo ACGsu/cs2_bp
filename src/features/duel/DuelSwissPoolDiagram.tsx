@@ -31,20 +31,20 @@ interface DuelSwissPoolDiagramProps {
 
 const BUCKET_TONE_STYLE: Record<DuelPoolTone, { border: string; badge: string }> = {
   high: {
-    border: 'border-emerald-400/35 bg-emerald-500/[0.04]',
-    badge: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40'
+    border: 'border-line-strong bg-wash/[0.04]',
+    badge: 'bg-wash/20 text-positive border-line-strong'
   },
   neutral: {
-    border: 'border-sky-400/30 bg-sky-500/[0.04]',
-    badge: 'bg-sky-500/20 text-sky-300 border-sky-400/40'
+    border: 'border-line-strong bg-wash/[0.04]',
+    badge: 'bg-wash/20 text-team-a border-line-strong'
   },
   mixed: {
-    border: 'border-dashed border-amber-400/45 bg-amber-500/[0.05]',
-    badge: 'bg-amber-500/20 text-amber-300 border-amber-400/45'
+    border: 'border-dashed border-warning/45 bg-warning/[0.05]',
+    badge: 'bg-warning/20 text-heading border-warning/45'
   },
   low: {
-    border: 'border-rose-400/30 bg-rose-500/[0.04]',
-    badge: 'bg-rose-500/20 text-rose-300 border-rose-400/40'
+    border: 'border-warning/30 bg-warning/[0.04]',
+    badge: 'bg-warning/20 text-heading border-warning/40'
   }
 };
 
@@ -108,16 +108,16 @@ export function DuelSwissPoolDiagram({
           const oppId = isP1 ? m.p2Id : m.p1Id;
           const oppName = oppId ? participantById.get(oppId)?.name || oppId : null;
           let resultLabel = '已暂停';
-          let toneClass = 'border-white/15 bg-white/5 text-slate-300';
+          let toneClass = 'border-line bg-wash/5 text-body';
           if (m.status === 'bye') {
             resultLabel = 'BYE 轮空 (+1胜)';
-            toneClass = 'border-emerald-400/35 bg-emerald-500/12 text-emerald-300';
+            toneClass = 'border-line-strong bg-wash/12 text-positive';
           } else if (m.status === 'live') {
             resultLabel = `STAGE ${m.stage ?? '-'} 进行中`;
-            toneClass = 'border-[#ff5500]/55 bg-[#ff5500]/16 text-[#ff884d]';
+            toneClass = 'border-accent/55 bg-accent/16 text-heading';
           } else if (m.status === 'pending_confirm') {
             resultLabel = `STAGE ${m.stage ?? '-'} 待确认`;
-            toneClass = 'border-amber-400/50 bg-amber-500/15 text-amber-200';
+            toneClass = 'border-warning/50 bg-warning/15 text-heading';
           } else if (m.status === 'completed') {
             const won = m.winnerId === trackedPlayerId;
             const myScore = isP1 ? m.score1 : m.score2;
@@ -127,8 +127,8 @@ export function DuelSwissPoolDiagram({
               ? `胜 ${oppName || ''} (${scoreStr}, +${m.ratingDelta})`
               : `负 ${oppName || ''} (${scoreStr}, -${m.ratingDelta})`;
             toneClass = won
-              ? 'border-emerald-400/45 bg-emerald-500/14 text-emerald-300'
-              : 'border-rose-400/40 bg-rose-500/12 text-rose-300';
+              ? 'border-line-strong bg-wash/14 text-positive'
+              : 'border-warning/40 bg-warning/12 text-heading';
           }
           return {
             round: r.round,
@@ -153,17 +153,17 @@ export function DuelSwissPoolDiagram({
 
   return (
     <div
-      className="esports-panel rounded-2xl overflow-hidden"
+      className="esports-panel rounded-none overflow-hidden"
       data-testid="swiss-pool-diagram"
     >
       {/* Top Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/8 bg-[#141720] px-4 py-3 sm:px-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-surface px-4 py-3 sm:px-5">
         <div className="flex flex-wrap items-center gap-2.5">
-          <GitBranch size={16} weight="bold" className="text-[#ff884d]" />
-          <h3 className="font-display text-sm font-bold tracking-wide text-white">
+          <GitBranch size={16} weight="bold" className="text-heading" />
+          <h3 className="font-display text-sm font-bold tracking-wide text-heading">
             SWISS POOLS // 瑞士轮实时战绩池图
           </h3>
-          <span className="font-mono-num rounded border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] text-slate-300">
+          <span className="font-mono-num rounded border border-line bg-wash/5 px-2 py-0.5 text-[10px] text-body">
             点击任意选手姓名高亮晋级路线
           </span>
         </div>
@@ -171,17 +171,17 @@ export function DuelSwissPoolDiagram({
         <div className="flex flex-wrap items-center gap-2">
           {/* Round Filter Pills */}
           <div
-            className="inline-flex items-center rounded-lg border border-white/12 bg-[#0d0f15] p-0.5"
+            className="inline-flex items-center rounded-none border border-line bg-inset p-0.5"
             role="group"
             aria-label="瑞士轮轮次筛选"
           >
             <button
               type="button"
               onClick={() => setRoundFilter('all')}
-              className={`font-mono-num rounded-md px-2 py-1 text-[11px] font-bold transition cursor-pointer ${
+              className={`font-mono-num rounded-none px-2 py-1 text-[11px] font-bold transition cursor-pointer ${
                 roundFilter === 'all'
-                  ? 'bg-[#ff5500] text-white'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-accent text-ink'
+                  : 'text-body hover:text-heading'
               }`}
             >
               全部轮次
@@ -191,10 +191,10 @@ export function DuelSwissPoolDiagram({
                 key={r.round}
                 type="button"
                 onClick={() => setRoundFilter(r.round)}
-                className={`font-mono-num rounded-md px-2 py-1 text-[11px] font-bold transition cursor-pointer ${
+                className={`font-mono-num rounded-none px-2 py-1 text-[11px] font-bold transition cursor-pointer ${
                   roundFilter === r.round
-                    ? 'bg-[#ff5500] text-white'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'bg-accent text-ink'
+                    : 'text-body hover:text-heading'
                 }`}
               >
                 第 {r.round} 轮
@@ -208,7 +208,7 @@ export function DuelSwissPoolDiagram({
               aria-label="追踪选手瑞士轮路线"
               value={trackedPlayerId}
               onChange={(e) => setTrackedPlayerId(e.target.value)}
-              className="rounded-lg border border-white/12 bg-[#0d0f15] px-2.5 py-1.5 text-xs text-white outline-none focus:border-[#ff5500]"
+              className="rounded-none border border-line bg-inset px-2.5 py-1.5 text-xs text-heading outline-none focus:border-accent"
             >
               <option value="">追踪选手路线...</option>
               {duel.standings.map((st) => (
@@ -222,7 +222,7 @@ export function DuelSwissPoolDiagram({
               <button
                 type="button"
                 onClick={() => setTrackedPlayerId('')}
-                className="inline-flex items-center gap-1 rounded-lg border border-white/12 bg-white/5 px-2 py-1.5 text-[11px] text-slate-300 hover:bg-white/12 hover:text-white cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-none border border-line bg-wash/5 px-2 py-1.5 text-[11px] text-body hover:bg-wash/12 hover:text-heading cursor-pointer"
               >
                 <X size={12} weight="bold" />
                 <span>清除</span>
@@ -233,8 +233,8 @@ export function DuelSwissPoolDiagram({
       </div>
 
       {/* Current Live Record Buckets Summary */}
-      <div className="border-b border-white/8 bg-[#101218] px-4 py-3 sm:px-5 space-y-2">
-        <div className="font-mono-num flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+      <div className="border-b border-line bg-inset px-4 py-3 sm:px-5 space-y-2">
+        <div className="font-mono-num flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-body">
           <span className="inline-flex items-center gap-1.5">
             <SlidersHorizontal size={11} />
             <span>当前全员实时战绩分桶（点击名牌追踪）</span>
@@ -248,7 +248,7 @@ export function DuelSwissPoolDiagram({
             return (
               <div
                 key={b.key}
-                className={`rounded-xl border px-2.5 py-1.5 space-y-1.5 ${style.border}`}
+                className={`rounded-none border px-2.5 py-1.5 space-y-1.5 ${style.border}`}
               >
                 <div className="flex items-center gap-1.5">
                   <span
@@ -256,7 +256,7 @@ export function DuelSwissPoolDiagram({
                   >
                     {b.key} 池
                   </span>
-                  <span className="font-mono-num text-[10px] text-slate-400">
+                  <span className="font-mono-num text-[10px] text-body">
                     {b.playerIds.length} 人
                   </span>
                 </div>
@@ -271,12 +271,12 @@ export function DuelSwissPoolDiagram({
                         key={pid}
                         type="button"
                         onClick={() => toggleTrackPlayer(pid)}
-                        className={`font-mono-num inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-semibold transition cursor-pointer ${
+                        className={`font-mono-num inline-flex items-center gap-1 rounded-none border px-2 py-0.5 text-[11px] font-semibold transition cursor-pointer ${
                           isTracked
-                            ? 'border-[#ff5500] bg-[#ff5500] text-white shadow-[0_0_12px_rgba(255,85,0,0.4)]'
+                            ? 'border-accent bg-accent text-ink shadow-none'
                             : isMe
-                            ? 'border-sky-400/50 bg-sky-500/15 text-sky-200 hover:border-[#ff5500]'
-                            : 'border-white/10 bg-[#0d0f15] text-slate-200 hover:border-white/30'
+                            ? 'border-line-strong bg-wash/15 text-team-a hover:border-accent'
+                            : 'border-line bg-inset text-heading hover:border-line'
                         }`}
                       >
                         <span className="truncate max-w-[100px]">{st.name}</span>
@@ -294,19 +294,19 @@ export function DuelSwissPoolDiagram({
       {/* Tracked Player Progression Timeline */}
       {trackedStanding && trackedParticipant ? (
         <div
-          className="border-b border-[#ff5500]/35 bg-[#ff5500]/[0.08] px-4 py-3 sm:px-5 space-y-2"
+          className="border-b border-accent/35 bg-accent/[0.08] px-4 py-3 sm:px-5 space-y-2"
           data-testid="swiss-tracked-timeline"
         >
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <div className="flex flex-wrap items-center gap-2">
-              <Sparkle size={14} weight="fill" className="text-[#ff884d]" />
-              <span className="font-display font-bold text-white">
+              <Sparkle size={14} weight="fill" className="text-heading" />
+              <span className="font-display font-bold text-heading">
                 {trackedStanding.name} 晋级路线时间轴
               </span>
-              <span className="font-mono-num rounded border border-white/15 bg-black/30 px-2 py-0.5 text-[10px] text-slate-300">
+              <span className="font-mono-num rounded border border-line bg-black/30 px-2 py-0.5 text-[10px] text-body">
                 5E 种子 #{trackedParticipant.seedRank} ({trackedParticipant.seedElo})
               </span>
-              <span className="font-mono-num rounded border border-emerald-400/35 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
+              <span className="font-mono-num rounded border border-line-strong bg-wash/15 px-2 py-0.5 text-[10px] font-bold text-positive">
                 当前 {trackedStanding.wins}-{trackedStanding.losses} · 排位分 {trackedStanding.rating}
               </span>
             </div>
@@ -315,8 +315,8 @@ export function DuelSwissPoolDiagram({
           <div className="flex flex-wrap items-center gap-2 text-[11px]">
             {trackedTrajectory.map((step, idx) => (
               <div key={step.round} className="flex items-center gap-1.5">
-                {idx > 0 ? <ArrowRight size={12} className="text-slate-500" /> : null}
-                <div className={`rounded-lg border px-2.5 py-1 ${step.toneClass}`}>
+                {idx > 0 ? <ArrowRight size={12} className="text-muted" /> : null}
+                <div className={`rounded-none border px-2.5 py-1 ${step.toneClass}`}>
                   <span className="font-mono-num font-bold mr-1">
                     R{step.round} [{step.poolKey}池]
                   </span>
@@ -354,16 +354,16 @@ export function DuelSwissPoolDiagram({
             return (
               <div
                 key={roundPool.round}
-                className="rounded-2xl border border-white/10 bg-[#0d0f15] p-3.5 space-y-3"
+                className="rounded-none border border-line bg-inset p-3.5 space-y-3"
               >
-                <div className="flex items-center justify-between border-b border-white/8 pb-2">
+                <div className="flex items-center justify-between border-b border-line pb-2">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono-num rounded bg-[#ff5500]/20 px-2 py-0.5 text-[11px] font-bold text-[#ff884d]">
+                    <span className="font-mono-num rounded bg-accent/20 px-2 py-0.5 text-[11px] font-bold text-heading">
                       ROUND {roundPool.round}
                     </span>
-                    <span className="text-xs font-bold text-white">第 {roundPool.round} 轮</span>
+                    <span className="text-xs font-bold text-heading">第 {roundPool.round} 轮</span>
                   </div>
-                  <span className="font-mono-num text-[11px] text-slate-400">
+                  <span className="font-mono-num text-[11px] text-body">
                     {roundDone}/{roundTotal} 场完赛
                   </span>
                 </div>
@@ -375,7 +375,7 @@ export function DuelSwissPoolDiagram({
                     return (
                       <div
                         key={bucket.key}
-                        className={`rounded-xl border p-2.5 space-y-2 ${toneStyle.border}`}
+                        className={`rounded-none border p-2.5 space-y-2 ${toneStyle.border}`}
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span
@@ -383,7 +383,7 @@ export function DuelSwissPoolDiagram({
                           >
                             {bucket.label}
                           </span>
-                          <span className="font-mono-num text-[10px] text-slate-400">
+                          <span className="font-mono-num text-[10px] text-body">
                             {bucket.matchIds.length} 场
                           </span>
                         </div>
@@ -417,12 +417,12 @@ export function DuelSwissPoolDiagram({
                             return (
                               <div
                                 key={m.id}
-                                className={`rounded-lg border transition ${
+                                className={`rounded-none border transition ${
                                   trackedPlayerId && hitsTracked
-                                    ? 'border-[#ff5500] bg-[#171a24] shadow-[0_0_16px_rgba(255,85,0,0.2)]'
+                                    ? 'border-accent bg-elevated shadow-none'
                                     : m.status === 'live' || m.status === 'pending_confirm'
-                                    ? 'border-sky-400/35 bg-[#141720]'
-                                    : 'border-white/8 bg-[#12141b]'
+                                    ? 'border-line-strong bg-surface'
+                                    : 'border-line bg-surface'
                                 } ${trackedPlayerId && !hitsTracked ? 'opacity-40' : ''}`}
                               >
                                 <div className="flex items-center justify-between gap-2 px-2.5 py-2 text-xs">
@@ -432,22 +432,22 @@ export function DuelSwissPoolDiagram({
                                       onClick={() => toggleTrackPlayer(m.p1Id)}
                                       className={`truncate rounded px-1 py-0.5 text-left transition cursor-pointer ${
                                         trackedPlayerId === m.p1Id
-                                          ? 'bg-[#ff5500] font-bold text-white'
+                                          ? 'bg-accent font-bold text-ink'
                                           : p1Won
-                                          ? 'font-bold text-emerald-300 hover:bg-white/10'
-                                          : 'text-slate-200 hover:bg-white/10'
+                                          ? 'font-bold text-positive hover:bg-wash/10'
+                                          : 'text-heading hover:bg-wash/10'
                                       }`}
                                     >
                                       {p1?.name || m.p1Id}
                                     </button>
 
                                     {m.status === 'bye' ? (
-                                      <span className="font-mono-num rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-bold text-emerald-300">
+                                      <span className="font-mono-num rounded bg-wash/15 px-1.5 py-0.5 text-[10px] font-bold text-positive">
                                         BYE 轮空
                                       </span>
                                     ) : (
                                       <>
-                                        <span className="font-mono-num shrink-0 rounded bg-black/50 px-1.5 py-0.5 text-[11px] font-bold text-white">
+                                        <span className="font-mono-num shrink-0 rounded bg-black/50 px-1.5 py-0.5 text-[11px] font-bold text-heading">
                                           {m.status === 'completed'
                                             ? m.forfeit
                                               ? 'FF'
@@ -460,10 +460,10 @@ export function DuelSwissPoolDiagram({
                                             onClick={() => toggleTrackPlayer(m.p2Id!)}
                                             className={`truncate rounded px-1 py-0.5 text-left transition cursor-pointer ${
                                               trackedPlayerId === m.p2Id
-                                                ? 'bg-[#ff5500] font-bold text-white'
+                                                ? 'bg-accent font-bold text-ink'
                                                 : p2Won
-                                                ? 'font-bold text-emerald-300 hover:bg-white/10'
-                                                : 'text-slate-200 hover:bg-white/10'
+                                                ? 'font-bold text-positive hover:bg-wash/10'
+                                                : 'text-heading hover:bg-wash/10'
                                             }`}
                                           >
                                             {p2?.name || m.p2Id}
@@ -475,19 +475,19 @@ export function DuelSwissPoolDiagram({
 
                                   <div className="flex items-center gap-1.5 shrink-0">
                                     {m.status === 'live' ? (
-                                      <span className="font-mono-num rounded bg-[#ff5500]/20 px-1.5 py-0.5 text-[10px] font-bold text-[#ff884d]">
+                                      <span className="font-mono-num rounded bg-accent/20 px-1.5 py-0.5 text-[10px] font-bold text-heading">
                                         T{m.stage} LIVE
                                       </span>
                                     ) : m.status === 'pending_confirm' ? (
-                                      <span className="font-mono-num rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">
+                                      <span className="font-mono-num rounded bg-warning/20 px-1.5 py-0.5 text-[10px] font-bold text-heading">
                                         T{m.stage} 待确认
                                       </span>
                                     ) : m.status === 'queued' ? (
-                                      <span className="font-mono-num rounded bg-white/8 px-1.5 py-0.5 text-[10px] text-slate-400">
+                                      <span className="font-mono-num rounded bg-wash/8 px-1.5 py-0.5 text-[10px] text-body">
                                         暂停
                                       </span>
                                     ) : m.status === 'completed' ? (
-                                      <span className="font-mono-num rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-bold text-emerald-300">
+                                      <span className="font-mono-num rounded bg-wash/15 px-1.5 py-0.5 text-[10px] font-bold text-positive">
                                         ±{m.ratingDelta}
                                       </span>
                                     ) : null}
@@ -497,7 +497,7 @@ export function DuelSwissPoolDiagram({
                                       onClick={() =>
                                         setExpandedMatchId((prev) => (prev === m.id ? null : m.id))
                                       }
-                                      className="rounded border border-white/10 bg-white/5 px-1.5 py-0.5 text-[10px] text-slate-400 hover:bg-white/12 hover:text-white cursor-pointer"
+                                      className="rounded border border-line bg-wash/5 px-1.5 py-0.5 text-[10px] text-body hover:bg-wash/12 hover:text-heading cursor-pointer"
                                     >
                                       {isExpanded ? '收起' : '详情'}
                                     </button>
@@ -505,15 +505,15 @@ export function DuelSwissPoolDiagram({
                                 </div>
 
                                 {isExpanded ? (
-                                  <div className="border-t border-white/8 bg-black/25 px-2.5 py-2 text-[11px] space-y-2">
-                                    <div className="font-mono-num flex flex-wrap items-center justify-between gap-2 text-slate-300">
+                                  <div className="border-t border-line bg-black/25 px-2.5 py-2 text-[11px] space-y-2">
+                                    <div className="font-mono-num flex flex-wrap items-center justify-between gap-2 text-body">
                                       <span>
                                         战绩池：{m.poolKey} ·{' '}
                                         {p1 ? `种子#${p1.seedRank}(5E ${p1.seedElo})` : ''}
                                         {p2 ? ` vs 种子#${p2.seedRank}(5E ${p2.seedElo})` : ''}
                                       </span>
                                       {m.status === 'completed' && m.marginMultiplier ? (
-                                        <span className="text-emerald-300">
+                                        <span className="text-positive">
                                           赛前单挑分 {m.p1RatingBefore ?? '-'} vs{' '}
                                           {m.p2RatingBefore ?? '-'} · 分差×
                                           {m.marginMultiplier.toFixed(2)}
@@ -526,7 +526,7 @@ export function DuelSwissPoolDiagram({
                                         <button
                                           type="button"
                                           onClick={() => onFocusMatch(m.id)}
-                                          className="inline-flex items-center gap-1 rounded border border-[#ff5500]/50 bg-[#ff5500]/18 px-2 py-0.5 text-[10px] font-bold text-[#ff884d] hover:bg-[#ff5500] hover:text-white cursor-pointer"
+                                          className="inline-flex items-center gap-1 rounded border border-accent/50 bg-accent/18 px-2 py-0.5 text-[10px] font-bold text-heading hover:bg-accent hover:text-ink cursor-pointer"
                                         >
                                           <Crosshair size={11} weight="bold" />
                                           <span>
@@ -542,7 +542,7 @@ export function DuelSwissPoolDiagram({
                                         <button
                                           type="button"
                                           onClick={() => onFocusStage(m.stage!)}
-                                          className="inline-flex items-center gap-1 rounded border border-[#ff5500]/50 bg-[#ff5500]/18 px-2 py-0.5 text-[10px] font-bold text-[#ff884d] hover:bg-[#ff5500] hover:text-white cursor-pointer"
+                                          className="inline-flex items-center gap-1 rounded border border-accent/50 bg-accent/18 px-2 py-0.5 text-[10px] font-bold text-heading hover:bg-accent hover:text-ink cursor-pointer"
                                         >
                                           <Crosshair size={11} weight="bold" />
                                           <span>定位至 STAGE {m.stage}</span>
@@ -560,7 +560,7 @@ export function DuelSwissPoolDiagram({
                                                 stage: st
                                               })
                                             }
-                                            className="inline-flex items-center gap-1 rounded border border-emerald-400/45 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-300 hover:bg-emerald-500 hover:text-slate-950 cursor-pointer"
+                                            className="inline-flex items-center gap-1 rounded border border-line-strong bg-wash/15 px-2 py-0.5 text-[10px] font-bold text-heading hover:bg-positive hover:text-ink cursor-pointer"
                                           >
                                             <Play size={10} weight="fill" />
                                             <span>派上 STAGE {st}</span>

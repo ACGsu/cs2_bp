@@ -3,10 +3,10 @@ import { getAvatarToneClass, SAFE_AVATAR_RE } from '../../constants/game';
 export type AvatarSize = 'sm' | 'md' | 'lg' | 'xl';
 
 const SIZE_CLASSES: Record<AvatarSize, string> = {
-  sm: 'h-7 w-7 text-[11px] rounded-md',
-  md: 'h-10 w-10 text-xs rounded-lg',
-  lg: 'h-14 w-14 text-base rounded-xl',
-  xl: 'h-16 w-16 text-lg rounded-2xl'
+  sm: 'h-7 w-7 text-[11px] rounded-none',
+  md: 'h-10 w-10 text-xs rounded-none',
+  lg: 'h-14 w-14 text-base rounded-none',
+  xl: 'h-16 w-16 text-lg rounded-none'
 };
 
 interface AvatarProps {
@@ -34,7 +34,7 @@ export function Avatar({
       <img
         src={safeUrl}
         alt={name}
-        className={`${sizeCls} shrink-0 object-cover border border-white/12 bg-[#12141b] select-none ${className}`}
+        className={`${sizeCls} shrink-0 object-cover border border-line bg-surface select-none ${className}`}
       />
     );
   }
@@ -44,7 +44,7 @@ export function Avatar({
 
   return (
     <div
-      className={`${sizeCls} ${toneCls} font-display shrink-0 inline-flex items-center justify-center font-bold border border-white/12 select-none ${className}`}
+      className={`${sizeCls} ${toneCls} font-display shrink-0 inline-flex items-center justify-center font-bold border border-line select-none ${className}`}
       aria-label={name}
     >
       {label}

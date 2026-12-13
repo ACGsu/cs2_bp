@@ -139,26 +139,26 @@ export function PostmatchPanel({ state, userId }: PostmatchPanelProps) {
   return (
     <div className="space-y-5">
       {/* Section 1: Post-Match Scoreboard & Report Export */}
-      <div className="esports-panel rounded-2xl overflow-hidden">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/8 bg-[#141720] px-4 py-3.5 sm:px-5">
+      <div className="esports-panel rounded-none overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-surface px-4 py-3.5 sm:px-5">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h3 className="font-display text-sm font-bold tracking-wide text-white">
+              <h3 className="font-display text-sm font-bold tracking-wide text-heading">
                 POST-MATCH SCOREBOARD &amp; EXPORT // 赛后比分与导出
               </h3>
               {summary.seriesWinner ? (
-                <span className="font-mono-num rounded-md border border-emerald-400/45 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
+                <span className="font-mono-num rounded-none border border-line-strong bg-wash/15 px-2 py-0.5 text-[10px] font-bold text-positive">
                   冠军：{getTeamName(state, summary.seriesWinner)} ({summary.winsA}:{summary.winsB})
                 </span>
               ) : (
-                <span className="font-mono-num rounded-md border border-white/12 bg-white/5 px-2 py-0.5 text-[10px] text-slate-300">
+                <span className="font-mono-num rounded-none border border-line bg-wash/5 px-2 py-0.5 text-[10px] text-body">
                   {summary.playedMaps > 0
                     ? `当前大比分 ${summary.winsA}:${summary.winsB}`
                     : '待录入赛果'}
                 </span>
               )}
             </div>
-            <div className="font-mono-num mt-0.5 text-[11px] text-slate-400">
+            <div className="font-mono-num mt-0.5 text-[11px] text-body">
               总回合统计：{state.room.teamAName} {summary.totalRoundsA} : {summary.totalRoundsB}{' '}
               {state.room.teamBName} · 已录 {summary.playedMaps} 张地图
             </div>
@@ -168,7 +168,7 @@ export function PostmatchPanel({ state, userId }: PostmatchPanelProps) {
             <button
               type="button"
               onClick={() => void handleCopyReport()}
-              className="font-display inline-flex items-center gap-1.5 rounded-xl bg-[#ff5500] px-3.5 py-2 text-xs font-bold text-white shadow-[0_6px_18px_rgba(255,85,0,0.28)] transition hover:bg-[#ff6b22] active:scale-[0.98] cursor-pointer"
+              className="font-display inline-flex items-center gap-1.5 rounded-none bg-accent px-3.5 py-2 text-xs font-bold text-ink shadow-none transition hover:bg-accent  cursor-pointer"
             >
               <Copy size={14} weight="bold" />
               <span>复制赛后战报</span>
@@ -177,7 +177,7 @@ export function PostmatchPanel({ state, userId }: PostmatchPanelProps) {
             <button
               type="button"
               onClick={handleDownloadJson}
-              className="font-mono-num inline-flex items-center gap-1.5 rounded-xl border border-white/12 bg-white/5 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-white/25 hover:bg-white/10 active:scale-[0.98] cursor-pointer"
+              className="font-mono-num inline-flex items-center gap-1.5 rounded-none border border-line bg-wash/5 px-3 py-2 text-xs font-semibold text-heading transition hover:border-line hover:bg-wash/10  cursor-pointer"
             >
               <DownloadSimple size={14} weight="bold" />
               <span>下载 JSON</span>
@@ -186,7 +186,7 @@ export function PostmatchPanel({ state, userId }: PostmatchPanelProps) {
             <button
               type="button"
               onClick={() => void handleCopyJson()}
-              className="font-mono-num inline-flex items-center gap-1.5 rounded-xl border border-white/12 bg-white/5 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-white/25 hover:bg-white/10 active:scale-[0.98] cursor-pointer"
+              className="font-mono-num inline-flex items-center gap-1.5 rounded-none border border-line bg-wash/5 px-3 py-2 text-xs font-semibold text-heading transition hover:border-line hover:bg-wash/10  cursor-pointer"
             >
               <Code size={14} weight="bold" />
               <span>复制 JSON</span>
@@ -207,7 +207,7 @@ export function PostmatchPanel({ state, userId }: PostmatchPanelProps) {
                     }
                   })
                 }
-                className="font-mono-num inline-flex items-center gap-1 rounded-xl border border-rose-500/40 bg-rose-500/12 px-3 py-2 text-xs font-semibold text-rose-300 transition hover:bg-rose-500/22 cursor-pointer"
+                className="end-delete font-mono-num inline-flex items-center gap-1 rounded-none border border-warning/40 bg-warning/12 px-3 py-2 text-xs font-semibold text-heading transition hover:bg-warning/22 cursor-pointer"
               >
                 <Trash size={14} weight="bold" />
                 <span>清空比分</span>
@@ -236,46 +236,46 @@ export function PostmatchPanel({ state, userId }: PostmatchPanelProps) {
               return (
                 <div
                   key={item.mapNum}
-                  className="flex flex-col gap-3 rounded-xl border border-white/8 bg-[#0d0f15] px-3.5 py-3 lg:flex-row lg:items-center lg:justify-between"
+                  className="flex flex-col gap-3 rounded-none border border-line bg-inset px-3.5 py-3 lg:flex-row lg:items-center lg:justify-between"
                 >
                   <div className="flex min-w-0 items-center gap-3">
                     <span
-                      className={`font-display shrink-0 rounded-lg px-2.5 py-1 text-xs font-bold ${
+                      className={`font-display shrink-0 rounded-none px-2.5 py-1 text-xs font-bold ${
                         item.isDecider
-                          ? 'bg-[#ff5500] text-white'
-                          : 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/35'
+                          ? 'bg-accent text-ink'
+                          : 'bg-wash/20 text-positive border border-line-strong'
                       }`}
                     >
                       MAP {item.mapNum}
                     </span>
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-display text-sm font-bold text-white">
+                        <span className="font-display text-sm font-bold text-heading">
                           {meta ? meta.name : item.mapId}
                         </span>
                         {meta?.cn ? (
-                          <span className="text-xs text-slate-400">{meta.cn}</span>
+                          <span className="text-xs text-body">{meta.cn}</span>
                         ) : null}
                         {item.score ? (
                           <span
                             className={`font-mono-num rounded px-2 py-0.5 text-[11px] font-bold ${
                               item.winner === 'A'
-                                ? 'bg-sky-500/20 text-sky-300'
+                                ? 'bg-wash/20 text-team-a'
                                 : item.winner === 'B'
-                                ? 'bg-amber-500/20 text-amber-300'
-                                : 'bg-white/10 text-slate-300'
+                                ? 'bg-warning/20 text-heading'
+                                : 'bg-wash/10 text-body'
                             }`}
                           >
                             {item.score.scoreA} : {item.score.scoreB}
                             {item.winner ? ` · ${getTeamName(state, item.winner)} 胜` : ' · 平局'}
                           </span>
                         ) : (
-                          <span className="font-mono-num text-[11px] text-slate-500">
+                          <span className="font-mono-num text-[11px] text-muted">
                             {summary.seriesWinner ? '未进行' : '未录入'}
                           </span>
                         )}
                       </div>
-                      <div className="font-mono-num mt-0.5 truncate text-[11px] text-slate-400">
+                      <div className="font-mono-num mt-0.5 truncate text-[11px] text-body">
                         {sideLabel}
                       </div>
                     </div>
@@ -289,7 +289,7 @@ export function PostmatchPanel({ state, userId }: PostmatchPanelProps) {
                       }}
                       className="flex flex-wrap items-center gap-2 shrink-0"
                     >
-                      <label className="font-mono-num flex items-center gap-1.5 text-[11px] text-sky-300">
+                      <label className="font-mono-num flex items-center gap-1.5 text-[11px] text-team-a">
                         <span className="max-w-[78px] truncate">{state.room.teamAName}</span>
                         <input
                           type="text"
@@ -305,13 +305,13 @@ export function PostmatchPanel({ state, userId }: PostmatchPanelProps) {
                           }}
                           placeholder="13"
                           aria-label={`MAP ${item.mapNum} ${state.room.teamAName} 回合得分`}
-                          className="font-mono-num w-12 rounded-lg border border-white/15 bg-[#141720] px-2 py-1 text-center text-xs font-bold text-white outline-none focus:border-sky-400"
+                          className="font-mono-num w-12 rounded-none border border-line bg-surface px-2 py-1 text-center text-xs font-bold text-heading outline-none focus:border-line-strong"
                         />
                       </label>
 
-                      <span className="font-mono-num text-xs font-bold text-slate-500">:</span>
+                      <span className="font-mono-num text-xs font-bold text-muted">:</span>
 
-                      <label className="font-mono-num flex items-center gap-1.5 text-[11px] text-amber-300">
+                      <label className="font-mono-num flex items-center gap-1.5 text-[11px] text-heading">
                         <input
                           type="text"
                           inputMode="numeric"
@@ -326,14 +326,14 @@ export function PostmatchPanel({ state, userId }: PostmatchPanelProps) {
                           }}
                           placeholder="9"
                           aria-label={`MAP ${item.mapNum} ${state.room.teamBName} 回合得分`}
-                          className="font-mono-num w-12 rounded-lg border border-white/15 bg-[#141720] px-2 py-1 text-center text-xs font-bold text-white outline-none focus:border-amber-400"
+                          className="font-mono-num w-12 rounded-none border border-line bg-surface px-2 py-1 text-center text-xs font-bold text-heading outline-none focus:border-warning"
                         />
                         <span className="max-w-[78px] truncate">{state.room.teamBName}</span>
                       </label>
 
                       <button
                         type="submit"
-                        className="font-mono-num inline-flex items-center gap-1 rounded-lg bg-[#ff5500]/18 border border-[#ff5500]/50 px-2.5 py-1 text-[11px] font-bold text-[#ff884d] transition hover:bg-[#ff5500] hover:text-white cursor-pointer"
+                        className="font-mono-num inline-flex items-center gap-1 rounded-none bg-accent/18 border border-accent/50 px-2.5 py-1 text-[11px] font-bold text-heading transition hover:bg-accent hover:text-ink cursor-pointer"
                       >
                         <FloppyDisk size={12} weight="bold" />
                         <span>保存</span>
@@ -343,7 +343,7 @@ export function PostmatchPanel({ state, userId }: PostmatchPanelProps) {
                         <button
                           type="button"
                           onClick={() => void handleClearSingleScore(item.mapNum)}
-                          className="font-mono-num rounded-lg border border-white/10 bg-white/5 px-2 py-1 text-[11px] text-slate-400 transition hover:border-rose-500/40 hover:text-rose-300 cursor-pointer"
+                          className="font-mono-num rounded-none border border-line bg-wash/5 px-2 py-1 text-[11px] text-body transition hover:border-warning/40 hover:text-heading cursor-pointer"
                         >
                           清除
                         </button>
@@ -357,10 +357,10 @@ export function PostmatchPanel({ state, userId }: PostmatchPanelProps) {
 
           {/* Post-match Report Preview */}
           <div className="space-y-1.5 pt-1">
-            <div className="font-mono-num text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            <div className="font-mono-num text-[11px] font-semibold uppercase tracking-wider text-body">
               赛后战报预览（可直接复制发送至战队群 / Discord）
             </div>
-            <pre className="font-mono-num m-0 overflow-x-auto whitespace-pre-wrap rounded-xl border border-white/8 bg-[#0d0f15] p-3.5 text-xs leading-relaxed text-slate-200">
+            <pre className="font-mono-num m-0 overflow-x-auto whitespace-pre-wrap rounded-none border border-line bg-inset p-3.5 text-xs leading-relaxed text-heading">
               {reportText}
             </pre>
           </div>
@@ -368,28 +368,28 @@ export function PostmatchPanel({ state, userId }: PostmatchPanelProps) {
       </div>
 
       {/* Section 2: Post-Match MVP Voting */}
-      <div className="esports-panel rounded-2xl overflow-hidden">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/8 bg-[#141720] px-4 py-3.5 sm:px-5">
+      <div className="esports-panel rounded-none overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-surface px-4 py-3.5 sm:px-5">
           <div className="flex items-center gap-2.5">
-            <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[#ff5500]/45 bg-[#ff5500]/15 text-[#ff884d]">
+            <span className="inline-flex h-7 w-7 items-center justify-center rounded-none border border-accent/45 bg-accent/15 text-heading">
               <Medal size={16} weight="bold" />
             </span>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="font-display text-sm font-bold tracking-wide text-white">
+                <h3 className="font-display text-sm font-bold tracking-wide text-heading">
                   POST-MATCH MVP VOTING // 赛后 MVP 投票
                 </h3>
                 <span
-                  className={`font-mono-num rounded-md border px-2 py-0.5 text-[10px] font-bold ${
+                  className={`font-mono-num rounded-none border px-2 py-0.5 text-[10px] font-bold ${
                     state.postmatch.mvpVotingOpen
-                      ? 'border-emerald-400/40 bg-emerald-400/12 text-emerald-300'
-                      : 'border-[#ff5500]/45 bg-[#ff5500]/15 text-[#ff884d]'
+                      ? 'border-line-strong bg-wash/12 text-positive'
+                      : 'border-accent/45 bg-accent/15 text-heading'
                   }`}
                 >
                   {state.postmatch.mvpVotingOpen ? '投票进行中' : '已锁定封存'}
                 </span>
               </div>
-              <div className="font-mono-num mt-0.5 text-[11px] text-slate-400">
+              <div className="font-mono-num mt-0.5 text-[11px] text-body">
                 全房（队员与观战席）共 {mvp.totalVotes} 票
                 {myMvpVote
                   ? ` · 我投给了 ${mvp.byPlayerId[myMvpVote.playerId]?.player.name || '队员'}`
@@ -406,10 +406,10 @@ export function PostmatchPanel({ state, userId }: PostmatchPanelProps) {
                   open: !state.postmatch.mvpVotingOpen
                 })
               }
-              className={`font-mono-num inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[11px] font-semibold transition cursor-pointer ${
+              className={`font-mono-num inline-flex items-center gap-1.5 rounded-none border px-3 py-1.5 text-[11px] font-semibold transition cursor-pointer ${
                 state.postmatch.mvpVotingOpen
-                  ? 'border-[#ff5500]/45 bg-[#ff5500]/12 text-[#ff884d] hover:bg-[#ff5500]/22'
-                  : 'border-emerald-400/40 bg-emerald-500/12 text-emerald-300 hover:bg-emerald-500/20'
+                  ? 'border-accent/45 bg-accent/12 text-heading hover:bg-accent/22'
+                  : 'border-line-strong bg-wash/12 text-positive hover:bg-wash/20'
               }`}
             >
               {state.postmatch.mvpVotingOpen ? (
@@ -430,11 +430,11 @@ export function PostmatchPanel({ state, userId }: PostmatchPanelProps) {
         <div className="space-y-4 p-4 sm:p-5">
           {/* MVP Leader Spotlight */}
           {mvp.leaders.length > 0 ? (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-400/40 bg-gradient-to-r from-amber-500/12 via-[#ff5500]/10 to-transparent px-4 py-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-none border border-warning/40 bg-surface    px-4 py-3">
               <div className="flex items-center gap-2.5">
-                <Sparkle size={18} weight="fill" className="text-amber-300 shrink-0" />
+                <Sparkle size={18} weight="fill" className="text-heading shrink-0" />
                 <div>
-                  <div className="font-mono-num text-[10px] font-bold uppercase tracking-wider text-amber-300">
+                  <div className="font-mono-num text-[10px] font-bold uppercase tracking-wider text-heading">
                     {mvp.leaders.length > 1
                       ? state.postmatch.mvpVotingOpen
                         ? '当前并列领跑 (TIED)'
@@ -452,14 +452,14 @@ export function PostmatchPanel({ state, userId }: PostmatchPanelProps) {
                           avatarUrl={leader.player.avatarUrl}
                           size="sm"
                         />
-                        <span className="font-display text-sm font-bold text-white">
+                        <span className="font-display text-sm font-bold text-heading">
                           {leader.player.name}
                         </span>
                         <span
                           className={`font-mono-num rounded px-1.5 py-0.5 text-[10px] font-bold ${
                             leader.team === 'A'
-                              ? 'bg-sky-500/20 text-sky-300'
-                              : 'bg-amber-500/20 text-amber-300'
+                              ? 'bg-wash/20 text-team-a'
+                              : 'bg-warning/20 text-heading'
                           }`}
                         >
                           {getTeamName(state, leader.team)} · {leader.votes} 票 ({leader.pct}%)
@@ -481,17 +481,17 @@ export function PostmatchPanel({ state, userId }: PostmatchPanelProps) {
               return (
                 <div
                   key={teamKey}
-                  className={`rounded-xl border border-white/8 bg-[#0d0f15] overflow-hidden border-t-2 ${
-                    isA ? 'border-t-sky-400' : 'border-t-amber-400'
+                  className={`rounded-none border border-line bg-inset overflow-hidden border-t-2 ${
+                    isA ? 'border-t-line-strong' : 'border-t-warning'
                   }`}
                 >
-                  <div className="flex items-center justify-between border-b border-white/8 bg-[#141720] px-3.5 py-2.5">
-                    <span className="font-display text-xs font-bold tracking-wide text-white">
+                  <div className="flex items-center justify-between border-b border-line bg-surface px-3.5 py-2.5">
+                    <span className="font-display text-xs font-bold tracking-wide text-heading">
                       {getTeamName(state, teamKey)}
                     </span>
                     <span
                       className={`font-mono-num text-[11px] font-bold ${
-                        isA ? 'text-sky-400' : 'text-amber-400'
+                        isA ? 'text-team-a' : 'text-heading'
                       }`}
                     >
                       {teamCandidates.reduce((acc, c) => acc + c.votes, 0)} 票
@@ -511,12 +511,12 @@ export function PostmatchPanel({ state, userId }: PostmatchPanelProps) {
                           type="button"
                           disabled={!state.postmatch.mvpVotingOpen}
                           onClick={() => void handleVoteMvp(cand.player.id)}
-                          className={`w-full rounded-xl border p-2.5 text-left transition cursor-pointer disabled:cursor-not-allowed disabled:opacity-80 ${
+                          className={`w-full rounded-none border p-2.5 text-left transition cursor-pointer disabled:cursor-not-allowed disabled:opacity-80 ${
                             isMyChoice
-                              ? 'border-[#ff5500]/75 bg-[#ff5500]/12 shadow-[0_0_20px_rgba(255,85,0,0.16)]'
+                              ? 'border-accent/75 bg-accent/12 shadow-none'
                               : isLeader
-                              ? 'border-amber-400/45 bg-amber-500/8 hover:border-amber-400/70'
-                              : 'border-white/8 bg-[#12141b] hover:border-white/25 hover:bg-[#191c26]'
+                              ? 'border-warning/45 bg-warning/8 hover:border-warning/70'
+                              : 'border-line bg-surface hover:border-line hover:bg-elevated'
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2">
@@ -529,23 +529,23 @@ export function PostmatchPanel({ state, userId }: PostmatchPanelProps) {
                               />
                               <div className="min-w-0">
                                 <div className="flex items-center gap-1.5">
-                                  <span className="truncate text-sm font-bold text-white">
+                                  <span className="truncate text-sm font-bold text-heading">
                                     {cand.player.name}
                                   </span>
                                   {isLeader ? (
                                     <Crown
                                       size={13}
                                       weight="fill"
-                                      className="shrink-0 text-amber-300"
+                                      className="shrink-0 text-heading"
                                     />
                                   ) : null}
                                   {isMyChoice ? (
-                                    <span className="font-mono-num shrink-0 rounded bg-[#ff5500] px-1.5 py-0.5 text-[9px] font-bold text-white">
+                                    <span className="font-mono-num shrink-0 rounded bg-accent px-1.5 py-0.5 text-[9px] font-bold text-ink">
                                       我的 MVP
                                     </span>
                                   ) : null}
                                 </div>
-                                <div className="font-mono-num text-[11px] text-slate-400">
+                                <div className="font-mono-num text-[11px] text-body">
                                   {cand.player.role}
                                 </div>
                               </div>
@@ -554,10 +554,10 @@ export function PostmatchPanel({ state, userId }: PostmatchPanelProps) {
                             <div className="flex items-center gap-2.5 shrink-0">
                               <EloBadge elo={cand.player.elo} compact />
                               <div className="font-mono-num text-right min-w-[54px]">
-                                <div className="text-xs font-bold text-white">
+                                <div className="text-xs font-bold text-heading">
                                   {cand.votes} 票
                                 </div>
-                                <div className="text-[10px] text-slate-400">{cand.pct}%</div>
+                                <div className="text-[10px] text-body">{cand.pct}%</div>
                               </div>
                             </div>
                           </div>
@@ -570,7 +570,7 @@ export function PostmatchPanel({ state, userId }: PostmatchPanelProps) {
                               className="mvp-vote-progress block"
                             />
                             {cand.voters.length > 0 ? (
-                              <div className="font-mono-num truncate text-[10px] text-slate-400">
+                              <div className="font-mono-num truncate text-[10px] text-body">
                                 投票：{voterPreview.join(', ')}
                                 {extraVoters > 0 ? ` +${extraVoters}` : ''}
                               </div>
