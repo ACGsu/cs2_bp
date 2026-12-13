@@ -136,10 +136,14 @@ npm run test:e2e  # 运行 1v1 单挑排位多端 Playwright 回归（需本机�
    ```bash
    sudo bash /opt/cs2_bp/deploy/aliyun-ubuntu.sh --domain 你的域名 --email 你的邮箱
    ```
-4. **后续拉取最新代码并更新上线**（建议在无对局时执行）：
+4. **后续拉取最新代码并更新上线**（建议在无对局时执行，支持交互式或指定分支拉取）：
    ```bash
-   sudo bash /opt/cs2_bp/deploy/update.sh
+   sudo bash /opt/cs2_bp/deploy/update.sh                  # 交互式列出远端分支供选择（回车默认当前分支）
+   sudo bash /opt/cs2_bp/deploy/update.sh -b dev           # 直接切换并拉取指定分支（如 dev）
+   sudo bash /opt/cs2_bp/deploy/update.sh --list-branches  # 仅查看当前有哪些远端分支
+   sudo bash /opt/cs2_bp/deploy/update.sh -y               # 不交互，直接更新当前所在分支
    ```
+   > 若目标分支远端曾做过强推/变基导致无法快进合并，可在命令后追加 `--reset` 强制对齐远端分支。
 5. **常用运维命令**：
    - 查看超级管理员密钥：`sudo grep '^ADMIN_KEY=' /opt/cs2_bp/.env`
    - 查看服务实时日志：`pm2 logs cs2-hub`
